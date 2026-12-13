@@ -1,4 +1,65 @@
 {
   "version": 1,
-  "reviews": []
+  "reviews": [
+    {
+      "id": "review_1797122749875",
+      "round": 1,
+      "phase": 2,
+      "score": 7.6,
+      "keep": false,
+      "areas": {
+        "visual": 8,
+        "gameplay": 6.5,
+        "ux": 8,
+        "technical": 9.5,
+        "content": 6
+      },
+      "summary": "The autumn palette, readable title and progressive 0/4–4/4 HUD establish a convincing foundation. The audit confirms five successful showcase jumps, nine entity captures and zero errors, but shallow exploration, repetitive architecture and exposed terrain boundaries prevent a production-ready score.",
+      "issues": [
+        {
+          "severity": "high",
+          "area": "gameplay",
+          "issue": "The audited catalog contains one quest, one character, no items and only two mechanics. Showcase jumps advance the visit counter to 4/4, so the captures cannot establish an independently completed walking route.",
+          "fix": "Separate showcase navigation from normal quest progression, verify the complete walking route without jumps and implement the planned bicycle, car and pedestrian interactions."
+        },
+        {
+          "severity": "high",
+          "area": "visual",
+          "issue": "The bridge overview exposes abrupt vertical terrain boundaries at the river horizon. The water reads as a flat turquoise surface with scattered white streaks and lacks a convincing bridge reflection.",
+          "fix": "Extend and taper the riverbanks beyond visible sightlines, introduce distant terrain silhouettes and render coherent reflections beneath the bridge."
+        },
+        {
+          "severity": "medium",
+          "area": "content",
+          "issue": "San Juan consists of repeated simple arches, San Saturio resembles a repetitive rectangular facade, and the Alameda is an empty, symmetrical corridor of identical trees and benches.",
+          "fix": "Model interlocking cloister arches, give the hermitage a distinctive rock-integrated silhouette and populate the Alameda with varied planting, branching paths and moving pedestrians."
+        },
+        {
+          "severity": "medium",
+          "area": "ux",
+          "issue": "The daylight lamp capture does not demonstrate the lighting mechanic, and the quest thumbnail shows an aerial bridge view without communicating the four destinations. The audit also provides no 390 px layout evidence.",
+          "fix": "Frame the lighting mechanic at dusk with illuminated lamps, compose a quest overview showing its destinations and verify the HUD and touch controls at 390 × 844."
+        }
+      ],
+      "evidence": [
+        "00_title.png",
+        "spot_01_puente-medieval.png",
+        "spot_02_ribera-del-duero.png",
+        "spot_03_san-juan-de-duero.png",
+        "spot_04_plaza-mayor.png",
+        "spot_05_alameda-de-cervantes.png",
+        "wiki_locations_puente.png",
+        "wiki_locations_ribera.png",
+        "wiki_locations_patio.png",
+        "wiki_locations_alameda.png",
+        "wiki_mechanics_luz.png",
+        "wiki_quests_paseo.png"
+      ],
+      "reviewer": "independent-agent",
+      "runner": "codex-astra-med-review",
+      "mode": "independent",
+      "audit_errors": 0,
+      "created_at": "2026-12-13T00:45:49.875Z"
+    }
+  ]
 }
