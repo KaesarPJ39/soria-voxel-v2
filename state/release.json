@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-13T15:17:22.485Z",
+  "project": "soria-voxel-v2",
+  "trailer": {
+    "generated_at": "2026-12-13T02:41:49.315Z",
+    "duration_seconds": 17.2,
+    "viewport": "1280x720",
+    "source": "playwright-recordVideo",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "game_mode": "dist",
+    "started_by": "start button",
+    "spots": [
+      "Ribera del Duero",
+      "San Juan de Duero",
+      "Plaza Mayor",
+      "Alameda de Cervantes"
+    ],
+    "time_of_day_transition": true,
+    "mp4": {
+      "path": "media/demo.mp4",
+      "bytes": 4794076
+    },
+    "gif": {
+      "path": "media/demo.gif",
+      "bytes": 7097627,
+      "width": 600,
+      "fps": 10
+    },
+    "console_errors": [],
+    "page_errors": []
+  },
+  "vercel_url": "https://soria-voxel-v2-dgpvsoida-lazarus-projects-7337fbe7.vercel.app",
+  "deployed_at": "2026-12-13T15:17:22.485Z",
+  "http_status": 200
+}
