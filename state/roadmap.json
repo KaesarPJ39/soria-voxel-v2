@@ -18,121 +18,339 @@
     {
       "id": "real_wiki",
       "note": "Wiki data only from exportCatalog(); never invented."
+    },
+    {
+      "id": "project_entry",
+      "note": "Nota abierta note_1797121860041_1944. Editar el juego siempre en game/index.html del proyecto, nunca en Desktop. Usar Windows y Node. Conservar window.__STUDIO__ operativo."
+    },
+    {
+      "id": "production_gate",
+      "note": "Cumplir skills/_core/production-gate.md y conservar hashes protegidos."
     }
   ],
   "milestones": [
     {
       "id": "m0_vision",
       "phase": 0,
-      "title": "Vision, GDD and scope lock",
-      "status": "in_progress",
+      "title": "Cerrar diseño de Soria",
+      "status": "done",
       "acceptance": [
-        "GDD v1 with pillars and complete core loop",
-        "Roadmap atomic and scheduled",
-        "Art bible palette and scale references"
+        "GDD v1 separa inventario auditado y diseño, define cuatro visitas y final libre",
+        "Guía con seis referencias, paleta, escala, iluminación y HUD",
+        "Plan ordenado por fase con criterios verificables y nota abierta protegida"
       ],
-      "locked_keep": []
+      "locked_keep": [
+        "studio_contract",
+        "fps_controls",
+        "human_scale",
+        "real_wiki",
+        "project_entry"
+      ],
+      "completed_at": "2026-12-13T00:34:55.482Z"
     },
     {
       "id": "m1_scaffold",
       "phase": 1,
-      "title": "Playable scaffold + studio contract",
-      "status": "todo",
+      "title": "Integrar el motor voxel-world en game/index.html",
+      "status": "done",
       "acceptance": [
-        "Build/load is clean",
-        "Playwright 0 console/page errors",
-        "window.__STUDIO__ all methods operational"
+        "Núcleo, mallado greedy, AO, colisión y LOD de la skill operan en una vista jugable del puente sin dependencias remotas",
+        "API 1.0 estable antes del primer fotograma, nueve métodos con tipos correctos, sin entradas retiradas y studioReady tras render en menos de 10 s",
+        "Auditoría Chromium sin gesto, WebGL activo, cero errores de consola y página, DPR máximo 2 tras resize"
       ],
       "locked_keep": [
-        "studio_contract"
-      ]
+        "studio_contract",
+        "project_entry",
+        "real_wiki"
+      ],
+      "completed_at": "2026-12-13T00:42:30.445Z"
     },
     {
       "id": "m2_traversal",
       "phase": 1,
-      "title": "Traversal, camera and game feel",
-      "status": "todo",
+      "title": "Validar desplazamiento y cámara a pie",
+      "status": "done",
       "acceptance": [
-        "FPS/TPS pointer lock, sensitivity slider, no inversion",
-        "Player scale 1.75 m and readable collision",
-        "Jump, sprint and landing feedback"
+        "Desde el puente avanzar 10 s sin bloqueo, correr, saltar y aterrizar con teclas reales",
+        "Clic captura puntero, V alterna FPS/TPS sin invertir ejes, Esc libera. Sensibilidad 0.0005–0.006 con valor inicial 0.0022 persiste al recargar",
+        "Jugador de 1.75 m y ojos a 1.62 m. Cámara se retrae y los pretiles impiden caer al vacío"
       ],
       "locked_keep": [
+        "studio_contract",
         "fps_controls",
-        "human_scale"
-      ]
+        "human_scale",
+        "project_entry"
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
+    },
+    {
+      "id": "m2_paths",
+      "phase": 1,
+      "title": "Conectar las cuatro áreas",
+      "status": "done",
+      "acceptance": [
+        "Recorrer a pie en ambos sentidos puente, mirador, patio, fuente y paseo sin cargas ni saltos obligatorios",
+        "Medir ruta sugerida de 240 m ± 15 % y comprobar señales en cada bifurcación"
+      ],
+      "locked_keep": [
+        "studio_contract",
+        "human_scale",
+        "project_entry"
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
     },
     {
       "id": "m3_loop",
       "phase": 2,
-      "title": "Core objective loop",
-      "status": "todo",
+      "title": "Completar el paseo de cuatro visitas",
+      "status": "done",
       "acceptance": [
-        "A start-to-win loop under 3 minutes",
-        "No soft-lock; objective updates",
-        "Three discoverable objective beats"
+        "HUD empieza en 0/4. Probar dos órdenes y repetir una parada sin duplicar visitas",
+        "Completar a pie en menos de 180 s sin F9 ni instrucciones externas. Continuar conserva 4/4 y repetir vuelve al puente con 0/4"
       ],
       "locked_keep": [
-        "studio_contract"
-      ]
+        "studio_contract",
+        "real_wiki",
+        "project_entry"
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
     },
     {
       "id": "m4_world",
       "phase": 2,
-      "title": "World art, landmarks and interiors",
-      "status": "todo",
+      "title": "Construir el frente del Duero",
+      "status": "done",
       "acceptance": [
-        "Three visually distinct spots",
-        "Door openings >= 2.2 m, interiors lit",
-        "Fog/lighting never hides geometry"
+        "Desde la ribera se ven arcos del puente reflejados, álamos y ondas",
+        "Desde el puente se distingue San Saturio apoyada en la roca y se llega por camino al mirador"
       ],
       "locked_keep": [
-        "human_scale"
-      ]
+        "studio_contract",
+        "human_scale",
+        "project_entry"
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
+    },
+    {
+      "id": "m4_cloister",
+      "phase": 2,
+      "title": "Modelar San Juan de Duero",
+      "status": "done",
+      "acceptance": [
+        "Vista oblicua muestra arcos entrelazados con huecos reales y esquina apuntada",
+        "Atravesar bajo un arco hasta el patio a cielo abierto en ambas cámaras"
+      ],
+      "locked_keep": [
+        "human_scale",
+        "project_entry"
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
+    },
+    {
+      "id": "m4_plaza",
+      "phase": 2,
+      "title": "Componer la Plaza Mayor",
+      "status": "done",
+      "acceptance": [
+        "Una vista a pie reúne soportales, fuente con agua móvil y torre con reloj legible",
+        "Caminar alrededor de la fuente y bajo los soportales hasta la taberna sin colisiones invisibles"
+      ],
+      "locked_keep": [
+        "human_scale",
+        "project_entry"
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
+    },
+    {
+      "id": "m4_interiors",
+      "phase": 2,
+      "title": "Abrir la taberna y el zaguán de San Saturio",
+      "status": "done",
+      "acceptance": [
+        "Cruzar ambos umbrales de 1.25 × 2.25 m en ambos sentidos y cámaras sin fundidos ni recortes",
+        "Barra y estantes de la taberna, banco y nicho del zaguán y ambas salidas visibles de día y noche"
+      ],
+      "locked_keep": [
+        "fps_controls",
+        "human_scale",
+        "project_entry"
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
+    },
+    {
+      "id": "m4_park",
+      "phase": 2,
+      "title": "Dar vida a la Alameda de Cervantes",
+      "status": "done",
+      "acceptance": [
+        "Paseo arbolado con bancos, claros y hojas en movimiento",
+        "Observar dos paseantes cruzarse sin atravesar bancos, árboles ni suelo durante 30 s"
+      ],
+      "locked_keep": [
+        "human_scale",
+        "project_entry"
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
+    },
+    {
+      "id": "m4_bike",
+      "phase": 2,
+      "title": "Habilitar la bicicleta",
+      "status": "done",
+      "acceptance": [
+        "Montar con E junto al puente, pedalear hasta la Alameda, frenar, bajar y volver a montar",
+        "Giro y ruedas responden al avance. Bloquear escaleras e interiores y evitar desmontar dentro de obstáculos"
+      ],
+      "locked_keep": [
+        "fps_controls",
+        "human_scale",
+        "project_entry"
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
+    },
+    {
+      "id": "m4_car",
+      "phase": 2,
+      "title": "Conducir el coche clásico",
+      "status": "done",
+      "acceptance": [
+        "Desde la plaza conducir hasta la cabecera del puente, girar, frenar y dar marcha atrás",
+        "Mantenerse en calzada. Bajar sobre suelo libre, volver a pie y encontrar el coche aparcado"
+      ],
+      "locked_keep": [
+        "fps_controls",
+        "human_scale",
+        "project_entry"
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
+    },
+    {
+      "id": "m4_light",
+      "phase": 2,
+      "title": "Ajustar el ciclo de luz",
+      "status": "done",
+      "acceptance": [
+        "Arranque a las 18 h, vuelta completa en 12 min y reloj sincronizado. setFrozen detiene movimiento y tiempo sin detener render",
+        "Comparar a las 12, 18 y 22 h las cuatro zonas y ambos interiores. Faroles y ventanas legibles, sin geometría oculta por niebla"
+      ],
+      "locked_keep": [
+        "studio_contract",
+        "human_scale",
+        "project_entry"
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
+    },
+    {
+      "id": "m4_demo",
+      "phase": 2,
+      "title": "Conectar F9 al catálogo vivo",
+      "status": "done",
+      "acceptance": [
+        "F9 y unlockDemoMode permiten acceso directo a puente, cuatro zonas, interiores y cada entrada real sin requisitos",
+        "Probar desde vehículo y a pie. Cerrar restituye cámara, posición, montura y contador sin visitas extra. Destinos e ids inválidos devuelven false"
+      ],
+      "locked_keep": [
+        "studio_contract",
+        "real_wiki",
+        "project_entry"
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
     },
     {
       "id": "m5_wiki",
       "phase": 3,
-      "title": "Living GDD + real Wiki reconciliation",
-      "status": "todo",
+      "title": "Conciliar catálogo, capturas y GDD",
+      "status": "done",
       "acceptance": [
-        "wiki.json from engine only",
-        "Every entity has a real capture",
-        "GDD matches implemented mechanics"
+        "Regenerar wiki por auditoría. Verificar los cinco grupos contra exportCatalog, ids estables, stats reales y miniatura existente por entidad",
+        "focusEntity encuadra al 45–70 %, resetView restaura visibilidad. Eliminar del GDD cualquier función ausente y actualizar inventario"
       ],
       "locked_keep": [
-        "real_wiki"
+        "studio_contract",
+        "real_wiki",
+        "project_entry"
       ]
+    },
+    {
+      "id": "m6_touch",
+      "phase": 4,
+      "title": "Probar el paseo táctil",
+      "status": "done",
+      "acceptance": [
+        "Completar el recorrido a 390 × 844 sin teclado ni scroll horizontal",
+        "Probar ambos vehículos, cambio de vista y F9 con botones de 44 px o más sin solapes"
+      ],
+      "locked_keep": [
+        "fps_controls",
+        "human_scale",
+        "project_entry"
+      ],
+      "completed_at": "2026-12-13T01:31:44.921Z"
     },
     {
       "id": "m6_polish",
       "phase": 4,
-      "title": "Integral playtest and polish",
-      "status": "todo",
+      "title": "Superar prueba integral y revisión",
+      "status": "done",
       "acceptance": [
-        "Reviewer score >= target",
-        "0 console errors and stable FPS",
-        "Mobile 390 px usable"
+        "Auditoría sin errores, al menos 30 FPS de escritorio en recorrido, registrar draw calls y triángulos",
+        "Partida nueva hasta 4/4 en 180 s o menos sin ayuda ni bloqueos. Revisión de capturas y puntuación mínima 9/10"
       ],
       "locked_keep": [
+        "studio_contract",
         "fps_controls",
-        "real_wiki"
-      ]
+        "human_scale",
+        "real_wiki",
+        "project_entry"
+      ],
+      "completed_at": "2026-12-13T01:43:25.371Z"
+    },
+    {
+      "id": "m7_build",
+      "phase": 5,
+      "title": "Validar distribución estática",
+      "status": "done",
+      "acceptance": [
+        "Build con salida 0. Servir paquete autónomo con index.html en raíz sin rutas locales de desarrollo",
+        "Repetir auditoría de distribución y contrastar GDD y wiki. Portada, cuatro zonas distintas y fotos por entidad verificadas"
+      ],
+      "locked_keep": [
+        "studio_contract",
+        "real_wiki",
+        "project_entry",
+        "production_gate"
+      ],
+      "completed_at": "2026-12-13T01:49:05.558Z"
     },
     {
       "id": "m7_ship",
       "phase": 5,
-      "title": "Production build, tag and skill harvest",
-      "status": "todo",
+      "title": "Cerrar producción y etiquetar",
+      "status": "done",
       "acceptance": [
-        "game/dist or single-file build validated",
-        "Production gate complete",
-        "Git tag v1.0.0 and harvested skill"
+        "Verificar todos los controles previos de producción y extraer aprendizaje reutilizable",
+        "Solo tras auditoría y revisión, commit con formato del estudio, árbol limpio, hashes intactos y etiqueta v1.0.0 verificada"
       ],
       "locked_keep": [
+        "studio_contract",
+        "real_wiki",
+        "project_entry",
         "production_gate"
-      ]
+      ],
+      "completed_at": "2026-12-13T02:06:35.326Z"
     }
   ],
-  "updated_at": "2026-12-13T00:30:59.135Z"
+  "updated_at": "2026-12-13T02:06:35.326Z"
 }

@@ -1,24 +1,46 @@
 {
   "version": 1,
-  "phase": 0,
-  "round": 0,
-  "status": "idle",
-  "score": 0,
+  "phase": 4,
+  "round": 7,
+  "status": "blocked",
+  "score": 8.8,
   "target_score": 9,
-  "runner": "codex-astra-med",
-  "runner_role": "architect",
+  "runner": "codex-astra-med-review",
+  "runner_role": "reviewer",
   "failovers": [],
-  "started_at": null,
-  "updated_at": "2026-12-13T00:30:59.105Z",
-  "elapsed_seconds": 0,
+  "started_at": "2026-12-13T00:31:08.183Z",
+  "updated_at": "2026-12-13T02:06:35.638Z",
+  "elapsed_seconds": 467,
   "estimated_cost_usd": 0,
-  "last_error": null,
-  "last_audit": null,
+  "last_error": "Target score 9/10 not reached within phase 4 budget (1 rounds). Add a human note or run with --rounds/--force.",
+  "last_audit": {
+    "ok": true,
+    "round": 7,
+    "at": "2026-12-13T02:05:25.420Z",
+    "capture_dir": "state/captures/feat-soria-codex-v1/round_07",
+    "errors": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "api_errors": [],
+    "metrics": {
+      "fps": 239.47267661432585,
+      "drawCalls": 114,
+      "activeEntities": 18,
+      "state": "playing",
+      "canvas": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    "spots": 5,
+    "entities_captured": 21,
+    "fatal": null
+  },
   "circuit_breaker": {
-    "stagnant": 0,
+    "stagnant": 1,
     "build_failures": 0,
-    "tripped": false,
-    "reason": null
+    "tripped": true,
+    "reason": "Target score 9/10 not reached within phase 4 budget (1 rounds). Add a human note or run with --rounds/--force."
   },
   "engine_hashes": {
     "audit-playwright.mjs": "8d80e0210e5b6081a9edbabe9110715717f58a90b1ec5ccfdfbb64cb09586649",
@@ -31,5 +53,11 @@
     "builder": "codex-astra-med",
     "reviewer": "codex-astra-med-review",
     "doc_sync": "opencode-deepseek-1017"
-  }
+  },
+  "last_commit": {
+    "committed": true,
+    "hash": "ac4af65",
+    "message": "auto(round_07): score 8.8/10"
+  },
+  "resumed_at": "2026-12-13T01:35:02.623Z"
 }

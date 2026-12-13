@@ -1,4 +1,425 @@
 {
   "version": 1,
-  "reviews": []
+  "reviews": [
+    {
+      "id": "review_1797122749875",
+      "round": 1,
+      "phase": 2,
+      "score": 7.6,
+      "keep": false,
+      "areas": {
+        "visual": 8,
+        "gameplay": 6.5,
+        "ux": 8,
+        "technical": 9.5,
+        "content": 6
+      },
+      "summary": "The autumn palette, readable title and progressive 0/4–4/4 HUD establish a convincing foundation. The audit confirms five successful showcase jumps, nine entity captures and zero errors, but shallow exploration, repetitive architecture and exposed terrain boundaries prevent a production-ready score.",
+      "issues": [
+        {
+          "severity": "high",
+          "area": "gameplay",
+          "issue": "The audited catalog contains one quest, one character, no items and only two mechanics. Showcase jumps advance the visit counter to 4/4, so the captures cannot establish an independently completed walking route.",
+          "fix": "Separate showcase navigation from normal quest progression, verify the complete walking route without jumps and implement the planned bicycle, car and pedestrian interactions."
+        },
+        {
+          "severity": "high",
+          "area": "visual",
+          "issue": "The bridge overview exposes abrupt vertical terrain boundaries at the river horizon. The water reads as a flat turquoise surface with scattered white streaks and lacks a convincing bridge reflection.",
+          "fix": "Extend and taper the riverbanks beyond visible sightlines, introduce distant terrain silhouettes and render coherent reflections beneath the bridge."
+        },
+        {
+          "severity": "medium",
+          "area": "content",
+          "issue": "San Juan consists of repeated simple arches, San Saturio resembles a repetitive rectangular facade, and the Alameda is an empty, symmetrical corridor of identical trees and benches.",
+          "fix": "Model interlocking cloister arches, give the hermitage a distinctive rock-integrated silhouette and populate the Alameda with varied planting, branching paths and moving pedestrians."
+        },
+        {
+          "severity": "medium",
+          "area": "ux",
+          "issue": "The daylight lamp capture does not demonstrate the lighting mechanic, and the quest thumbnail shows an aerial bridge view without communicating the four destinations. The audit also provides no 390 px layout evidence.",
+          "fix": "Frame the lighting mechanic at dusk with illuminated lamps, compose a quest overview showing its destinations and verify the HUD and touch controls at 390 × 844."
+        }
+      ],
+      "evidence": [
+        "00_title.png",
+        "spot_01_puente-medieval.png",
+        "spot_02_ribera-del-duero.png",
+        "spot_03_san-juan-de-duero.png",
+        "spot_04_plaza-mayor.png",
+        "spot_05_alameda-de-cervantes.png",
+        "wiki_locations_puente.png",
+        "wiki_locations_ribera.png",
+        "wiki_locations_patio.png",
+        "wiki_locations_alameda.png",
+        "wiki_mechanics_luz.png",
+        "wiki_quests_paseo.png"
+      ],
+      "reviewer": "independent-agent",
+      "runner": "codex-astra-med-review",
+      "mode": "independent",
+      "audit_errors": 0,
+      "created_at": "2026-12-13T00:45:49.875Z"
+    },
+    {
+      "id": "review_1797123008472",
+      "round": 2,
+      "phase": 2,
+      "score": 7.3,
+      "keep": false,
+      "areas": {
+        "visual": 7.8,
+        "gameplay": 6.3,
+        "ux": 8,
+        "technical": 10,
+        "content": 5.5
+      },
+      "summary": "The autumn palette, bridge composition and readable navigation establish a strong first impression. The audit confirms five usable destinations, nine entity captures and zero errors, but the sparse world and unverified completion loop fall short of the 9.0 production gate.",
+      "issues": [
+        {
+          "severity": "high",
+          "area": "gameplay",
+          "issue": "The walking capture demonstrates 1/4 progress, but no capture establishes a complete four-stop journey, completion reward or replay.",
+          "fix": "Verify an uninterrupted keyboard traversal through all four destinations within 180 seconds and capture the completion, continue and replay states."
+        },
+        {
+          "severity": "high",
+          "area": "content",
+          "issue": "The catalog contains only one character and no interactive items. The Alameda and Plaza appear deserted, with no visible pedestrians or vehicles.",
+          "fix": "Implement the planned pedestrian routes, bicycle and classic car, then expose their real runtime entities through the catalog and showcase."
+        },
+        {
+          "severity": "medium",
+          "area": "visual",
+          "issue": "San Juan uses repetitive conventional arches, while the hermitage and Plaza share similar repetitive window treatments. The bridge overview exposes abrupt terrain boundaries and flat water.",
+          "fix": "Model interlocking cloister arches, differentiate the landmark facades, extend the river landscape and add visible bridge reflections."
+        },
+        {
+          "severity": "medium",
+          "area": "ux",
+          "issue": "The plaza gameplay camera obscures the fountain behind the traveler. The available captures also leave mobile usability and the F9 overlay unverified.",
+          "fix": "Offset the plaza arrival camera to reveal the fountain and clock together, then capture the complete showcase and a playable 390 × 844 layout."
+        }
+      ],
+      "evidence": [
+        "00_title.png",
+        "spot_01_puente-medieval.png",
+        "spot_02_ribera-del-duero.png",
+        "spot_03_san-juan-de-duero.png",
+        "spot_04_plaza-mayor.png",
+        "spot_05_alameda-de-cervantes.png",
+        "walk-test.png",
+        "wiki_locations_puente.png",
+        "wiki_locations_patio.png",
+        "wiki_locations_plaza.png",
+        "wiki_locations_alameda.png",
+        "wiki_quests_paseo.png"
+      ],
+      "reviewer": "independent-agent",
+      "runner": "codex-astra-med-review",
+      "mode": "independent",
+      "audit_errors": 0,
+      "created_at": "2026-12-13T00:50:08.472Z"
+    },
+    {
+      "id": "review_1797123755745",
+      "round": 3,
+      "phase": 4,
+      "score": 7.1,
+      "keep": false,
+      "areas": {
+        "visual": 7.6,
+        "gameplay": 7.3,
+        "ux": 7,
+        "technical": 10,
+        "content": 6.5
+      },
+      "summary": "The audit confirms error-free WebGL rendering, five working destinations, eleven entity captures and excellent desktop performance. Touch captures demonstrate completion and replay, but exposed debug coordinates incur the mandatory 1.0-point penalty, while unfinished scenery, repetitive architecture and limited progression prevent release approval.",
+      "issues": [
+        {
+          "severity": "high",
+          "area": "ux",
+          "issue": "The guided tour exposes raw x and z coordinates in both vehicle descriptions, triggering the automatic debug-coordinate penalty of -1.0.",
+          "fix": "Remove internal coordinates from player-facing descriptions while retaining them in the engine catalog. Display localized speed and vehicle information instead."
+        },
+        {
+          "severity": "high",
+          "area": "visual",
+          "issue": "The bridge showcase exposes abrupt vertical terrain boundaries and an empty horizon. The river lacks recognizable reflections of the bridge arches.",
+          "fix": "Extend the riverbanks with layered terrain silhouettes, conceal exposed world boundaries through geometry and implement coherent water reflections."
+        },
+        {
+          "severity": "medium",
+          "area": "content",
+          "issue": "San Juan consists of repeated simple arches, the plaza and hermitage share repetitive window treatments, and the park appears unpopulated. The audited catalog contains only the player character.",
+          "fix": "Differentiate the landmarks with interlocking cloister arches, distinctive facade details and independently moving pedestrians."
+        },
+        {
+          "severity": "medium",
+          "area": "gameplay",
+          "issue": "The demonstrated progression consists of four proximity visits followed by a completion label and replay button. The captures establish completion but show little destination-specific challenge or reward.",
+          "fix": "Give each destination a distinct optional interaction and provide a meaningful completion reward while preserving unrestricted exploration and F9 access."
+        }
+      ],
+      "evidence": [
+        "00_title.png",
+        "spot_01_puente-medieval.png",
+        "spot_02_ribera-del-duero.png",
+        "spot_03_san-juan-de-duero.png",
+        "spot_04_plaza-mayor.png",
+        "spot_05_alameda-de-cervantes.png",
+        "wiki_locations_puente.png",
+        "wiki_locations_patio.png",
+        "wiki_locations_plaza.png",
+        "wiki_locations_ribera.png",
+        "wiki_locations_alameda.png",
+        "bike-demo.png"
+      ],
+      "reviewer": "independent-agent",
+      "runner": "codex-astra-med-review",
+      "mode": "independent",
+      "audit_errors": 0,
+      "created_at": "2026-12-13T01:02:35.745Z"
+    },
+    {
+      "id": "review_1797125503179",
+      "round": 4,
+      "phase": 4,
+      "score": 8.3,
+      "keep": true,
+      "areas": {
+        "visual": 8.6,
+        "gameplay": 7.5,
+        "ux": 8.8,
+        "technical": 10,
+        "content": 7.5
+      },
+      "summary": "Strong autumn lighting, convincing bridge reflections, clean vehicle descriptions and a demonstrated mobile completion loop. The audit reports zero errors, 239.7 FPS, five working destinations and eleven entity captures. Visible terrain boundaries, repetitive architecture and limited progression prevent a 9.0 release score. No automatic penalty is substantiated by the supplied evidence.",
+      "issues": [
+        {
+          "severity": "high",
+          "area": "visual",
+          "issue": "The Alameda terminates against a conspicuous flat green wall, breaking the illusion of a continuous landscape. Abrupt riverbank edges remain visible in the bicycle capture.",
+          "fix": "Extend and stagger the terrain beyond playable boundaries, using layered hills, irregular vegetation and curved riverbanks to conceal vertical cuts from ground-level cameras."
+        },
+        {
+          "severity": "medium",
+          "area": "content",
+          "issue": "San Saturio and Plaza Mayor share repetitive blank window panels, while San Juan de Duero consists of uniform arches. These landmarks lack architectural individuality.",
+          "fix": "Introduce landmark-specific masonry, recessed windows, distinctive entrances, interlaced cloister arches and varied architectural details."
+        },
+        {
+          "severity": "medium",
+          "area": "gameplay",
+          "issue": "The captured progression consists of four proximity visits followed by a completion counter and replay button. The audit catalog contains only one quest and demonstrates little variation between objectives.",
+          "fix": "Give each destination a distinct optional interaction and provide a meaningful completion reward while preserving unrestricted exploration."
+        },
+        {
+          "severity": "medium",
+          "area": "ux",
+          "issue": "The Plaza Mayor gameplay camera places the avatar directly in front of the fountain and crops the car prominently into the foreground. The Ribera capture emphasizes the rock foundation over the landmark and river.",
+          "fix": "Adjust destination camera positions, yaw and elevation to frame each landmark clearly beside the avatar, keeping nearby vehicles outside the primary sightline."
+        }
+      ],
+      "evidence": [
+        "00_title.png",
+        "spot_01_puente-medieval.png",
+        "spot_02_ribera-del-duero.png",
+        "spot_03_san-juan-de-duero.png",
+        "spot_04_plaza-mayor.png",
+        "spot_05_alameda-de-cervantes.png",
+        "wiki_locations_puente.png",
+        "wiki_locations_alameda.png",
+        "wiki_locations_plaza.png",
+        "wiki_items_bici.png",
+        "wiki_quests_paseo.png",
+        "18.png"
+      ],
+      "reviewer": "independent-agent",
+      "runner": "codex-astra-med-review",
+      "mode": "independent",
+      "audit_errors": 0,
+      "created_at": "2026-12-13T01:31:43.179Z"
+    },
+    {
+      "id": "review_1797126203612",
+      "round": 5,
+      "phase": 4,
+      "score": 8.5,
+      "keep": true,
+      "areas": {
+        "visual": 8.3,
+        "gameplay": 8.1,
+        "ux": 8.8,
+        "technical": 9.8,
+        "content": 7.8
+      },
+      "summary": "Round 5 delivers coherent autumn lighting, distinctive landmarks, a complete four-stop exploration loop and a clean WebGL audit at 239.7 FPS with 17 captured entities. No automatic penalties apply, but all four open human priorities remain visibly unresolved, preventing the 9.0 production threshold.",
+      "issues": [
+        {
+          "severity": "high",
+          "area": "content",
+          "issue": "The Alameda remains a narrow, repetitive avenue with symmetrical trees, identical benches and bare terraced lawns. The requested larger landscaped park is absent.",
+          "fix": "Expand the park footprint and add branching paths, planted gardens, flowerbeds, shrubs, varied tree groups and accessible clearings around the pavilion."
+        },
+        {
+          "severity": "high",
+          "area": "visual",
+          "issue": "The Plaza Mayor fountain has a simplified cylindrical centerpiece and rigid segmented water arcs. The requested Soria and Castilla y León flags are absent from the balconies.",
+          "fix": "Model a more detailed sculptural fountain with layered stonework, finer water streams and basin ripples. Add recognizable, accurately patterned flags to the principal balconies."
+        },
+        {
+          "severity": "high",
+          "area": "visual",
+          "issue": "San Saturio sits on broad, regular rock terraces, while the riverbanks and park slopes exhibit repetitive elevation bands. The terrain still appears artificially constructed.",
+          "fix": "Introduce irregular rock outcrops, asymmetric slopes, intermediate elevation changes and more varied transitions between paths, vegetation and exposed stone. Reframe the riverbank arrival so the rock face does not dominate the view."
+        },
+        {
+          "severity": "medium",
+          "area": "visual",
+          "issue": "The traveler resembles a generic tourist with a red cap, turquoise jacket and backpack. The character lacks the requested recognizable Sorian identity and shares a highly repetitive silhouette with pedestrians.",
+          "fix": "Redesign the traveler using documented local clothing references, distinctive garment layering, footwear and regional accessories while preserving human scale and third-person readability."
+        }
+      ],
+      "evidence": [
+        "00_title.png",
+        "spot_01_puente-medieval.png",
+        "spot_02_ribera-del-duero.png",
+        "spot_03_san-juan-de-duero.png",
+        "spot_04_plaza-mayor.png",
+        "spot_05_alameda-de-cervantes.png",
+        "wiki_locations_alameda.png",
+        "wiki_locations_plaza.png",
+        "wiki_locations_ribera.png",
+        "wiki_locations_puente.png",
+        "wiki_characters_viajero.png",
+        "wiki_characters_lola.png"
+      ],
+      "reviewer": "independent-agent",
+      "runner": "codex-astra-med-review",
+      "mode": "independent",
+      "audit_errors": 0,
+      "created_at": "2026-12-13T01:43:23.612Z"
+    },
+    {
+      "id": "review_1797126543468",
+      "round": 6,
+      "phase": 4,
+      "score": 8.8,
+      "keep": true,
+      "areas": {
+        "visual": 9.3,
+        "gameplay": 8.3,
+        "ux": 8,
+        "technical": 10,
+        "content": 8.5
+      },
+      "summary": "Distinct landmarks, detailed autumn scenery and a complete four-stop postcard loop support a strong release candidate. The distribution audit reports zero errors, five working spots, 17 entity captures and 239.9 FPS, but presentation and gameplay depth fall short of the 9.0 gate. No automatic penalty is established by the available evidence.",
+      "issues": [
+        {
+          "severity": "medium",
+          "area": "gameplay",
+          "issue": "All four discoveries advance through proximity, while the optional interactions provide brief visual effects without additional progression or meaningful decisions.",
+          "fix": "Give each landmark a distinct optional discovery objective and record its completion in the postcard collection without restricting exploration."
+        },
+        {
+          "severity": "medium",
+          "area": "ux",
+          "issue": "The spot captures show the current destination at 0 m with the visit counter unchanged at 0/4. The HUD gives no explanation of how to register a visit after a showcase jump.",
+          "fix": "Display a contextual instruction explaining that the player must leave the discovery radius and return on foot."
+        },
+        {
+          "severity": "medium",
+          "area": "visual",
+          "issue": "The Alameda completion scene and exported postcard are excessively dark, obscuring flowerbeds, pedestrian details and the pavilion. A nearby pedestrian also intrudes into the postcard's right edge.",
+          "fix": "Increase evening ambient fill around the gardens and prevent nearby pedestrians from obstructing the postcard camera."
+        },
+        {
+          "severity": "low",
+          "area": "content",
+          "issue": "The quest showcase is a distant overhead bridge view that does not communicate the four destinations or their discovery sequence.",
+          "fix": "Frame the route overview around the four landmarks and provide unobtrusive destination markers with current visit progress."
+        }
+      ],
+      "evidence": [
+        "00_title.png",
+        "spot_01_puente-medieval.png",
+        "spot_02_ribera-del-duero.png",
+        "spot_03_san-juan-de-duero.png",
+        "spot_04_plaza-mayor.png",
+        "spot_05_alameda-de-cervantes.png",
+        "wiki_characters_viajero.png",
+        "wiki_locations_puente.png",
+        "wiki_locations_ribera.png",
+        "wiki_locations_plaza.png",
+        "wiki_locations_alameda.png",
+        "wiki_quests_paseo.png"
+      ],
+      "reviewer": "independent-agent",
+      "runner": "codex-astra-med-review",
+      "mode": "independent",
+      "audit_errors": 0,
+      "created_at": "2026-12-13T01:49:03.468Z"
+    },
+    {
+      "id": "review_1797127592714",
+      "round": 7,
+      "phase": 4,
+      "score": 8.8,
+      "keep": true,
+      "areas": {
+        "visual": 9.1,
+        "gameplay": 8.2,
+        "ux": 8.8,
+        "technical": 9.8,
+        "content": 8.4
+      },
+      "summary": "Strong autumn lighting, distinctive landmarks, convincing river reflections and a complete four-stop postcard loop. The audit confirms WebGL, zero errors, 239.5 FPS, five usable spots and 21 entity captures, but limited gameplay depth and unfinished architectural detailing keep this round below the 9.0 production target.",
+      "issues": [
+        {
+          "severity": "medium",
+          "area": "gameplay",
+          "issue": "The four-stop progression relies primarily on reaching destinations. The captured interactions provide brief visual feedback with little evidence of additional challenge or meaningful decisions.",
+          "fix": "Give each destination a distinct optional discovery objective and record its completion on the final postcard."
+        },
+        {
+          "severity": "medium",
+          "area": "content",
+          "issue": "Calle Mayor and the adjoining monuments have repetitive façades, largely empty streets and dark, featureless entrances. Neither planned interior appears in the audited catalog.",
+          "fix": "Differentiate the storefronts, populate the street and implement the illuminated tavern and San Saturio entrance with accessible showcase views."
+        },
+        {
+          "severity": "medium",
+          "area": "visual",
+          "issue": "The distant river terminates against conspicuously regular stepped terrain beneath Valonsadero, weakening the natural depth of the landscape.",
+          "fix": "Extend the river around an irregular bend and vary bank elevations, vegetation density and distant ridge silhouettes."
+        },
+        {
+          "severity": "low",
+          "area": "ux",
+          "issue": "The Santa María showcase includes a large foreground balcony on the left, while the Urraca showcase gives substantial space to the adjacent church.",
+          "fix": "Adjust both showcase camera positions to isolate their intended monuments and preserve clear silhouettes."
+        }
+      ],
+      "evidence": [
+        "00_title.png",
+        "spot_01_puente-medieval.png",
+        "spot_02_ribera-del-duero.png",
+        "spot_03_san-juan-de-duero.png",
+        "spot_04_plaza-mayor.png",
+        "spot_05_alameda-de-cervantes.png",
+        "wiki_locations_puente.png",
+        "wiki_locations_frentes.png",
+        "wiki_locations_mayor.png",
+        "wiki_locations_santa-maria.png",
+        "wiki_locations_urraca.png",
+        "bike-demo.png"
+      ],
+      "reviewer": "independent-agent",
+      "runner": "codex-astra-med-review",
+      "mode": "independent",
+      "audit_errors": 0,
+      "created_at": "2026-12-13T02:06:32.714Z"
+    }
+  ]
 }
