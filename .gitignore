@@ -5,3 +5,4 @@ game/node_modules/
 .env.*
 *.log
 state/captures/_tmp/
+state/captures/
