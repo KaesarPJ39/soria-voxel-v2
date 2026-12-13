@@ -2,6 +2,20 @@
   "version": 1,
   "notes": [
     {
+      "id": "note_1797124272661_d725",
+      "message": "PASE 1 (Atmósfera + Fix penalización). KEEP (no romper): 0 errores de consola, rendimiento alto, controles sin invertir, F9 Demo Mode, los 5 spots y el recorrido/vehículos actuales. CAMBIOS OBLIGATORIOS EN ESTA RONDA: 1) Eliminar cualquier coordenada x/z de debug en las descripciones visibles de bicicleta y coche (mostrar info legible en español como velocidad/estado para recuperar el -1.0). 2) Cielo y nubes: gradiente cálido de atardecer otoñal coherente con docs/art-bible/ y nubes voxel suaves en movimiento lento en lugar de cielo plano. 3) Agua del Duero y horizonte: sustituir el agua plana por superficie animada con reflejos coherentes de los arcos del puente y del cielo, y extender riberas + siluetas de colinas lejanas para ocultar por completo los cortes verticales del terreno en el horizonte. 4) Iluminación: luz direccional cálida rasante con sombras nítidas, contraste agradable en piedra arenisca y farolas cálidas visibles al atardecer/noche.",
+      "status": "addressed",
+      "priority": 1,
+      "target_type": "global",
+      "target_id": null,
+      "capture": null,
+      "created_at": "2026-12-13T01:11:12.661Z",
+      "author": "human",
+      "agent_reply": "Implemented in round 4. Verified by headless audit with 0 console/page errors; see state/captures/feat-soria-codex-v1/round_04.",
+      "addressed_at": "2026-12-13T01:31:43.223Z",
+      "updated_at": "2026-12-13T01:31:43.268Z"
+    },
+    {
       "id": "note_1797121860041_1944",
       "message": "Guarda y modifica SIEMPRE el juego en game/index.html dentro del proyecto (NUNCA en ~/Desktop/), adapta cualquier comando a Windows/Node y mantén operativo window.__STUDIO__ según skills/_core/studio-contract.md.",
       "status": "addressed",

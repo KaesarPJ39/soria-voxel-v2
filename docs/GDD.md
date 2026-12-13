@@ -89,9 +89,9 @@ vez. Llegar por F9 no acredita la visita: hay que alejarse 4 m y volver andando.
 indicación muestra «Sigue explorando». Repetir devuelve al puente y limpia las visitas. Sin
 cronómetro ni penalización.
 
-**Prueba táctil a 390 × 844.** En Chrome con entrada táctil emulada, la ruta a pie llegó a [4/4](../state/captures/feat-soria-codex-v1/round_03/touch/finish.png) en 47,16 s sin teclado ni F9. [Repetir](../state/captures/feat-soria-codex-v1/round_03/touch/replay.png) devolvió al viajero y a los vehículos a sus posiciones iniciales. La prueba usa coordenadas para orientar la palanca. Queda pendiente medir el tiempo de una persona sin ayuda.
+**Prueba táctil a 390 × 844 (ronda 4).** En Chrome con entrada táctil emulada, la ruta a pie llegó a [4/4](../state/captures/feat-soria-codex-v1/round_04/touch/finish.png) en 47,16 s sin teclado ni F9. [Repetir](../state/captures/feat-soria-codex-v1/round_04/touch/replay.png) devolvió al viajero y a los vehículos a sus posiciones iniciales. La prueba usa coordenadas para orientar la palanca. Queda pendiente medir el tiempo de una persona sin ayuda.
 
-Ejecutar `node tools/touch-round-03.cjs` desde la raíz para comprobar el recorrido, los botones de 44 px o más, el ancho de la pantalla y la vuelta desde F9 en [bicicleta](../state/captures/feat-soria-codex-v1/round_03/touch/bike-demo.png) y [coche](../state/captures/feat-soria-codex-v1/round_03/touch/car-demo.png).
+Ejecutar `node tools/touch-round-03.cjs` desde la raíz para comprobar el recorrido, los botones de 44 px o más, el ancho de la pantalla y la vuelta desde F9 en [bicicleta](../state/captures/feat-soria-codex-v1/round_04/touch/bike-demo.png) y [coche](../state/captures/feat-soria-codex-v1/round_04/touch/car-demo.png).
 
 ## Controles y escala (implementados)
 
@@ -135,7 +135,6 @@ Se conserva como diseño, pero no debe leerse como inventario ni citarse en la w
 | Taberna bajo los soportales | Sin geometría, sin umbral y sin entrada en el catálogo | `m4_interiors` |
 | Zaguán de San Saturio | La ermita es fachada exterior; no hay interior transitable | `m4_interiors` |
 | Paseantes | `characters` contiene solo el avatar del jugador; ningún NPC se mueve | `m4_park` |
-| Reflejo del puente y orillas lejanas | El agua se lee plana y el horizonte corta el terreno según la revisión independiente | `m4_world` |
 | Arcos entrelazados del claustro | San Juan usa arcos de medio punto repetidos | `m4_cloister` |
 | Iluminación de interiores | No hay interiores iluminados que comparar a 12, 18 y 22 h | `m4_light` |
 
@@ -151,8 +150,15 @@ teja, hierro y madera oscura contra agua verde azulada.
 largas, ciclo continuo de 12 minutos por día, faroles y ventanas encendidos al anochecer,
 álamos dorados, hojas en movimiento, ondas en la ribera y HUD en tinta y marfil.
 
-**Pendiente.** Reflejo del puente sobre el agua, siluetas de terreno más allá del horizonte,
-huecos iluminados de la taberna y paseantes que se crucen. San Juan, la ermita y la plaza
+**Atmósfera de la ronda 4.** El Duero refleja el puente, el cielo y las nubes con una cámara
+especular y ondas animadas. Las riberas giran entre árboles y lomas escalonadas. Comparar
+el puente [a mediodía](../state/captures/feat-soria-codex-v1/round_04/light/12.png),
+[al atardecer](../state/captures/feat-soria-codex-v1/round_04/light/18.png) y
+[de noche](../state/captures/feat-soria-codex-v1/round_04/light/22.png).
+La visita guiada muestra el estado y la velocidad máxima en km/h de cada vehículo.
+Las coordenadas se conservan en el catálogo y se omiten en pantalla.
+
+**Pendiente.** Huecos iluminados de la taberna y paseantes que se crucen. San Juan, la ermita y la plaza
 comparten todavía tratamientos de ventana repetidos.
 
 ## Contrato de ejecución

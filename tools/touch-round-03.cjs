@@ -1,7 +1,8 @@
 const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:assert/strict');
 // Run from the project root with Node and studio Playwright.
 const branch=require('node:child_process').execFileSync('git',['branch','--show-current'],{encoding:'utf8'}).trim().replace(/[^a-zA-Z0-9_-]/g,'-');
-const out='state/captures/'+branch+'/round_03/touch/';
+const round=String(JSON.parse(fs.readFileSync('state/status.json','utf8')).round).padStart(2,'0');
+const out='state/captures/'+branch+'/round_'+round+'/touch/';
 fs.mkdirSync(out,{recursive:true});
 const server=require('http').createServer((req,res)=>{
  const js=req.url.endsWith('.js');
@@ -68,7 +69,11 @@ async function tryRide(id){
  await tap('view');await shot(id+'-fps');assert.equal(await page.locator('#view').textContent(),'FPS');
  const saved=await pos();
  await tap('demo');await page.getByRole('button',{name:id==='bike'?'Bicicleta':'Coche clásico'}).tap();
- await shot(id+'-demo');await tap('back');await wait(100);
+ await shot(id+'-demo');
+ const info=await page.locator('#info').textContent();
+ assert.match(info,/En uso · Hasta \d+,\d km\/h/);
+ assert.doesNotMatch(info,/\b[xz]\s*-?\d/i);
+ await tap('back');await wait(100);
  assert.deepEqual(await pos(),saved);assert.equal(await page.locator('#mount').textContent(),'Bajar');
  await tap('view');await tap('mount');await wait(180);
  assert(await page.locator('#jump').isVisible());
