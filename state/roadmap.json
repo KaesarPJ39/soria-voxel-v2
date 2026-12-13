@@ -287,7 +287,7 @@
       "id": "m6_touch",
       "phase": 4,
       "title": "Probar el paseo táctil",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Completar el recorrido a 390 × 844 sin teclado ni scroll horizontal",
         "Probar ambos vehículos, cambio de vista y F9 con botones de 44 px o más sin solapes"
@@ -296,13 +296,14 @@
         "fps_controls",
         "human_scale",
         "project_entry"
-      ]
+      ],
+      "completed_at": "2026-12-13T01:31:44.921Z"
     },
     {
       "id": "m6_polish",
       "phase": 4,
       "title": "Superar prueba integral y revisión",
-      "status": "todo",
+      "status": "in_progress",
       "acceptance": [
         "Auditoría sin errores, al menos 30 FPS de escritorio en recorrido, registrar draw calls y triángulos",
         "Partida nueva hasta 4/4 en 180 s o menos sin ayuda ni bloqueos. Revisión de capturas y puntuación mínima 9/10"
@@ -348,5 +349,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T00:54:14.917Z"
+  "updated_at": "2026-12-13T01:31:44.921Z"
 }

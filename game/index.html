@@ -23,6 +23,8 @@ article{left:12px;top:12px;max-height:calc(100dvh - 24px);width:min(310px,100% -
 @media(pointer:coarse),(max-width:760px){#tips{display:none}article{top:auto;bottom:12px;max-height:49dvh}aside{top:12px;left:12px;padding:8px 10px;font-size:14px}nav{top:88px;right:12px}main{align-items:flex-end;background:linear-gradient(0deg,#121f26fa,transparent 75%);padding:5vh 5vw}main button{padding:12px}p{font-size:20px;margin-bottom:16px}}
 @media(max-height:500px){h1{font-size:60px;margin:0}main{padding:10px 5vw}article{max-height:94dvh}}
 #mount{position:fixed;bottom:80px;right:14px}
+#discover,#souvenir{position:fixed;bottom:calc(145px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);white-space:nowrap}
+#souvenir{bottom:calc(201px + env(safe-area-inset-bottom))}
 #run:active{background:#ffd362;color:#202a32}
 @media(pointer:coarse),(max-width:760px){
  #mount{bottom:82px}#touch button{min-width:84px}
@@ -40,6 +42,7 @@ article{left:12px;top:12px;max-height:calc(100dvh - 24px);width:min(310px,100% -
 <label> Sensibilidad <input id="sens" type="range" min="0.0005" max="0.006" step="0.0001" value="0.0022"><output id="value"></output></label>
 </section></main>
 <div id="hud" hidden>
+<button id="discover" hidden class="primary"></button><button id="souvenir" hidden>Guardar postal</button>
 <aside><strong id="goal"></strong><br><b id="next"></b> · <span id="time"></span></aside>
 <nav><button id="repeat" hidden>Repetir</button> <button id="view">TPS</button> <button id="demo">Visita · F9</button></nav>
 <div id="tips">WASD · Caminar　 Mayús · Correr　 Espacio · Saltar　 V · Vista　 Clic · Mirar　 Esc · Soltar</div>
@@ -1082,17 +1085,28 @@ const stone=palette(0xb79a7a,0xc6ac88,0xd1b793,0x997d65),trim=col(0xefd3a7),
  path=col(0xd0ad79),pane=col('window'),gold=col('lamp');
 const sites=[
  ['puente','Puente medieval',0,4,0,'Cinco arcos de piedra sobre el Duero.',[27,4,10,0,-1.7,0]],
- ['ribera','Ribera del Duero',14,-27,.71,'Mirador de la ermita de San Saturio.',[12,4,-19,27,10,-42]],
- ['patio','San Juan de Duero',-39,-29,0,'Patio abierto entre arcos de piedra.',[-21,2.4,-30,-39,1.6,-30]],
- ['plaza','Plaza Mayor',0,52,Math.PI,'Fuente y torre del reloj.',[9,3,46,-2,6,61]],
+ ['ribera','Ribera del Duero',12,-26,1.02,'Mirador de la ermita de San Saturio.',[4,5,-10,26,10,-41]],
+ ['patio','San Juan de Duero',-39,-29,2.94,'Galerías de arcos entrelazados.',[-34,2,-34,-40,2.5,-24]],
+ ['plaza','Plaza Mayor',2,52,-3.11,'Fuente y torre del reloj.',[9,3,46,-2,6,61]],
  ['alameda','Alameda de Cervantes',-55,55,-Math.PI/2,'Paseo de álamos y bancos.',[-42,2,55,-59,2,55]]
 ].map(([id,name,x,z,yaw,description,photo])=>({id,name,x,z,yaw,description,photo}));
 AF.PLAN={name:'Soria',sites};
 onBuild('valle',100,()=>{
  W.eachCol(-128,-128,128,128,(i,j,k,x,z)=>{
   const d=Math.max(Math.abs(x),Math.abs(z)),bank=Math.abs(z);
-  const road= Math.abs(x)<3 || Math.abs(z+29)<2.5&&x>-46&&x<25 || Math.abs(z-55)<3&&x>-79&&x<12;
-  W.H[k]=bank<22?-32:4*Math.round(Math.max(0,Math.floor(d)-77)*AF.smooth(22,70,bank)*(.13+.44*AF.fbm2(Math.floor(x)/24,Math.floor(z)/24)));
+  const ax=Math.abs(x), park=Math.abs(z-55), north=Math.abs(z+29);
+  const road=ax<3&&bank<54 || north<2.5&&x>-46&&x<25 || park<3&&x>-81&&x<12;
+  // Keep the carriageway, cloister and square level. The paths run between
+  // grass banks which rise into foothills beyond the last row of houses.
+  const noise=AF.fbm2(x/24,z/20,3);
+  const edge=AF.smooth(4,23,ax)*(4+3.1*Math.sin(x*.17)+noise*3);
+  const lip=22-AF.smooth(5,30,ax)*(1.3+1.2*Math.sin(x*.14));
+  const shore=bank>=lip?1:AF.clamp((bank-lip+edge)/(edge+.01),0,1);
+  const apron=z>0?Math.min(Math.max(ax-16,bank-74),Math.max(Math.abs(x+5)-40,Math.abs(z-37)-5),park-4.6)
+                  :Math.min(Math.max(Math.abs(x+39)-10,north-9),north-3);
+  const rise=AF.smooth(0,21,Math.min(ax-3,apron))*AF.smooth(24,36,bank);
+  const hill=rise*(2+noise*8)+Math.max(0,d-75)*AF.smooth(23,65,bank)*(.11+.35*noise);
+  W.H[k]=bank<22&&ax<4?-32:shore<1?Math.round(-27*(1-shore)):Math.round(hill*4);
   W.C[k]=road?path:grass[Math.floor(AF.noise2(x/4,z/4)*3)];
   W.S[k]=rock[Math.floor(AF.noise2(x/3,z/3)*3)];
  });
@@ -1117,15 +1131,14 @@ onBuild('valle',100,()=>{
   }
   for(let x=-3;x<3;x+=.5)fill(x,-.25,z,x+.5,0,z+.25,pick(stone.slice(0,3)));
  }
- // Stepped rock and grass at the waterline.
- for(let x=-110;x<110;x+=.75){
-  if(Math.abs(x)<4)continue;
-  for(const s of [-1,1]){
-   const depth=1+AF.noise2(x/5,s*7)*4;
-   for(let j=0;j<6;j++){
-    const z=s*(22-depth*(6-j)/6);
-    fill(x,-6+j,z,x+1,-5+j,s*22,pick(j===5?grass:rock));
-   }
+ // Exposed strata and pockets of reeds follow the waterline.
+ for(let x=-109;x<110;x+=.75)for(const side of [-1,1]){
+  for(let b=12;b<22;b+=.5){
+   const z=side*b,y=W.groundY(x,z);
+   if(y<-5.6||y>-.5)continue;
+   const n=AF.noise2(x*1.6,z);
+   fill(x,y-1,z-.35,x+.8,y+n*.36,z+.35,n>.7?grass[2]:rock[Math.floor(n*3)]);
+   if(n>.73&&y<-4)fill(x,y,z,x+.25,y+n,z+.25,grass[1]);
   }
  }
  // Extend the channel past the playable valley, then turn it behind overlapping spurs.
@@ -1152,7 +1165,7 @@ onBuild('valle',100,()=>{
     for(let j=0;j<22;j++){
      const z=edge+side*(j*5+2.5);
      const h=Math.round(-4.8+Math.min(j,3)*1.5+j*AF.fbm2(x/33,z/32)*2.1);
-     terrace(x,z,1.5,5,h,j<2?0x85705e:j<5?0x878448:0x626e49);
+     terrace(x,z,1.5,5,-5+(h+5)*AF.smooth(0,30,i),j<2?0x85705e:j<5?0x878448:0x626e49);
     }
    }
   }
@@ -1263,35 +1276,248 @@ function arcade(x,z,count,alongX){
  fill(x-.25,4,z-.25,x+(alongX?count*4:1),4.25,z+(alongX?1:count*4),stone[3]);
 }
 onBuild('arquitectura',300,()=>{
- for(let i=0;i<85;i++){
-  const x=27+rng()*22-11,z=-43+rng()*12-6;
-  const h=4+rng()*4;
-  for(let j=0;j<h;j+=1)fill(x-3,j,z-3,x+3,j+1,z+3,pick(rock));
+ // San Saturio. Overlapping limestone shelves climb behind the chapel.
+ const cut=AF.rng(172),ashlar=()=>stone[Math.floor(cut()*3)];
+ for(let i=0;i<48;i++){
+  const x=10+i*.85,back=i%2===0,z=back?-52-cut()*4:-37-cut()*3;
+  const h=back?5+15*Math.exp(-((x-32)**2)/150)+cut()*3:2+4*Math.sin(i/15)+cut()*2;
+  for(let j=0;j<h;j++){
+   const w=2+cut()*1.75,lip=z+(back?5:6)-j*.35+cut();
+   fill(x-w,j,z-6,x+w,j+1,lip,rock[(j+Math.floor(x/4))%3]);
+   if(j+1>=h)fill(x-w,j+1,z-6,x+w,j+1.25,lip-.5,grass[i%3]);
+  }
  }
- for(let i=0;i<140;i++){
-  const x=14+rng()*27,z=-35+rng()*2,h=1+Math.floor(rng()*6);
-  for(let j=0;j<h;j++)fill(x-1,j,z-2,x+1,j+1,z-j*.4,pick(rock));
+ fill(18,0,-48,38,7,-38,rock[1]);
+ // Polygonal drum, corbelled eaves and a slate lantern.
+ function octagon(y,h,r,c){
+  for(let dx=-r;dx<r;dx+=.25){
+   const d=Math.min(r,1.42*r-Math.abs(dx+.125));
+   fill(25+dx,y,-41-d,25+dx+.25,y+h,-41+d,c);
+  }
  }
- fill(18,0,-49,36,8,-38,rock[1]);
- house(24,-42,8,6,4,6);house(32,-44,8,4,5,9);house(29,-43,14,3,3,6);
- house(29,-43,20,1,1,3);
- fill(28.75,23,-43.25,29.25,25,-42.75,iron);fill(28,24,-43.25,30,24.25,-42.75,iron);
- arcade(-47,-36,4,true);arcade(-47,-24,4,true);arcade(-47,-36,3,false);arcade(-31,-36,3,false);
+ octagon(6,9,4,stone[2]);
+ for(const y of [7,10,14.5,15])octagon(y,.25,4.25,y===15?wood:trim);
+ for(let i=0;i<8;i++){
+  const a=i*Math.PI/4,x=25+4*Math.sin(a),z=-41+4*Math.cos(a);
+  fill(x-.5,11.25,z-.5,x+.5,13.75,z+.5,stone[3]);
+  fill(x-.25,11.5,z-.25,x+.25,13.5,z+.25,pane);
+  fill(x-.75,11,z-.75,x+.75,11.25,z+.75,trim);
+  const X=25+4.25*Math.sin(a+.393),Z=-41+4.25*Math.cos(a+.393);
+  fill(X-.25,7,Z-.25,X+.25,14.5,Z+.25,stone[1]);
+ }
+ for(let j=0;j<7;j++)octagon(15.25+j*.25,.25,4.5-j*.5,tile[j%3]);
+ octagon(17,2,1.25,trim);
+ for(const s of [-1,1]){
+  fill(24.75,17.25,-41+s*1.25-.25,25.25,18.75,-41+s*1.25+.25,pane);
+  fill(25+s*1.25-.25,17.25,-41.25,25+s*1.25+.25,18.75,-40.75,pane);
+ }
+ for(let j=0;j<6;j++)octagon(19+j*.25,.25,1.5-j*.25,iron);
+ fill(24.75,20,-41.25,25,22,-41,iron);fill(24.25,21.25,-41.25,25.5,21.5,-41,iron);
+ // Stepped monastic wings with a pair of tall relieving arches at the foot.
+ for(const [x,z,w,h] of [[17,-38,5,10],[28,-39,7,13],[32,-37,7,9]]){
+  fill(x,3,z-7,x+w,h,z,stone[1]);
+  for(let j=0;j<7;j++)fill(x-.5+j*.5,h+j*.25,z-7.5+j*.5,x+w+.5-j*.5,h+.25+j*.25,z+.5-j*.5,j?tile[j%3]:wood);
+  for(let i=1;i<w;i+=2){
+   fill(x+i-.5,h-2,z-.5,x+i+.5,h-.5,z,trim);
+   fill(x+i-.25,h-1.75,z-.25,x+i+.25,h-.75,z,0);
+   fill(x+i-.25,h-1.75,z-.5,x+i+.25,h-.75,z-.25,pane);
+  }
+  fill(x,h-2,z-4,x+.25,h-.75,z-3,pane);
+ }
+ for(const x of [34,37])for(let i=-1.25;i<1.25;i+=.25){
+  const y=5+Math.sqrt(1.5625-(i+.125)**2);
+  fill(x+i,2,-39,x+i+.25,y,-36.5,0);
+  fill(x+i,y,-37,x+i+.25,y+.5,-36.75,trim);
+ }
+ // San Juan. Each arch spans two bays, weaving in front of its neighbour.
+ function cloister(x,z,bays,eastWest){
+  function block(u,y,v,U,Y,V,c){
+   if(eastWest)fill(x+u,y,z+v,x+U,Y,z+V,c);
+   else fill(x+v,y,z+u,x+V,Y,z+U,c);
+  }
+  for(let i=0;i<=bays;i++){
+   const u=2*i;
+   for(const side of [-.25,.25])block(u-.25,.25,side-.125,u+.25,2,side+.125,stone[2]);
+   for(const [y,h,r] of [[0,.25,.5],[.25,.25,.375],[1.75,.25,.375],[2,.25,.5]])
+    block(u-r,y,-r,u+r,y+h,r,y===2?trim:ashlar());
+  }
+  // Fine voussoirs follow two offset planes so the crossings read in silhouette.
+  const arch=new AF.Model(70,50,5);
+  for(let j=0;j<70;j++){
+   const t=Math.abs(j-34.5);
+   const bottom=Math.floor(Math.sqrt(Math.max(0,29**2-t*t))*1.41);
+   const top=Math.ceil(Math.sqrt(35**2-t*t)*1.41);
+   arch.box(j,bottom,0,j+1,top,5,stone[Math.floor(j/5)%3]);
+   arch.box(j,bottom,0,j+1,bottom+1,5,trim);
+  }
+  const rib=AF.meshModel(arch);
+  for(let i=1;i<bays;i++){
+   if(eastWest){
+    AF.placeStatic(rib,x+i*2,2.2,z+(i%2?.17:-.17),0,{collide:false});
+    continue;
+   }
+   const v=i%2?.125:-.125;
+   for(let j=-8;j<8;j++){
+    const u=i*2+j*.25,t=Math.abs(j+.5)*.25;
+    const low=2+Math.sqrt(Math.max(0,1.7**2-t*t))*1.48;
+    const high=2.25+Math.sqrt(4-t*t)*1.45;
+    block(u,low,v-.25,u+.25,high,v+.25,ashlar());
+    block(u,low,v-.25,u+.25,low+.25,v+.25,trim);
+   }
+  }
+  for(const u of [0,bays*2]){
+   block(u-.5,0,-.5,u+.5,5,.5,stone[1]);
+   block(u-.75,5,-.75,u+.75,5.25,.75,trim);
+  }
+ }
+ cloister(-47,-36,8,true);cloister(-47,-24,8,true);
+ cloister(-47,-36,6,false);cloister(-31,-36,6,false);
+ // Recessed pointed portals keep the east–west walk open on both sides.
+ for(const x of [-47,-31]){
+  W.clear(x-.5,0,-32,x+.5,5.25,-26);
+  for(let i=-12;i<12;i++){
+   const z=-29+i*.25,t=Math.abs(i+.5)*.25;
+   for(let j=0;j<3;j++){
+    const r=2+j*.25,d=.5+j*.25;
+    const y=t>r?0:2.25+Math.sqrt((r+1)**2-(t+1)**2);
+    fill(x-d,y,z,x+d,6,z+.25,ashlar());
+    if(y)fill(x-d,y,z,x+d,y+.25,z+.25,j===1?stone[3]:trim);
+   }
+  }
+  for(const z of [-32,-27]){
+   fill(x-1.25,2,z,x+1.25,2.25,z+1,trim);
+   fill(x-1.25,0,z,x+1.25,.25,z+1,stone[3]);
+  }
+  fill(x-1.25,6,-32.25,x+1.25,6.25,-25.75,trim);
+ }
+ W.paint(-47,-36,-30,-23,stone[1]);
+ W.paint(-45,-34,-33,-31,grass[1]);W.paint(-45,-28,-33,-26,grass[0]);
+ // Romanesque nave and round apse behind the open gallery.
+ fill(-49,0,-47,-36,6,-40,stone[0]);
+ for(let j=0;j<16;j++)fill(-49.5,6+j*.25,-47.5+j*.25,-35.5,6.25+j*.25,-39.5-j*.25,tile[j%3]);
+ for(let j=0;j<12;j++){
+  const r=Math.sqrt(9-(j*.25)**2);
+  fill(-36+j*.25,0,-43.5-r,-35.75+j*.25,5,-43.5+r,stone[1]);
+  fill(-36+j*.25,5,-43.75-r,-35.75+j*.25,5.5,-43.25+r,tile[1]);
+ }
+ for(let x=-48;x<-36;x+=3){
+  fill(x,0,-40,x+.5,5.5,-39.5,stone[1]);
+  fill(x+1.5,3,-40.25,x+2,5,-40,pane);
+ }
  W.ground(-15,45,15,67,0,stone[1]);
- for(const x of [-10,0,10])house(x,70,0,5,3,9);
- arcade(-14,64,7,true);house(-5,66,0,2,2,15);
- const clock=new AF.Model(44,44,2);
+ // Paving bands follow the piers and turn into rings around the basin.
+ W.eachCol(-15,45,15,67,(_,__,k,x,z)=>{
+  const r=Math.hypot(x,z-58);
+  if(Math.abs(r-3.5)<.15||Math.abs(r-4.25)<.15)W.C[k]=stone[3];
+  else if(r<4.25)W.C[k]=stone[2];
+  else if((x+18)%4<.25||(z-44)%4<.25)W.C[k]=stone[0];
+ });
+ arcade(-14,64,7,true);
+ const rail=new AF.Model(44,16,12);
+ for(let i=0;i<44;i+=3)rail.box(i,0,0,i+1,15,1,iron);
+ for(const i of [0,43])rail.box(i,0,0,i+1,16,12,iron);
+ for(const y of [2,13,15])rail.box(0,y,0,44,y+1,1,iron);
+ const balcony=AF.meshModel(rail);
+ const plaster=palette(0xb76748,0xe6b265,0xebe0c6,0xc79973);
+ const shutter=col(0x355653);
+ for(let i=0;i<7;i++){
+  const x=-12+i*4,h=[9.75,9.75,10,10,10,7.25,9.5][i];
+  const wall=plaster[[0,0,2,2,2,1,3][i]];
+  fill(x-2,0,67,x+2,h,73,stone[0]);
+  fill(x-2,4.25,64,x+2,h,73,wall);
+  // Recessed shopfront behind the arcade.
+  fill(x-1.5,0,66.75,x+1.5,2.75,67,wood);
+  fill(x-1.25,.75,66.5,x+1.25,2.5,66.75,pane);
+  for(let n=-1;n<=1;n++)fill(x+n-.125,0,66.25,x+n+.125,2.75,66.75,wood);
+  fill(x-.25,3.75,64.5,x+.25,4,67,wood);
+  fill(x-.25,3.25,65.5,x+.25,3.75,66,gold);
+  for(const s of [-1,1]){
+   const a=x+s*2;
+   for(const y of [0,1.75,3.75])fill(a-.5,y,63.75,a+.5,y+.25,65,stone[0]);
+   fill(a-.25,4.25,63.75,a+.25,h,64.25,stone[2]);
+  }
+  fill(x-.25,3.25,63.5,x+.25,3.75,64,stone[0]);
+  for(let y=4.5;y+2<h;y+=2.75){
+   fill(x-1,y,63.75,x+1,y+2.25,64.5,wood);
+   fill(x-.75,y+.25,63.5,x+.75,y+2,64.25,pane);
+   fill(x-.125,y,63.25,x+.125,y+2.25,63.75,wood);
+   fill(x-.75,y+1.5,63.25,x+.75,y+1.75,63.75,wood);
+   for(const s of [-1,1]){
+    const a=x+s*1.25;
+    fill(a-.25,y,63.5,a+.25,y+2.25,64,i%2?shutter:stone[0]);
+   }
+   fill(x-1.25,y+2.25,63.25,x+1.25,y+2.5,64,trim);
+   fill(x-1.5,y-.25,62.75,x+1.5,y,64,stone[2]);
+   AF.placeStatic(balcony,x,y,63.125,0,{collide:false});
+   if(i%2===0){
+    fill(x-.75,y+.5,62.5,x+.75,y+.75,62.75,tile[0]);
+    fill(x-.75,y+.75,62.5,x+.75,y+1,62.75,grass[2]);
+    for(let j=-1;j<2;j++)fill(x+j*.5,y+1,62.5,x+j*.5+.25,y+1.25,62.75,j?tile[1]:trim);
+   }
+  }
+  fill(x-2,h,63.25,x+2,h+.25,73.5,wood);
+  for(let j=0;j<10;j++)fill(x-2,h+.25+j*.25,63.25+j*.5,x+2,h+.5+j*.25,73.5-j*.5,tile[(i+j%2)%3]);
+ }
+ // Side galleries leave both ends of the Alameda approach open.
+ for(const side of [-1,1]){
+  for(const z of [47,61.5]){
+   const x=side*18;
+   house(x,z,0,2,5,side===1?9:6);
+   arcade(side===1?13:-13.75,z-4,2,false);
+   fill(Math.min(x,side*13),4,z-4,Math.max(x,side*13),4.25,z+4,wood);
+   for(let j=0;j<6;j++){
+    const a=side*(12.75+j*.5);
+    fill(a-.25,4.25+j*.25,z-4,a+.5,4.5+j*.25,z+4,tile[j%2]);
+   }
+  }
+ }
+ // Clock pavilion, exposed bell and slate spire.
+ fill(-6,10,64,-2,14.25,68,stone[1]);
+ for(const y of [10.5,14,16.5])fill(-6.5,y,63.5,-1.5,y+.25,68.5,trim);
+ for(const x of [-5.75,-2.25])for(const z of [64.25,67.75])fill(x-.25,10, z-.25,x+.25,16.5,z+.25,stone[2]);
+ fill(-4.5,15,65.5,-3.5,16.5,66.5,col(0xb88039));
+ fill(-4.75,14.75,65.25,-3.25,15,66.75,col(0xe4ac52));
+ fill(-4.25,14.5,65.75,-3.75,15,66.25,iron);
+ for(let i=0;i<9;i++){
+  const r=2.25-i*.25;
+  fill(-4-r,16.75+i*.25,66-r,-4+r,17+i*.25,66+r,iron);
+ }
+ fill(-4.25,19,65.75,-3.75,19.5,66.25,gold);
+ const clock=new AF.Model(44,44,3);
  for(let i=0;i<44;i++)for(let j=0;j<44;j++){
   const r=Math.hypot(i-22,j-22);
-  if(r<22)clock.set(i,j,1,r>19?iron:trim);
+  if(r<22)clock.set(i,j,2,r>19?iron:trim);
  }
- clock.box(21,10,0,23,37,1,iron);
- AF.placeStatic(AF.meshModel(clock),-5,11.1,63.44,0,{collide:false});
+ for(let n=0;n<12;n++){
+  const a=n*Math.PI/6,x=Math.round(22+16*Math.cos(a)),y=Math.round(22+16*Math.sin(a));
+  clock.box(x-1,y-1,1,x+1,y+1,2,iron);
+ }
+ AF.placeStatic(AF.meshModel(clock),-4,11,63.75,0,{collide:false});
+ const hands=[10,15].map((h,i)=>{
+  const hand=AF.modelMesh(new AF.Model(2,h,1).box(0,0,0,2,h,1,iron));
+  hand.position.set(-4,12.375,63.6-i*.07);scene.add(hand);return hand;
+ });
  for(let x=-3;x<=3;x+=.25)for(let z=-3;z<=3;z+=.25){
-  const r=Math.hypot(x,z);
-  if(r<2.8)fill(x,0,58+z,x+.25,r>2.25?.75:.5,58.25+z,r>2.25?trim:col(0x528f91));
+  const r=Math.hypot(x+.125,z+.125);
+  if(r<2.65)fill(x,0,58+z,x+.25,r>2.25?.75:.5,58.25+z,r>2.25?trim:col(0x528f91));
+  if(r<1.1)fill(x,1.75,58+z,x+.25,2,58.25+z,trim);
  }
- fill(-.5,0,57.5,.5,2.5,58.5,stone[3]);fill(-1,2.25,57,1,2.5,59,trim);
+ fill(-.5,.5,57.5,.5,1.75,58.5,stone[3]);
+ fill(-.75,1.5,57.25,.75,1.75,58.75,stone[1]);
+ fill(-.25,2,57.75,.25,2.75,58.25,stone[0]);
+ fill(-.5,2.75,57.5,.5,3,58.5,trim);
+ const jets=new THREE.InstancedMesh(new THREE.BoxGeometry(.09,.12,.09),new THREE.MeshLambertMaterial({color:0xbcebed}),144);
+ const transform=new THREE.Matrix4();
+ scene.add(jets);
+ onTick('fuente',405,(_,t)=>{
+  hands[0].rotation.z=AF.time.hours*Math.PI/6;
+  hands[1].rotation.z=AF.time.hours*2*Math.PI;
+  for(let j=0;j<144;j++){
+   const a=Math.floor(j/18)*Math.PI/4,u=(j/18+t*1.4)%1,r=.4+1.6*u;
+   jets.setMatrixAt(j,transform.makeTranslation(r*Math.cos(a),2.85+1.1*u-3.45*u*u,58+r*Math.sin(a)));
+  }
+  jets.instanceMatrix.needsUpdate=true;
+ });
  for(let i=0;i<8;i++)if(i!==4)house(-31+i*8,37,0,i===3?2:3,4,6+i%2*3);
 });
 onBuild('otoño',400,()=>{
@@ -1311,7 +1537,7 @@ onBuild('otoño',400,()=>{
  const post=AF.meshModel(lamp);
  for(const s of [-1,1]){
   for(let z=-20;z<=20;z+=10)lantern(post,s*2.75,1,z);
-  for(let z=29;z<65;z+=12)lantern(post,s*3,0,z);
+  for(let z=29;z<65;z+=12)lantern(post,s*(z===53?10:3),0,z);
  }
  const bench=new AF.Model(32,16,10);
  for(let i=0;i<3;i++)bench.box(0,7,i*3,32,8,i*3+2,wood);
@@ -1320,11 +1546,11 @@ onBuild('otoño',400,()=>{
  const seat=AF.meshModel(bench);
  function poplar(x,z){
   const autumn=pick([palette(0xbc621f,0xe78325,0xffad39),palette(0xda9525,0xf6b532,0xffd961),palette(0x95852a,0xd1a432,0xffc33e)]);
-  const h=7+rng()*7;
-  fill(x-.25,0,z-.25,x+.25,h*.8,z+.25,wood);
+  const h=7+rng()*7,base=W.groundY(x,z);
+  fill(x-.25,base-.5,z-.25,x+.25,base+h*.8,z+.25,wood);
   for(let j=0;j<28;j++){
    const k=j/28,a=k*24,r=(1-k*.7)*1.45;
-   const X=x+Math.sin(a)*r*rng(),Z=z+Math.cos(a)*r*rng(),Y=2.8+k*(h-2.8);
+   const X=x+Math.sin(a)*r*rng(),Z=z+Math.cos(a)*r*rng(),Y=base+2.8+k*(h-2.8);
    const leaf=autumn[Math.min(2,Math.floor(k*2+rng()*1.25))];
    fill(X-r*.8,Y,Z-r*.8,X+r*.8,Y+1.4,Z+r*.8,leaf);
    for(let q=0;q<4;q++){
@@ -1342,6 +1568,26 @@ onBuild('otoño',400,()=>{
  for(let x=-74;x<-18;x+=6)for(let s of [-1,1]){
   poplar(x,55+s*4);AF.placeStatic(seat,x+3,0,55+s*3.5,s>0?2:0);
  }
+ for(let i=0;i<70;i++){
+  const x=-104+136*rng(),z=63+31*rng();
+  if(x<-18||x>20||z>78)poplar(x,z);
+ }
+ for(let i=0;i<24;i++)poplar(-84-rng()*17,34+rng()*33);
+ // Octagonal bandstand at the end of the avenue.
+ for(let i=0;i<8;i++){
+  const x=-79+2.75*Math.cos(i*Math.PI/4),z=55+2.75*Math.sin(i*Math.PI/4);
+  fill(x-.125,0,z-.125,x+.125,4,z+.125,iron);
+  fill(x-.25,3.4,z-.25,x+.25,3.9,z+.25,gold);
+ }
+ for(let j=0;j<15;j++){
+  const r=3.75-j*.25;
+  for(let dx=-r;dx<r;dx+=.25){
+   const span=Math.min(r,r*1.42-Math.abs(dx+.125));
+   fill(-79+dx,3.75+j*.25,55-span,-78.75+dx,4+j*.25,55+span,j===0?iron:j===14?gold:col(0x39716a));
+  }
+ }
+ sign(-14,50,2,['ALAMEDA >']);
+ for(let x=-18;x>-75;x-=12)lantern(post,x,0,51.9);
  const leaves=new THREE.InstancedMesh(new THREE.BoxGeometry(.14,.035,.09),new THREE.MeshStandardMaterial({color:0xffae34}),240);
  scene.add(leaves);
  const seeds=Array.from({length:240},()=>[rng()*95-61,pick([-27,25,55])+rng()*7-3,rng()*8]);
@@ -1365,6 +1611,65 @@ part(new AF.Model(9,8,9).box(1,0,1,8,6,8,skin).box(1,2,5,8,6,8,wood).box(0,5,0,9
 for(let s of [-1,1]){
  legs.push(part(new AF.Model(3,11,5).box(0,0,0,3,3,5,wood).box(0,3,1,3,11,5,pants),s*.125,11/16,0));
  arms.push(part(new AF.Model(3,10,4).box(0,0,0,3,2,4,skin).box(0,2,0,3,10,4,coat),s*5.5/16,19/16,-.05));
+}
+// Continuous pedestrian circuits. Distance along each straight and semicircle is in metres.
+const promenade={left:-68,right:-35,z:55,r:1,speed:1.28,site:'alameda'};
+const square={left:-6,right:6,z:57.5,r:3.75,speed:1.08,site:'plaza'};
+function walker(name,route,start,jacket,wool,hair,face,style){
+ const root=new THREE.Group(),limbs=[];
+ scene.add(root);
+ const body=new AF.Model(12,18,10)
+  .box(2,0,2,10,10,8,jacket).box(2,0,1,10,2,2,jacket)
+  .box(3,10,2,9,16,8,face).box(2,11,6,10,17,9,hair)
+  .box(2,15,1,10,17,8,hair).box(2,13,2,3,16,7,hair).box(9,13,2,10,16,7,hair)
+  .set(4,12,2,iron).set(7,12,2,iron).box(5,11,1,7,12,2,face)
+  .box(2,8,1,10,10,9,wool).box(3,4,0,5,9,2,wool);
+ for(let y=2;y<8;y+=2)body.set(6,y,1,trim);
+ if(style===0)body.box(1,14,0,11,15,10,wood).box(2,15,1,10,18,9,wool);
+ if(style===1)body.box(2,14,1,10,17,9,jacket).box(3,17,2,9,18,8,wool).box(2,10,2,3,14,7,hair);
+ if(style===2)body.box(2,8,7,10,15,10,hair).box(2,14,1,10,15,2,wool).box(1,14,2,3,16,4,wool);
+ const torso=AF.modelMesh(body);torso.position.y=10/16;root.add(torso);
+ for(const side of [-1,1]){
+  const leg=AF.modelMesh(new AF.Model(3,10,5).box(0,0,0,3,3,5,wood).box(0,3,1,3,10,5,pants),{anchor:[.5,1,.5]});
+  const arm=AF.modelMesh(new AF.Model(3,10,4).box(0,0,0,3,2,4,face).box(0,2,0,3,3,4,wool).box(0,3,0,3,10,4,jacket),{anchor:[.5,1,.5]});
+  leg.position.set(side*.125,10/16,0);arm.position.set(side*5.5/16,19/16,0);
+  root.add(leg,arm);limbs.push({side,leg,arm});
+ }
+ return {id:name.toLowerCase(),name,route,start,root,limbs};
+}
+const walkers=[
+ walker('Lola',promenade,6,col(0xb22f3d),trim,wood,skin,2),
+ walker('Martín',promenade,27,col(0x33578a),col(0xcb8923),iron,col(0x9d5739),0),
+ walker('Inés',promenade,53,col(0x6a4269),col(0xf4af30),col(0x9c4827),col(0xf6b88a),1),
+ walker('Pilar',square,8,col(0xe09b23),scarf,wood,skin,1),
+ walker('Leo',square,23,col(0x3c5044),trim,col(0xaca19a),col(0xeeb88c),0),
+ walker('Vera',square,40,col(0x924361),col(0x70c8c0),iron,col(0xac653e),2)
+];
+onTick('paseantes',420,(_,t)=>{
+ for(const {root,limbs,start,route} of walkers){
+  const {left,right,z,r,speed}=route,span=right-left,half=span+Math.PI*r;
+  const travel=start+t*speed,u=travel%(2*half),side=u<half?1:-1,d=u%half;
+  const angle=Math.max(0,d-span)/r;
+  const x=(side>0?left:right)+side*(Math.min(span,d)+r*Math.sin(angle));
+  const swing=.49*Math.sin(travel*5.3);
+  root.position.set(x,(10*(Math.cos(swing)-1)+2.5*Math.abs(Math.sin(swing)))/16,z-side*r*Math.cos(angle));
+  root.rotation.y=-side*Math.PI/2-angle;
+  root.visible=!photo?.walker||photo.walker===root;
+  for(const limb of limbs){
+   limb.leg.rotation.x=limb.side*swing;
+   limb.arm.rotation.x=-limb.side*swing*.85+.09;
+  }
+ }
+});
+function walkerPortrait(root){
+ const {x,z}=root.position;
+ for(const offset of [.42,-.42,0,.95,-.95,1.57]){
+  const a=root.rotation.y+offset,dx=-Math.sin(a),dz=-Math.cos(a);
+  let clear=true;
+  for(let d=.4;d<=3.3;d+=.2)if(AF.boxBlocked(x+d*dx,.85,z+d*dz,.16,.56)||vehicles.some(v=>overlaps(v,x+d*dx,z+d*dz,.2))){clear=false;break}
+  if(clear)return [x+3.1*dx,1.36,z+3.1*dz,x,.9,z];
+ }
+ return [x,3.8,z+1,x,.9,z];
 }
 // Golden hour and blue hour
 const sky=new THREE.Mesh(new THREE.SphereGeometry(600,32,24),new THREE.ShaderMaterial({
@@ -1439,6 +1744,56 @@ let frozen=false,demo=false,photo=null,stride=0,sprint=false,joyX=0,joyY=0;
 const held=()=>frozen||demo||!!photo;
 AF.simDelta=dt=>held()?0:dt;
 const distance=s=>Math.hypot(s.x-player.x,s.z-player.z);
+const moments={
+ ribera:['Avistar la ermita','San Saturio · La linterna sobre la roca'],
+ patio:['Seguir los arcos','San Juan · Cada arco salta una columna'],
+ plaza:['Lanzar una moneda','Un deseo en la fuente'],
+ alameda:['Agitar las hojas','Una ráfaga de otoño']
+};
+let moment=null;
+const memories=new Set();
+const closeSite=()=>!ride&&player.onGround&&sites.slice(1).find(s=>distance(s)<5);
+const sparks=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:0xffbd3f}),56);
+sparks.visible=false;sparks.frustumCulled=false;scene.add(sparks);
+const transform=new THREE.Object3D();
+function discover(){
+ if(held()||AF.mode!=='walk')return;
+ if(moment){moment=null;return}
+ const site=closeSite();if(!site)return;
+ moment={site,start:AF.clock.t};memories.add(site.id);
+}
+onTick('recuerdos',175,(_,t)=>{
+ sparks.visible=false;
+ if(!moment||demo||photo)return;
+ const u=(t-moment.start)/3.4,id=moment.site.id;
+ if(u>=1||distance(moment.site)>5||ride){moment=null;return}
+ avatar.visible=false;
+ const pose={
+  ribera:[5+11*u,1+6*u,-12,25,9+4*u,-41],
+  patio:[-42+6*u,2,-27,-39,3,-36],
+  plaza:[4,2.5,53,0,1.5,58],
+  alameda:[-49,1.7,55,-62,2,55]
+ }[id];
+ AF.camPose(...pose);
+ if(id==='ribera')return;
+ sparks.visible=true;sparks.count=id==='plaza'?1:56;
+ for(let i=0;i<sparks.count;i++){
+  const p=transform.position,f=i/56;
+  transform.rotation.set(u*18+i,i+u*5,u*9);
+  transform.scale.set(.16,.04,.12);
+  if(id==='plaza'){
+   const a=Math.min(1,u*2);
+   p.set(3-2.8*a,1.7+8*a*(1-a)-1.3*a,54+3*a);
+   if(a===1)sparks.visible=false;
+  }else if(id==='patio'){
+   const a=(u*2+f*.42)%1;
+   p.set(-43+4*a+4*Math.floor(u*2),2.2+2.7*Math.sqrt(4*a*(1-a)),-35.4);
+   transform.scale.setScalar(.08);
+  }else p.set(-53-9*u+Math.sin(i*17+u*8)*3,.1+Math.sin(Math.PI*u)*(1+4*f),55+Math.cos(i+u*6)*3);
+  transform.updateMatrix();sparks.setMatrixAt(i,transform.matrix);
+ }
+ sparks.instanceMatrix.needsUpdate=true;
+});
 
 // Adapted from voxel-world / 50-vehicles.js, coupe and whitewall wheels.
 function makeCoupe(v){
@@ -1688,6 +2043,11 @@ function hud(){
  $('view').textContent=player.fp?'FPS':'TPS';
 }
 function refresh(){
+ const site=closeSite();
+ $('discover').hidden=!site;
+ if(site)$('discover').textContent=(moment?moments[site.id][1]:((memories.has(site.id)?'✓ ':'')+moments[site.id][0]))+($('touch').hidden?' · F':'');
+ $('souvenir').hidden=visited.size<4;
+ $('souvenir').textContent=$('touch').hidden?'Guardar postal · P':'Guardar postal';
  const option=ride||nearby();
  $('mount').hidden=!option;
  const action=(ride?'Bajar':option?.name)+($('touch').hidden?' · E':'');
@@ -1695,7 +2055,8 @@ function refresh(){
  const runLabel=ride?'Frenar':'Correr';
  if($('run').textContent!==runLabel)$('run').textContent=runLabel;
  $('jump').hidden=!!ride;
- const target=sites.slice(1).filter(s=>!visited.has(s.id)).sort((a,b)=>distance(a)-distance(b))[0];
+ const routeLength=s=>player.z*s.z<0?Math.abs(player.x)+Math.abs(player.z-s.z)+Math.abs(s.x):distance(s);
+ const target=sites.slice(1).filter(s=>!visited.has(s.id)).sort((a,b)=>routeLength(a)-routeLength(b))[0];
  $('goal').textContent=target?'Visita los cuatro lugares · '+visited.size+'/4':'Paseo completo · 4/4';
  $('repeat').hidden=!!target;
  // Route across the bridge and through the two junctions, avoiding the river.
@@ -1703,8 +2064,8 @@ function refresh(){
  if(target){
   const side=Math.sign(target.z), progress=side*player.z;
   if(progress < -21 && Math.abs(player.x)>1.4)waypoint={x:0,z:side>0?-29:55};
-  else if(progress < 22)waypoint={x:0,z:side>0?52:-29};
-  else if(side>0&&target.id==='alameda'&&player.z<53&&player.x>-5)waypoint={x:0,z:55};
+  else if(progress < (side>0?48:27))waypoint={x:0,z:side>0?52:-29};
+  else if(side>0&&target.id==='alameda'&&player.x>-21&&Math.abs(player.z-54)>1)waypoint={x:Math.min(0,player.x),z:54};
  }
  const angle=target?Math.atan2(waypoint.x-player.x,player.z-waypoint.z)-player.yaw:0;
  $('next').textContent=target?'↑↗→↘↓↙←↖'[(Math.round(angle*4/Math.PI)%8+8)%8]+' '+target.name+' · '+Math.ceil(distance(target))+' m':'✓ Sigue explorando';
@@ -1759,7 +2120,8 @@ function walk(dt){
   avatar.position.y+=(11*(Math.cos(angle)-1)+2.5*Math.sin(angle))/16;
  }
  avatar.scale.y=1-.045*Math.sin(Math.PI*landingTime/.18);
- const eye=p.y+(ride===car?(p.fp?1.32:2.1):ride?1.88:1.62),cp=Math.cos(p.pitch),sp=Math.sin(p.pitch);
+ const lift=p.fp||ride?0:.4*AF.smooth(.12,.44,p.pitch);
+ const eye=p.y+(ride===car?(p.fp?1.32:2.1):ride?1.88:1.62+lift),cp=Math.cos(p.pitch),sp=Math.sin(p.pitch);
  let boom=0;
  if(!p.fp){
   const limit=ride===car?6:ride?4.5:maxBoom;let clearance=limit;
@@ -1799,6 +2161,7 @@ onTick('encuadre',180,()=>{
  sky.position.copy(camera.position);
 });
 function move(s){
+ moment=null;
  const changed=!!ride||AF.mode!=='walk'||!!photo||distance(s)>.001||player.y!==0||player.yaw!==s.yaw||player.pitch!==(s.id==='ribera'?.44:s.id==='plaza'?.23:-.13)||player.fp;
  if(!changed)return false;
  if(ride)ride.speed=0;ride=null;photo=null;demo=false;
@@ -1813,7 +2176,10 @@ function reset(){photo=null;AF.modes[AF.mode]?.update(0);hud()}
 function catalog(){
  return {
  items:vehicles.map(v=>({id:v.id,name:v.name,description:v===bike?'Pedalea con la palanca y gira a los lados.':'Conduce por la calzada entre la plaza y el puente.',stats:{'máx. m/s':v.max,x:+v.x.toFixed(1),z:+v.z.toFixed(1)}})),
- characters:[{id:'viajero',name:'Viajero',description:'Recorre Soria a pie con mochila y bufanda.',stats:{altura:player.h,ojos:1.62}}],
+ characters:[{id:'viajero',name:'Viajero',description:'Recorre Soria a pie con mochila y bufanda.',stats:{altura:player.h,ojos:1.62}},
+ ...walkers.map(({id,name,route,root})=>({id,name,location:route.site,
+  description:route===promenade?'Pasea bajo los álamos de la Alameda de Cervantes.':'Da la vuelta a la fuente de la Plaza Mayor.',
+  stats:{'m/s':route.speed,x:+root.position.x.toFixed(2),z:+root.position.z.toFixed(2)}}))],
  locations:sites.map(({id,name,x,z,description})=>({id,name,description,stats:{x,z}})),
  quests:[{id:'paseo',name:'Paseo por Soria',description:'Visita los cuatro lugares en cualquier orden.',stats:{visitas:visited.size,total:sites.length-1}}],
  mechanics:[{id:'vista',name:'Cámara a pie',description:'Alterna entre primera y tercera persona con V.',stats:{vista:player.fp?'FPS':'TPS',sensibilidad:+$('sens').value}},
@@ -1823,13 +2189,14 @@ function catalog(){
 function focus(group,id){
  const entry=Object.entries(catalog()).find(([g])=>g===group)?.[1].find(e=>e.id===id);
  if(!entry)return false;
- const actor=group==='characters';
+ const actor=group==='characters'&&id==='viajero';
+ const walker=walkers.find(w=>w.id===id)?.root;
  const v=vehicles.find(w=>w.id===id);
  const d=(v===car?4.6:2.1)*Math.max(1,(demo&&camera.aspect<.8?.64:1)/camera.aspect);
  const pose=v?[v.x+(v===car?1:-1)*d,v===car?3:1.5,v.z-d*(v===car?.28:.65),v.x,v===car?.8:.6,v.z]:sites.find(s=>s.id===id)?.photo??({
  viajero:[1,1.3,1,.0,.88,4],vista:[0,1.62,4,0,1,-22],luz:[4.6,3,4.6,2.75,3.35,0],paseo:[-27,45,34,-8,0,0]
  })[id];
- photo={pose,actor};hud();
+ photo={pose:walker?walkerPortrait(walker):pose,actor,walker};hud();
  const detail=v
   ? (ride===v?'En uso':v===bike?'Aparcada':'Aparcado')+' · Hasta '+(v.max*3.6).toLocaleString('es-ES')+' km/h'
   : Object.entries(entry.stats).filter(([k])=>k!=='x'&&k!=='z').map(([k,value])=>k+' '+value).join(' · ');
@@ -1860,7 +2227,7 @@ window.__STUDIO__={
  setTimeOfDay(h){if(!Number.isFinite(h)||h<0||h>=24)return false;AF.time.hours=h;AF.timeTick(0);return true},
  setFrozen(b){if(typeof b!=='boolean')return false;frozen=b;return true},
  unlockDemoMode(){return true},exportCatalog:catalog,focusEntity:focus,resetView:reset,
- getMetrics:()=>({fps:AF.fps,drawCalls:renderer.info.render.calls,activeEntities:sites.length+1+vehicles.length,state:demo?'demo':photo?'focus':AF.mode==='walk'?'playing':'title'})
+ getMetrics:()=>({fps:AF.fps,drawCalls:renderer.info.render.calls,activeEntities:sites.length+1+vehicles.length+walkers.length,state:demo?'demo':photo?'focus':AF.mode==='walk'?'playing':'title'})
 };
 AF.setMode('aerial');hud();
 const sens=$('sens');
@@ -1873,8 +2240,21 @@ function lock(e){
  }
 }
 $('mount').onclick=mount;
+$('discover').onclick=discover;
+function postcard(){
+ if(held()||visited.size<4)return;
+ AF.renderFrame();
+ const card=document.createElement('canvas'),ctx=card.getContext('2d');
+ card.width=cv.width+48;card.height=cv.height+104;
+ ctx.fillStyle='#fff3d8';ctx.fillRect(0,0,card.width,card.height);ctx.drawImage(cv,24,24);
+ ctx.fillStyle='#26363d';ctx.font='italic 25px Georgia';
+ ctx.fillText('Soria   ·   Un otoño junto al Duero',24,card.height-32,cv.width);
+ const a=document.createElement('a');a.download='Soria.png';a.href=card.toDataURL();a.click();
+}
+$('souvenir').onclick=postcard;
 $('start').onclick=e=>{move(sites[0]);cv.focus();lock(e)};
 $('repeat').onclick=()=>{visited.clear();
+ memories.clear();moment=null;
  for(const v of vehicles){
   Object.assign(v,v.home,{speed:0,yaw:0});
   v.root.rotation.y=0;v.root.position.set(v.x,0,v.z);
@@ -1888,6 +2268,8 @@ addEventListener('keydown',e=>{
  if(e.code==='F9'){e.preventDefault();toggle()}
  if(e.code==='Escape'){release();if(demo)toggle();else if(photo)reset()}
  if(e.code==='KeyE')mount();
+ if(e.code==='KeyF')discover();
+ if(e.code==='KeyP')postcard();
  if(e.code==='KeyV'&&AF.mode==='walk')$('view').click();
  if(e.code==='Enter'&&AF.mode==='aerial'&&!held()&&e.target===document.body)move(sites[0]);
 });

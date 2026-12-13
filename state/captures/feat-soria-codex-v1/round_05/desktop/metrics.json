@@ -1,0 +1,55 @@
+{
+  "seconds": 48.435,
+  "samples": [
+    {
+      "fps": 240.18453490454522,
+      "drawCalls": 109,
+      "activeEntities": 14,
+      "state": "playing",
+      "triangles": 3062922
+    },
+    {
+      "fps": 239.6622941629062,
+      "drawCalls": 100,
+      "activeEntities": 14,
+      "state": "playing",
+      "triangles": 2787842
+    },
+    {
+      "fps": 240.08414584794448,
+      "drawCalls": 109,
+      "activeEntities": 14,
+      "state": "playing",
+      "triangles": 2900096
+    },
+    {
+      "fps": 239.99337447070175,
+      "drawCalls": 109,
+      "activeEntities": 14,
+      "state": "playing",
+      "triangles": 3062922
+    },
+    {
+      "fps": 239.9928244783453,
+      "drawCalls": 225,
+      "activeEntities": 14,
+      "state": "playing",
+      "triangles": 4483592
+    },
+    {
+      "fps": 240.13531074540612,
+      "drawCalls": 224,
+      "activeEntities": 14,
+      "state": "playing",
+      "triangles": 4445152
+    },
+    {
+      "fps": 239.98767197756453,
+      "drawCalls": 188,
+      "activeEntities": 14,
+      "state": "playing",
+      "triangles": 4390358
+    }
+  ],
+  "errors": []
+}
