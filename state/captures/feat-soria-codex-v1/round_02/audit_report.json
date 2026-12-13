@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "round": 2,
+  "started_at": "2026-12-13T00:49:18.458Z",
+  "finished_at": "2026-12-13T00:49:27.770Z",
+  "url": "http://127.0.0.1:55974",
+  "project": "soria-voxel-v2",
+  "worktree": "feat-soria-codex-v1",
+  "capture_dir": "state/captures/feat-soria-codex-v1/round_02",
+  "build": {
+    "mode": "source",
+    "root": "C:\\Users\\cesar\\Documents\\AI GAME DEV STUDIO\\projects\\soria-voxel-v2\\game",
+    "ok": true
+  },
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "webgl": true,
+  "studio": {
+    "exists": true,
+    "version": "1.0",
+    "methods": {
+      "listSpots": true,
+      "goToSpot": true,
+      "setTimeOfDay": true,
+      "setFrozen": true,
+      "unlockDemoMode": true,
+      "exportCatalog": true,
+      "focusEntity": true,
+      "getMetrics": true
+    },
+    "ok": true
+  },
+  "title_capture": "state/captures/feat-soria-codex-v1/round_02/00_title.png",
+  "spots": [
+    {
+      "name": "Puente medieval",
+      "moved": true,
+      "capture": "state/captures/feat-soria-codex-v1/round_02/spot_01_puente-medieval.png",
+      "metrics": {
+        "fps": 239.76651924626583,
+        "drawCalls": 42,
+        "activeEntities": 6,
+        "state": "playing"
+      }
+    },
+    {
+      "name": "Ribera del Duero",
+      "moved": true,
+      "capture": "state/captures/feat-soria-codex-v1/round_02/spot_02_ribera-del-duero.png",
+      "metrics": {
+        "fps": 239.759934717035,
+        "drawCalls": 27,
+        "activeEntities": 6,
+        "state": "playing"
+      }
+    },
+    {
+      "name": "San Juan de Duero",
+      "moved": true,
+      "capture": "state/captures/feat-soria-codex-v1/round_02/spot_03_san-juan-de-duero.png",
+      "metrics": {
+        "fps": 240.20741730959904,
+        "drawCalls": 27,
+        "activeEntities": 6,
+        "state": "playing"
+      }
+    },
+    {
+      "name": "Plaza Mayor",
+      "moved": true,
+      "capture": "state/captures/feat-soria-codex-v1/round_02/spot_04_plaza-mayor.png",
+      "metrics": {
+        "fps": 239.9759184006394,
+        "drawCalls": 24,
+        "activeEntities": 6,
+        "state": "playing"
+      }
+    },
+    {
+      "name": "Alameda de Cervantes",
+      "moved": true,
+      "capture": "state/captures/feat-soria-codex-v1/round_02/spot_05_alameda-de-cervantes.png",
+      "metrics": {
+        "fps": 239.79846476720584,
+        "drawCalls": 23,
+        "activeEntities": 6,
+        "state": "playing"
+      }
+    }
+  ],
+  "catalog": {
+    "items": [],
+    "characters": [
+      {
+        "id": "viajero",
+        "name": "Viajero",
+        "description": "Recorre Soria a pie con mochila y bufanda.",
+        "location": null,
+        "stats": {
+          "altura": 1.75,
+          "ojos": 1.62
+        }
+      }
+    ],
+    "locations": [
+      {
+        "id": "puente",
+        "name": "Puente medieval",
+        "description": "Cinco arcos de piedra sobre el Duero.",
+        "location": null,
+        "stats": {
+          "x": 0,
+          "z": 4
+        }
+      },
+      {
+        "id": "ribera",
+        "name": "Ribera del Duero",
+        "description": "Mirador de la ermita de San Saturio.",
+        "location": null,
+        "stats": {
+          "x": 14,
+          "z": -27
+        }
+      },
+      {
+        "id": "patio",
+        "name": "San Juan de Duero",
+        "description": "Patio abierto entre arcos de piedra.",
+        "location": null,
+        "stats": {
+          "x": -39,
+          "z": -29
+        }
+      },
+      {
+        "id": "plaza",
+        "name": "Plaza Mayor",
+        "description": "Fuente y torre del reloj.",
+        "location": null,
+        "stats": {
+          "x": 0,
+          "z": 52
+        }
+      },
+      {
+        "id": "alameda",
+        "name": "Alameda de Cervantes",
+        "description": "Paseo de álamos y bancos.",
+        "location": null,
+        "stats": {
+          "x": -55,
+          "z": 55
+        }
+      }
+    ],
+    "quests": [
+      {
+        "id": "paseo",
+        "name": "Paseo por Soria",
+        "description": "Visita los cuatro lugares en cualquier orden.",
+        "location": null,
+        "stats": {
+          "visitas": 0,
+          "total": 4
+        }
+      }
+    ],
+    "mechanics": [
+      {
+        "id": "vista",
+        "name": "Cámara a pie",
+        "description": "Alterna entre primera y tercera persona con V.",
+        "location": null,
+        "stats": {
+          "vista": "TPS",
+          "sensibilidad": 0.0022
+        }
+      },
+      {
+        "id": "luz",
+        "name": "Luz del Duero",
+        "description": "El sol baja y se encienden los faroles.",
+        "location": null,
+        "stats": {
+          "hora": 18.09,
+          "minutosPorDia": 12
+        }
+      }
+    ]
+  },
+  "entity_captures": [
+    {
+      "group": "characters",
+      "id": "viajero",
+      "capture": "state/captures/feat-soria-codex-v1/round_02/wiki_characters_viajero.png"
+    },
+    {
+      "group": "locations",
+      "id": "puente",
+      "capture": "state/captures/feat-soria-codex-v1/round_02/wiki_locations_puente.png"
+    },
+    {
+      "group": "locations",
+      "id": "ribera",
+      "capture": "state/captures/feat-soria-codex-v1/round_02/wiki_locations_ribera.png"
+    },
+    {
+      "group": "locations",
+      "id": "patio",
+      "capture": "state/captures/feat-soria-codex-v1/round_02/wiki_locations_patio.png"
+    },
+    {
+      "group": "locations",
+      "id": "plaza",
+      "capture": "state/captures/feat-soria-codex-v1/round_02/wiki_locations_plaza.png"
+    },
+    {
+      "group": "locations",
+      "id": "alameda",
+      "capture": "state/captures/feat-soria-codex-v1/round_02/wiki_locations_alameda.png"
+    },
+    {
+      "group": "quests",
+      "id": "paseo",
+      "capture": "state/captures/feat-soria-codex-v1/round_02/wiki_quests_paseo.png"
+    },
+    {
+      "group": "mechanics",
+      "id": "vista",
+      "capture": "state/captures/feat-soria-codex-v1/round_02/wiki_mechanics_vista.png"
+    },
+    {
+      "group": "mechanics",
+      "id": "luz",
+      "capture": "state/captures/feat-soria-codex-v1/round_02/wiki_mechanics_luz.png"
+    }
+  ],
+  "metrics": {
+    "fps": 240.48642979839295,
+    "drawCalls": 29,
+    "activeEntities": 6,
+    "state": "playing",
+    "canvas": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "request_failures": [],
+  "api_errors": [],
+  "warnings": [],
+  "ok": true,
+  "wiki": {
+    "generated_at": "2026-12-13T00:49:27.596Z",
+    "counts": {
+      "items": 0,
+      "characters": 1,
+      "locations": 5,
+      "quests": 1,
+      "mechanics": 2
+    },
+    "captured": 9
+  }
+}

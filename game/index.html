@@ -1192,7 +1192,7 @@ onBuild('otoño',400,()=>{
   fill(x-.125,0,z-.125,x+.125,2.75,z+.125,wood);
   lines.forEach((text,i)=>{
    const board=AF.meshModel(AF.textModel(text,trim,{bg:wood,pad:2}),{vs:.045});
-   AF.placeStatic(board,x,2.12-i*.56,z+(rot?-.2:.2),rot,{collide:false});
+   AF.placeStatic(board,x,2.12-i*.56,z+(rot?-.3:.3),rot,{collide:false});
   });
  }
  sign(-3.75,-31.75,0,['< SAN JUAN','RIBERA >']);
@@ -1288,7 +1288,8 @@ const $=id=>document.getElementById(id);
 const player=AF.player={x:0,y:0,z:4,yaw:0,pitch:-.13,fp:false,h:1.75,r:.28,onGround:true,vy:0};
 const safeGround=new THREE.Vector3(player.x,player.y,player.z);
 const maxBoom=3.5;
-let cameraDistance=maxBoom,landingTime=0;
+let cameraDistance=maxBoom,landingTime=0,gait=0;
+let showcaseSite=null;
 const visited=new Set(), I=AF.input, cv=$('cv');
 let frozen=false,demo=false,photo=null,stride=0,sprint=false,joyX=0,joyY=0;
 const held=()=>frozen||demo||!!photo;
@@ -1336,13 +1337,27 @@ function walk(dt){
    // A footprint corner alone can keep the body up beyond a ledge.
    if(AF.surfaceBelow(p.x,p.z,p.y+.05,1)>=p.y-.001)safeGround.set(p.x,p.y,p.z);
    if(!onGround)landingTime=.18;
-   stride+=Math.hypot(x-p.x,z-p.z)*4;
+   const distanceMoved=Math.hypot(x-p.x,z-p.z);
+   const pace=Math.min(1,distanceMoved/(dt*6));
+   // Longer strides at a run. Fade to a planted stance when blocked.
+   stride+=distanceMoved*(4.4-1.6*pace);
+   gait=AF.lerp(gait,pace,1-Math.exp(-18*dt));
   }
-  for(const s of sites.slice(1))if(distance(s)<4&&p.onGround&&p.y<.3)visited.add(s.id);
-  const swing=p.onGround?(p.x!==x||p.z!==z?Math.sin(stride)*.56:0):.45;
-  legs.forEach((l,i)=>{l.rotation.x=i?swing:-swing;arms[i].rotation.x=-l.rotation.x});
+  // A showcase arrival only counts after leaving and returning on foot.
+  if(showcaseSite&&distance(showcaseSite)>=4)showcaseSite=null;
+  for(const s of sites.slice(1))if(s!==showcaseSite&&distance(s)<4&&p.onGround&&p.y<.3)visited.add(s.id);
+  const swing=p.onGround?Math.sin(stride)*Math.sqrt(gait)*.78:.45;
+  legs.forEach((l,i)=>{
+   l.rotation.x=i?swing:-swing;
+   arms[i].rotation.x=-l.rotation.x*.85;
+  });
  }
  avatar.position.set(p.x,p.y,p.z);avatar.rotation.y=-p.yaw;
+ // Keep the supporting boot on the deck as the legs rotate about the hip.
+ if(p.onGround){
+  const angle=Math.abs(legs[0].rotation.x);
+  avatar.position.y+=(11*(Math.cos(angle)-1)+2.5*Math.sin(angle))/16;
+ }
  avatar.scale.y=1-.045*Math.sin(Math.PI*landingTime/.18);
  const eye=p.y+1.62,cp=Math.cos(p.pitch),sp=Math.sin(p.pitch);
  let boom=0;
@@ -1382,6 +1397,9 @@ function move(s){
  const changed=AF.mode!=='walk'||!!photo||distance(s)>.001||player.y!==0||player.yaw!==s.yaw||player.pitch!==(s.id==='ribera'?.44:s.id==='plaza'?.23:-.13)||player.fp;
  if(!changed)return false;
  photo=null;demo=false;
+ showcaseSite=s===sites[0]?null:s;
+ gait=stride=0;
+ for(const limb of [...legs,...arms])limb.rotation.x=0;
  safeGround.set(s.x,0,s.z);cameraDistance=maxBoom;landingTime=0;
  Object.assign(player,{x:s.x,y:0,z:s.z,yaw:s.yaw,pitch:s.id==='ribera'?.44:s.id==='plaza'?.23:-.13,fp:false,vy:0,onGround:true});
  AF.setMode('walk');walk(0);hud();return true;
