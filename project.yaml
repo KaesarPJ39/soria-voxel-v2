@@ -1,0 +1,31 @@
+slug: soria-voxel-v2
+title: Soria Voxel V2
+idea: >-
+  Demo rápida y jugable en estilo Voxel World ambientada en una versión miniaturizada pero inmediatamente reconocible de
+  la ciudad de Soria en otoño dorado. El jugador aparece en el puente medieval de piedra sobre el río Duero y puede
+  pasear a pie (y conducir bicicleta o coche clásico), entrar en edificios transitables sin cortes a negro y explorar 4
+  zonas icónicas conectadas a escala coherente: 1) Margen del río Duero con álamos dorados y la Ermita de San Saturio
+  incrustada en la roca sobre el agua, 2) Claustro al aire libre de los Arcos de San Juan de Duero con arcos
+  entrelazados, 3) Plaza Mayor con soportales de piedra, fuente central, torre del reloj y taberna castellana
+  transitable, 4) Alameda de Cervantes (La Dehesa) con paseantes. Usa imported.voxel-world como barra de calidad visual
+  y consulta las referencias en docs/art-bible/. Prioriza luz cálida de atardecer otoñal, ciclo día/noche, controles
+  TPS/FPS nítidos sin invertir, Demo Mode (F9) con teletransporte directo y cumplimiento estricto de window.__STUDIO__.
+template: web-single-html
+created_at: '2026-12-13T00:30:59.105Z'
+studio_version: 1.0.0
+skills:
+  - imported.voxel-world
+runners:
+  architect: codex-astra-med
+  builder: codex-astra-med
+  reviewer: codex-astra-med-review
+  doc_sync: opencode-deepseek-1017
+target_score: 9
+budget:
+  max_usd: 2
+  max_rounds: 12
+  max_minutes: 180
+git:
+  isolated: true
+  tag: v1.0.0
+worktree_label: feat-soria-demo-v1

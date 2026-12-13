@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "title": "Soria Voxel V2",
+  "target_score": 9,
+  "locked_keep": [
+    {
+      "id": "studio_contract",
+      "note": "window.__STUDIO__ API and auditor behavior are immutable."
+    },
+    {
+      "id": "fps_controls",
+      "note": "Pointer Lock FPS/TPS, non-inverted look, sensitivity setting."
+    },
+    {
+      "id": "human_scale",
+      "note": "1.75 m character, 2.2 m+ doors, no black interiors."
+    },
+    {
+      "id": "real_wiki",
+      "note": "Wiki data only from exportCatalog(); never invented."
+    }
+  ],
+  "milestones": [
+    {
+      "id": "m0_vision",
+      "phase": 0,
+      "title": "Vision, GDD and scope lock",
+      "status": "in_progress",
+      "acceptance": [
+        "GDD v1 with pillars and complete core loop",
+        "Roadmap atomic and scheduled",
+        "Art bible palette and scale references"
+      ],
+      "locked_keep": []
+    },
+    {
+      "id": "m1_scaffold",
+      "phase": 1,
+      "title": "Playable scaffold + studio contract",
+      "status": "todo",
+      "acceptance": [
+        "Build/load is clean",
+        "Playwright 0 console/page errors",
+        "window.__STUDIO__ all methods operational"
+      ],
+      "locked_keep": [
+        "studio_contract"
+      ]
+    },
+    {
+      "id": "m2_traversal",
+      "phase": 1,
+      "title": "Traversal, camera and game feel",
+      "status": "todo",
+      "acceptance": [
+        "FPS/TPS pointer lock, sensitivity slider, no inversion",
+        "Player scale 1.75 m and readable collision",
+        "Jump, sprint and landing feedback"
+      ],
+      "locked_keep": [
+        "fps_controls",
+        "human_scale"
+      ]
+    },
+    {
+      "id": "m3_loop",
+      "phase": 2,
+      "title": "Core objective loop",
+      "status": "todo",
+      "acceptance": [
+        "A start-to-win loop under 3 minutes",
+        "No soft-lock; objective updates",
+        "Three discoverable objective beats"
+      ],
+      "locked_keep": [
+        "studio_contract"
+      ]
+    },
+    {
+      "id": "m4_world",
+      "phase": 2,
+      "title": "World art, landmarks and interiors",
+      "status": "todo",
+      "acceptance": [
+        "Three visually distinct spots",
+        "Door openings >= 2.2 m, interiors lit",
+        "Fog/lighting never hides geometry"
+      ],
+      "locked_keep": [
+        "human_scale"
+      ]
+    },
+    {
+      "id": "m5_wiki",
+      "phase": 3,
+      "title": "Living GDD + real Wiki reconciliation",
+      "status": "todo",
+      "acceptance": [
+        "wiki.json from engine only",
+        "Every entity has a real capture",
+        "GDD matches implemented mechanics"
+      ],
+      "locked_keep": [
+        "real_wiki"
+      ]
+    },
+    {
+      "id": "m6_polish",
+      "phase": 4,
+      "title": "Integral playtest and polish",
+      "status": "todo",
+      "acceptance": [
+        "Reviewer score >= target",
+        "0 console errors and stable FPS",
+        "Mobile 390 px usable"
+      ],
+      "locked_keep": [
+        "fps_controls",
+        "real_wiki"
+      ]
+    },
+    {
+      "id": "m7_ship",
+      "phase": 5,
+      "title": "Production build, tag and skill harvest",
+      "status": "todo",
+      "acceptance": [
+        "game/dist or single-file build validated",
+        "Production gate complete",
+        "Git tag v1.0.0 and harvested skill"
+      ],
+      "locked_keep": [
+        "production_gate"
+      ]
+    }
+  ],
+  "updated_at": "2026-12-13T00:30:59.135Z"
+}

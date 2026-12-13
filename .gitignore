@@ -1,0 +1,7 @@
+node_modules/
+game/node_modules/
+.vite/
+.env
+.env.*
+*.log
+state/captures/_tmp/

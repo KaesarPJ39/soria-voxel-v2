@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "phase": 0,
+  "round": 0,
+  "status": "idle",
+  "score": 0,
+  "target_score": 9,
+  "runner": "codex-astra-med",
+  "runner_role": "architect",
+  "failovers": [],
+  "started_at": null,
+  "updated_at": "2026-12-13T00:30:59.105Z",
+  "elapsed_seconds": 0,
+  "estimated_cost_usd": 0,
+  "last_error": null,
+  "last_audit": null,
+  "circuit_breaker": {
+    "stagnant": 0,
+    "build_failures": 0,
+    "tripped": false,
+    "reason": null
+  },
+  "engine_hashes": {
+    "audit-playwright.mjs": "8d80e0210e5b6081a9edbabe9110715717f58a90b1ec5ccfdfbb64cb09586649",
+    "reviewer-rubric.md": "98fb616fef96e87d2573af11980edcb6f6651442882c15b865db9b76649d1d99"
+  },
+  "worktree": "feat-soria-demo-v1",
+  "pid": null,
+  "runners": {
+    "architect": "codex-astra-med",
+    "builder": "codex-astra-med",
+    "reviewer": "codex-astra-med-review",
+    "doc_sync": "opencode-deepseek-1017"
+  }
+}

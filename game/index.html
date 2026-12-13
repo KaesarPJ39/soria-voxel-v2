@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="theme-color" content="#071016" />
+  <title>Soria Voxel V2</title>
+  <style>
+    :root {
+      --ink: #e8f7f3;
+      --muted: #89a6a3;
+      --panel: rgba(7, 18, 24, .86);
+      --line: rgba(124, 240, 212, .22);
+      --mint: #7cf0d4;
+      --amber: #ffc46b;
+      --danger: #ff7b7b;
+      --shadow: 0 18px 60px rgba(0, 0, 0, .5);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #071016; color: var(--ink); }
+    body {
+      font: 14px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+    #app, canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+    #hud { position: fixed; inset: 0; pointer-events: none; z-index: 4; }
+    .brand {
+      position: absolute; top: 18px; left: 20px; display: flex; align-items: center; gap: 11px;
+      text-shadow: 0 2px 18px #000; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .brand-mark {
+      width: 30px; height: 30px; border: 1px solid var(--mint); border-radius: 9px;
+      display: grid; place-items: center; color: var(--mint); font-size: 17px;
+      box-shadow: inset 0 0 18px rgba(124, 240, 212, .16), 0 0 24px rgba(124, 240, 212, .12);
+    }
+    .brand b { display: block; font-size: 12px; }
+    .brand span { display: block; font-size: 9px; color: var(--muted); letter-spacing: .22em; }
+    .topright { position: absolute; top: 18px; right: 20px; display: flex; gap: 8px; align-items: center; pointer-events: auto; }
+    .chip {
+      border: 1px solid var(--line); background: rgba(4, 12, 17, .7); backdrop-filter: blur(10px);
+      border-radius: 999px; padding: 7px 12px; font-size: 11px; color: #c8e8e2; letter-spacing: .04em;
+    }
+    .chip b { color: var(--mint); font-weight: 600; }
+    .objective {
+      position: absolute; left: 20px; bottom: 20px; width: min(340px, calc(100vw - 40px));
+      background: linear-gradient(145deg, rgba(8, 22, 28, .91), rgba(5, 14, 19, .78));
+      border: 1px solid var(--line); border-radius: 14px; padding: 13px 15px; box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .eyebrow { font-size: 9px; color: var(--mint); letter-spacing: .24em; text-transform: uppercase; margin-bottom: 5px; }
+    .objective strong { font-size: 14px; font-weight: 600; display: block; }
+    .objective p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+    .shards { display: flex; gap: 5px; margin-top: 9px; }
+    .shard-pip { width: 24px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.1); }
+    .shard-pip.on { background: var(--amber); box-shadow: 0 0 12px var(--amber); }
+    .controls {
+      position: absolute; right: 20px; bottom: 20px; text-align: right; color: var(--muted);
+      font-size: 10px; letter-spacing: .06em; line-height: 1.8; text-shadow: 0 2px 12px #000;
+    }
+    .controls kbd {
+      display: inline-block; min-width: 20px; padding: 1px 5px; margin-left: 4px; border-radius: 4px;
+      border: 1px solid rgba(255,255,255,.2); color: #d8f6f0; font: 10px/1.5 ui-monospace, monospace;
+      background: rgba(0,0,0,.28); text-align: center;
+    }
+    .crosshair {
+      position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px;
+      border-radius: 50%; background: rgba(232, 255, 250, .85); box-shadow: 0 0 8px var(--mint);
+      opacity: 0; transition: opacity .2s;
+    }
+    body.fps .crosshair { opacity: .8; }
+    #interact {
+      position: absolute; left: 50%; bottom: 25%; transform: translateX(-50%);
+      border: 1px solid var(--line); background: rgba(4, 12, 17, .85); border-radius: 9px;
+      padding: 8px 14px; font-size: 12px; color: #d8f6f0; opacity: 0; transition: opacity .16s;
+    }
+    #interact.show { opacity: 1; }
+    #toast {
+      position: absolute; left: 50%; top: 15%; transform: translate(-50%, -10px); opacity: 0;
+      background: rgba(7, 24, 29, .93); border: 1px solid var(--line); border-radius: 10px;
+      padding: 9px 16px; font-size: 12px; color: var(--ink); transition: .2s; box-shadow: var(--shadow);
+      pointer-events: none;
+    }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .overlay {
+      position: fixed; inset: 0; z-index: 10; display: grid; place-items: center;
+      background: radial-gradient(ellipse at 52% 40%, rgba(5, 25, 30, .02), rgba(2, 7, 10, .58) 78%);
+    }
+    .overlay.hidden, .hidden { display: none !important; }
+    .title-card { text-align: center; max-width: 660px; padding: 30px; }
+    .title-kicker { color: var(--mint); font-size: 10px; letter-spacing: .42em; text-transform: uppercase; margin-bottom: 18px; }
+    .title-card h1 {
+      margin: 0; font-size: clamp(44px, 9vw, 92px); line-height: .9; letter-spacing: -.055em;
+      font-weight: 700; text-shadow: 0 0 70px rgba(124, 240, 212, .23);
+    }
+    .title-card h1 em { font-style: normal; color: var(--amber); }
+    .title-card .sub { color: #a3c5bf; margin: 22px auto 0; max-width: 470px; font-size: 13px; }
+    .start {
+      margin-top: 30px; border: 1px solid var(--mint); color: #071016; background: var(--mint);
+      border-radius: 8px; padding: 12px 25px; font: 600 12px/1 inherit; letter-spacing: .16em;
+      text-transform: uppercase; cursor: pointer; box-shadow: 0 0 30px rgba(124, 240, 212, .22);
+    }
+    .start:hover { background: #a9ffe9; }
+    .title-meta { margin-top: 18px; color: #607f7b; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+    #demo {
+      z-index: 11; background: rgba(2, 8, 11, .9); display: block; overflow: auto; padding: 6vh 20px;
+    }
+    .demo-card {
+      max-width: 880px; margin: 0 auto; border: 1px solid var(--line); border-radius: 18px;
+      background: linear-gradient(150deg, rgba(11, 29, 35, .96), rgba(4, 12, 16, .97));
+      padding: 26px; box-shadow: var(--shadow);
+    }
+    .demo-head { display: flex; justify-content: space-between; align-items: start; gap: 20px; margin-bottom: 20px; }
+    .demo-head h2 { margin: 0; font-size: 23px; letter-spacing: -.02em; }
+    .demo-head p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .ghost {
+      border: 1px solid var(--line); color: var(--ink); background: transparent; border-radius: 7px;
+      padding: 8px 12px; cursor: pointer; font: 11px/1 inherit;
+    }
+    .ghost:hover { border-color: var(--mint); color: var(--mint); }
+    .demo-section { margin-top: 18px; }
+    .demo-section h3 { font-size: 9px; letter-spacing: .24em; color: var(--mint); text-transform: uppercase; margin: 0 0 8px; }
+    .demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 6px; }
+    .demo-item {
+      border: 1px solid rgba(255,255,255,.08); border-radius: 7px; padding: 8px 10px;
+      background: rgba(255,255,255,.025); color: #cfe8e4; text-align: left; cursor: pointer;
+      font: 11px/1.3 inherit; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    }
+    .demo-item:hover, .demo-item:focus { border-color: var(--mint); background: rgba(124,240,212,.07); outline: none; }
+    .demo-return { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 12; }
+    #end {
+      z-index: 12; display: none; background: radial-gradient(circle at 50% 40%, rgba(16, 62, 55, .7), rgba(2, 8, 11, .92));
+    }
+    #end.show { display: grid; }
+    #end .title-card h1 { font-size: clamp(36px, 7vw, 72px); color: var(--amber); }
+    #settings {
+      position: absolute; right: 20px; top: 60px; width: 220px; pointer-events: auto;
+      border: 1px solid var(--line); border-radius: 10px; background: var(--panel);
+      padding: 13px; display: none; backdrop-filter: blur(12px);
+    }
+    #settings.open { display: block; }
+    #settings label { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); letter-spacing: .08em; }
+    #settings input { width: 100%; margin: 10px 0 4px; accent-color: var(--mint); }
+    .mobile-controls { display: none; position: fixed; inset: auto 0 0; z-index: 8; pointer-events: none; }
+    .dpad { position: absolute; left: 18px; bottom: 100px; width: 118px; height: 118px; pointer-events: auto; }
+    .dpad button {
+      position: absolute; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 9px;
+      background: rgba(5, 18, 23, .62); color: var(--ink); font-size: 15px;
+    }
+    .dpad [data-dir="up"] { left: 40px; top: 0; }
+    .dpad [data-dir="down"] { left: 40px; bottom: 0; }
+    .dpad [data-dir="left"] { left: 0; top: 40px; }
+    .dpad [data-dir="right"] { right: 0; top: 40px; }
+    .touch-actions { position: absolute; right: 18px; bottom: 108px; display: grid; gap: 9px; pointer-events: auto; }
+    .touch-actions button { width: 54px; height: 54px; border-radius: 50%; border: 1px solid var(--line); background: rgba(5,18,23,.7); color: var(--mint); }
+    @media (hover: none), (pointer: coarse) {
+      .mobile-controls { display: block; }
+      .controls { display: none; }
+    }
+    @media (max-width: 640px) {
+      .brand { top: 12px; left: 12px; }
+      .brand span { display: none; }
+      .topright { top: 12px; right: 12px; }
+      .chip { padding: 6px 9px; font-size: 9px; }
+      .objective { left: 12px; bottom: 12px; width: calc(100vw - 24px); padding: 11px 12px; }
+      .objective p { display: none; }
+      .title-card h1 { font-size: 48px; }
+      .demo-card { padding: 18px; }
+      .demo-grid { grid-template-columns: repeat(2, 1fr); }
+      #settings { right: 12px; width: calc(100vw - 24px); }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="hud">
+    <div class="brand">
+      <div class="brand-mark">◇</div>
+      <div><b id="brand-title">Soria Voxel V2</b><span>AETHER RELAY // DEMO</span></div>
+    </div>
+    <div class="topright">
+      <div class="chip" id="time-chip">◐ <b>10:00</b></div>
+      <div class="chip" id="mode-chip">TPS</div>
+      <button class="ghost" id="settings-btn" type="button">SENS</button>
+    </div>
+    <div id="settings">
+      <label for="sens">MOUSE SENSITIVITY <span id="sens-val">1.00</span></label>
+      <input id="sens" type="range" min="0.0005" max="0.006" step="0.0001" value="0.0022" />
+      <label style="margin-top:8px">F9 DEMO · V FPS/TPS · E INTERACT</label>
+    </div>
+    <div class="objective">
+      <div class="eyebrow">Active directive</div>
+      <strong id="objective-title">Restore the Aether Relay</strong>
+      <p id="objective-sub">Recover three shards and return to the plaza core.</p>
+      <div class="shards"><i class="shard-pip"></i><i class="shard-pip"></i><i class="shard-pip"></i></div>
+    </div>
+    <div class="controls">
+      <div>WASD MOVE · SHIFT SPRINT · SPACE JUMP</div>
+      <div>CLICK CAPTURE MOUSE · <kbd>F9</kbd> DEMO · <kbd>V</kbd> VIEW</div>
+    </div>
+    <div class="crosshair"></div>
+    <div id="interact"></div>
+    <div id="toast"></div>
+  </div>
+
+  <div class="overlay" id="title-screen">
+    <div class="title-card">
+      <div class="title-kicker">An Aetherfield Production</div>
+      <h1>Soria Voxel V2</h1>
+      <p class="sub">Demo rápida y jugable en estilo Voxel World ambientada en una versión miniaturizada pero inmediatamente reconocible de la ciudad de Soria en otoño dorado. El jugador aparece en el puente medieval de piedra sobre el río Duero y puede pasear a pie (y conducir bicicleta o coche clás</p>
+      <button class="start" id="start-btn" type="button">Enter the field</button>
+      <div class="title-meta">Click to capture mouse · F9 showcase mode · no install</div>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="demo">
+    <div class="demo-card">
+      <div class="demo-head">
+        <div><div class="eyebrow">Showcase / QA</div><h2>Demo Mode</h2><p>Jump anywhere. Inspect any real entity. Nothing is locked.</p></div>
+        <button class="ghost" id="demo-close" type="button">Close · F9</button>
+      </div>
+      <div id="demo-sections"></div>
+    </div>
+  </div>
+  <button class="ghost demo-return hidden" id="reset-view" type="button">Return to play · Esc</button>
+
+  <div class="overlay" id="end">
+    <div class="title-card">
+      <div class="title-kicker">Directive Complete</div>
+      <h1>Relay Restored</h1>
+      <p class="sub">All three shards are singing again. The grove gate is lit. Keep exploring — or jump back with F9.</p>
+      <button class="start" id="continue-btn" type="button">Continue exploring</button>
+    </div>
+  </div>
+
+  <div class="mobile-controls">
+    <div class="dpad">
+      <button data-dir="up" aria-label="Forward">▲</button>
+      <button data-dir="left" aria-label="Left">◀</button>
+      <button data-dir="down" aria-label="Back">▼</button>
+      <button data-dir="right" aria-label="Right">▶</button>
+    </div>
+    <div class="touch-actions">
+      <button id="touch-interact" aria-label="Interact">E</button>
+      <button id="touch-demo" aria-label="Demo mode">F9</button>
+    </div>
+  </div>
+
+  <script type="module">
+  import * as THREE from './three.module.min.js';
+
+  const GAME = {
+    title: "Soria Voxel V2",
+    idea: "Demo rápida y jugable en estilo Voxel World ambientada en una versión miniaturizada pero inmediatamente reconocible de la ciudad de Soria en otoño dorado. El jugador aparece en el puente medieval de piedra sobre el río Duero y puede pasear a pie (y conducir bicicleta o coche clás"
+  };
+
+  const $ = (s) => document.querySelector(s);
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const TAU = Math.PI * 2;
+  const state = {
+    started: false,
+    mode: "TPS",
+    frozen: false,
+    demo: false,
+    demoUnlocked: true,
+    focus: false,
+    focusGroup: null,
+    time: 10,
+    shards: new Set(),
+    questComplete: false,
+    near: null,
+    fps: 60,
+    sensitivity: Number(localStorage.getItem("studio_sens") || 0.0022)
+  };
+
+  const app = $("#app");
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+  } catch (error) {
+    document.body.innerHTML = '<main style="padding:40px;color:#fff;font:16px system-ui">WebGL is required to run this demo.</main>';
+    throw error;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.22;
+  app.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x071317);
+  scene.fog = new THREE.FogExp2(0x0b2025, 0.0065);
+  const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.05, 260);
+  camera.position.set(0, 3, 9);
+
+  // ---------- sky, stars, atmosphere ----------
+  const skyUniforms = {
+    topColor: { value: new THREE.Color(0x163a4a) },
+    bottomColor: { value: new THREE.Color(0x0b1719) },
+    offset: { value: 12 },
+    exponent: { value: 0.8 }
+  };
+  const sky = new THREE.Mesh(
+    new THREE.SphereGeometry(190, 32, 20),
+    new THREE.ShaderMaterial({
+      uniforms: skyUniforms,
+      side: THREE.BackSide,
+      depthWrite: false,
+      vertexShader: `varying vec3 vWorld; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vWorld = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+      fragmentShader: `uniform vec3 topColor; uniform vec3 bottomColor; uniform float offset; uniform float exponent; varying vec3 vWorld;
+        void main(){ float h = normalize(vWorld + vec3(0.0, offset, 0.0)).y; float f = max(pow(max(h,0.0), exponent), 0.0); gl_FragColor = vec4(mix(bottomColor, topColor, f), 1.0); }`
+    })
+  );
+  scene.add(sky);
+
+  const starGeo = new THREE.BufferGeometry();
+  const starPos = [];
+  for (let i = 0; i < 360; i++) {
+    const theta = Math.random() * TAU;
+    const phi = Math.acos(Math.random() * 0.9 + 0.05);
+    const r = 130 + Math.random() * 35;
+    starPos.push(Math.sin(phi) * Math.cos(theta) * r, Math.cos(phi) * r + 10, Math.sin(phi) * Math.sin(theta) * r);
+  }
+  starGeo.setAttribute("position", new THREE.Float32BufferAttribute(starPos, 3));
+  const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xcfeaff, size: 0.55, transparent: true, opacity: 0.2, depthWrite: false }));
+  scene.add(stars);
+
+  const hemi = new THREE.HemisphereLight(0x9bd7ff, 0x16201e, 1.3);
+  scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffd9a3, 2.8);
+  sun.position.set(24, 34, 16);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.camera.left = -34;
+  sun.shadow.camera.right = 34;
+  sun.shadow.camera.top = 34;
+  sun.shadow.camera.bottom = -34;
+  sun.shadow.bias = -0.0008;
+  scene.add(sun);
+  scene.add(new THREE.AmbientLight(0x5f9aa5, 0.42));
+
+  // ---------- helpers ----------
+  const mat = (color, opts = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.72, metalness: 0.06, ...opts });
+  const glowMat = (color, intensity = 2.1) => new THREE.MeshStandardMaterial({
+    color, emissive: color, emissiveIntensity: intensity, roughness: 0.32, metalness: 0.18
+  });
+  function mesh(geo, material, x = 0, y = 0, z = 0, cast = true, receive = true) {
+    const m = new THREE.Mesh(geo, material);
+    m.position.set(x, y, z);
+    m.castShadow = cast;
+    m.receiveShadow = receive;
+    return m;
+  }
+  function box(w, h, d, material, x, y, z) {
+    return mesh(new THREE.BoxGeometry(w, h, d), material, x, y, z);
+  }
+
+  const world = new THREE.Group();
+  scene.add(world);
+
+  // ---------- terrain ----------
+  const ground = mesh(new THREE.PlaneGeometry(150, 150, 1, 1), new THREE.MeshStandardMaterial({ color: 0x253d3a, roughness: 1 }), 0, 0, 0, false, true);
+  ground.rotation.x = -Math.PI / 2;
+  world.add(ground);
+  const grid = new THREE.GridHelper(150, 75, 0x345b5a, 0x213a39);
+  grid.position.y = 0.012;
+  grid.material.transparent = true;
+  grid.material.opacity = 0.3;
+  world.add(grid);
+
+  for (let i = 0; i < 26; i++) {
+    const a = Math.random() * TAU;
+    const r = 32 + Math.random() * 30;
+    const rock = mesh(new THREE.DodecahedronGeometry(0.5 + Math.random() * 1.7, 0), mat(0x2e4441, { roughness: 1 }), Math.cos(a) * r, 0.3, Math.sin(a) * r);
+    rock.scale.y = 0.55 + Math.random() * 0.7;
+    rock.rotation.set(Math.random(), Math.random(), Math.random());
+    world.add(rock);
+  }
+  // Distant monolith skyline: silhouette and navigation landmarks.
+  for (let i = 0; i < 11; i++) {
+    const a = i * (TAU / 11) + 0.18;
+    const r = 30 + (i % 4) * 4;
+    const h = 5 + (i % 5) * 1.8;
+    const stone = box(1.1 + (i % 2) * 1.2, h, 0.9 + (i % 3) * 0.7, mat(0x263c38), Math.cos(a) * r, h / 2, Math.sin(a) * r);
+    stone.rotation.y = -a;
+    stone.rotation.z = (i % 3 - 1) * 0.035;
+    world.add(stone);
+    const seam = box(0.54, h * 0.56, 0.93, glowMat(i % 3 === 0 ? 0x7cf0d4 : 0xffc46b, 0.45), Math.cos(a) * r, h * 0.52, Math.sin(a) * r, false, false);
+    seam.rotation.y = -a;
+    world.add(seam);
+  }
+  // Pale route strips from the plaza to both landmarks.
+  for (let i = 0; i < 9; i++) {
+    const t = i / 8;
+    const strip = box(1.5, 0.025, 0.42, new THREE.MeshBasicMaterial({ color: 0x5a9b8f, transparent: true, opacity: 0.24 }), -5.6 - t * 7.2, 0.035, 2.8 + t * 4.2, false, false);
+    strip.rotation.y = -0.55;
+    world.add(strip);
+    const strip2 = box(1.5, 0.025, 0.42, new THREE.MeshBasicMaterial({ color: 0x5a9b8f, transparent: true, opacity: 0.2 }), 6.2 + t * 7.4, 0.035, 2.4 - t * 7.1, false, false);
+    strip2.rotation.y = 0.7;
+    world.add(strip2);
+  }
+
+  const starPaths = [];
+  for (let i = 0; i < 7; i++) {
+    const glowPatch = mesh(new THREE.CircleGeometry(2.5 + Math.random() * 4, 20), new THREE.MeshBasicMaterial({ color: 0x1c4544, transparent: true, opacity: 0.3 }), Math.cos(i * 1.7) * 16, 0.02, Math.sin(i * 1.7) * 16, false, false);
+    glowPatch.rotation.x = -Math.PI / 2;
+    world.add(glowPatch);
+  }
+
+  // ---------- entity registry (all catalog data is real) ----------
+  const groups = { items: {}, characters: {}, locations: {}, quests: {}, mechanics: {} };
+  const entityRoots = { items: {}, characters: {}, locations: {}, quests: {}, mechanics: {} };
+  const catalogMeta = { items: [], characters: [], locations: [], quests: [], mechanics: [] };
+
+  function register(group, data, root) {
+    catalogMeta[group].push(data);
+    entityRoots[group][data.id] = root;
+  }
+
+  // ---------- plaza ----------
+  const plaza = new THREE.Group();
+  plaza.position.set(0, 0, 0);
+  world.add(plaza);
+  const plazaFloor = mesh(new THREE.CylinderGeometry(10, 10.5, 0.4, 48), mat(0x304743, { roughness: 0.9 }), 0, 0.2, 0);
+  plazaFloor.receiveShadow = true;
+  plaza.add(plazaFloor);
+  const plazaRing = mesh(new THREE.TorusGeometry(9.4, 0.12, 8, 64), glowMat(0x67e7cc, 1.2), 0, 0.43, 0, false, false);
+  plazaRing.rotation.x = Math.PI / 2;
+  plaza.add(plazaRing);
+  for (let i = 0; i < 4; i++) {
+    const a = i * Math.PI / 2 + Math.PI / 4;
+    const pillar = box(0.48, 2.8, 0.48, mat(0x3d5852), Math.cos(a) * 8.1, 1.6, Math.sin(a) * 8.1);
+    plaza.add(pillar);
+    const cap = box(0.7, 0.14, 0.7, glowMat(0x86f2d5, 1.4), Math.cos(a) * 8.1, 3.05, Math.sin(a) * 8.1);
+    plaza.add(cap);
+  }
+  const relayBase = mesh(new THREE.CylinderGeometry(1.5, 2.1, 1.3, 8), mat(0x263c3a, { metalness: 0.4 }), 0, 0.85, 0);
+  plaza.add(relayBase);
+  const relayTower = mesh(new THREE.CylinderGeometry(0.42, 0.72, 4.2, 8), mat(0x47615b, { metalness: 0.5 }), 0, 3.2, 0);
+  plaza.add(relayTower);
+  const relayOrb = mesh(new THREE.IcosahedronGeometry(0.66, 2), glowMat(0xffc46b, 2.8), 0, 5.5, 0, true, false);
+  plaza.add(relayOrb);
+  const relayHalo = mesh(new THREE.TorusGeometry(1.12, 0.035, 8, 48), glowMat(0x7cf0d4, 2.2), 0, 5.5, 0, false, false);
+  relayHalo.rotation.x = 0.7;
+  plaza.add(relayHalo);
+  const relayHalo2 = relayHalo.clone();
+  relayHalo2.rotation.set(1.3, 0.6, 0.3);
+  plaza.add(relayHalo2);
+  const relayLight = new THREE.PointLight(0xffb85c, 33, 18, 2);
+  relayLight.position.set(0, 5, 0);
+  plaza.add(relayLight);
+
+  // benches + crates around plaza
+  for (let i = 0; i < 6; i++) {
+    const a = i * 1.05 + 0.3;
+    const crate = box(0.85, 0.65, 0.85, mat(0x394f48), Math.cos(a) * 6.5, 0.55, Math.sin(a) * 6.5);
+    crate.rotation.y = a;
+    plaza.add(crate);
+  }
+
+  // ---------- workshop ----------
+  const workshop = new THREE.Group();
+  workshop.position.set(-14, 0, 7);
+  world.add(workshop);
+  workshop.add(mesh(new THREE.BoxGeometry(11, 0.3, 9), mat(0x3c4640), 0, 0.15, 0));
+  const wallMat = mat(0x394d47, { roughness: 0.84 });
+  const warmMat = new THREE.MeshStandardMaterial({ color: 0xffb665, emissive: 0xff9d42, emissiveIntensity: 2.8, transparent: true, opacity: 0.92 });
+  workshop.add(box(11, 4.6, 0.3, wallMat, 0, 2.45, -4.4));
+  workshop.add(box(0.3, 4.6, 9, wallMat, -5.4, 2.45, 0));
+  workshop.add(box(0.3, 4.6, 9, wallMat, 5.4, 2.45, 0));
+  workshop.add(box(4.0, 4.6, 0.3, wallMat, -3.5, 2.45, 4.4));
+  workshop.add(box(4.0, 4.6, 0.3, wallMat, 3.5, 2.45, 4.4));
+  workshop.add(box(3.0, 0.55, 0.3, wallMat, 0, 4.33, 4.4));
+  const roof = box(12.4, 0.4, 10.4, mat(0x263934), 0, 5.0, 0);
+  roof.rotation.z = 0.02;
+  workshop.add(roof);
+  const doorGlow = box(2.7, 0.1, 0.2, warmMat, 0, 2.3, 4.43, false, false);
+  workshop.add(doorGlow);
+  const workbench = box(4.2, 0.24, 1.2, mat(0x534438), 0, 1.12, -2.8);
+  workshop.add(workbench);
+  for (const x of [-1.8, 1.8]) workshop.add(box(0.2, 1.0, 0.9, mat(0x3d3229), x, 0.55, -2.8));
+  const lamp = new THREE.PointLight(0xffa64d, 24, 14, 2);
+  lamp.position.set(0, 3.8, 0.3);
+  workshop.add(lamp);
+  workshop.add(mesh(new THREE.CylinderGeometry(0.35, 0.55, 0.18, 16), warmMat, 0, 4.3, 0, false, false));
+  for (let i = 0; i < 5; i++) {
+    const cx = -4 + i * 0.95;
+    workshop.add(box(0.55, 0.55 + (i % 2) * 0.3, 0.65, mat(0x4a5b4d), cx, 0.5, -3.7));
+  }
+  const sign = box(3.4, 0.75, 0.12, glowMat(0x7cf0d4, 0.6), 0, 4.0, 4.55, false, false);
+  workshop.add(sign);
+
+  // ---------- grove ----------
+  const grove = new THREE.Group();
+  grove.position.set(15, 0, -12);
+  world.add(grove);
+  const gateLeft = box(1.1, 4.5, 1.1, mat(0x38514a), -3.2, 2.25, 0);
+  const gateRight = box(1.1, 4.5, 1.1, mat(0x38514a), 3.2, 2.25, 0);
+  const gateTop = box(7.5, 0.8, 1.15, mat(0x38514a), 0, 4.55, 0);
+  grove.add(gateLeft, gateRight, gateTop);
+  grove.add(box(6.3, 0.08, 0.1, glowMat(0x7cf0d4, 1.3), 0, 4.35, 0.6, false, false));
+  const forestMat = mat(0x24574a, { roughness: 0.92 });
+  for (let i = 0; i < 11; i++) {
+    const a = i * 2.2;
+    const r = 7 + (i % 4) * 2.2;
+    const tree = new THREE.Group();
+    tree.position.set(Math.cos(a) * r, 0, Math.sin(a) * r * 0.7);
+    const trunk = mesh(new THREE.CylinderGeometry(0.18, 0.3, 2.6, 6), mat(0x3d3227), 0, 1.3, 0);
+    const crown = mesh(new THREE.ConeGeometry(1.5 + (i % 3) * 0.3, 4.2, 7), forestMat, 0, 3.9, 0);
+    tree.add(trunk, crown);
+    grove.add(tree);
+  }
+  for (let i = 0; i < 9; i++) {
+    const a = i * 1.9;
+    const bulb = mesh(new THREE.SphereGeometry(0.16, 8, 8), glowMat(0x9dffd8, 2.4), Math.cos(a) * (4 + (i % 3)), 0.8, Math.sin(a) * (4 + (i % 3)), false, false);
+    grove.add(bulb);
+  }
+  const groveLight = new THREE.PointLight(0x62f2c4, 24, 22, 2);
+  groveLight.position.set(0, 4, 0);
+  grove.add(groveLight);
+
+  // floating islands in distant sky for depth
+  for (let i = 0; i < 5; i++) {
+    const a = i * 1.5 + 0.4;
+    const island = new THREE.Group();
+    island.position.set(Math.cos(a) * 46, 14 + i * 2.5, Math.sin(a) * 46);
+    island.add(mesh(new THREE.ConeGeometry(2.6, 3.2, 7), mat(0x2d4641), 0, -1.4, 0, false, false));
+    island.add(mesh(new THREE.CylinderGeometry(3.1, 2.8, 0.6, 7), mat(0x3a5347), 0, 0.2, 0, false, false));
+    island.add(mesh(new THREE.ConeGeometry(0.8, 2.4, 6), forestMat, 0.4, 1.8, 0, false, false));
+    island.rotation.y = a;
+    world.add(island);
+  }
+
+  // ---------- characters ----------
+  function makePersona(tint, accent) {
+    const g = new THREE.Group();
+    const cloth = mat(tint, { roughness: 0.88 });
+    const body = mesh(new THREE.CapsuleGeometry(0.32, 0.72, 4, 8), cloth, 0, 1.12, 0);
+    const head = mesh(new THREE.SphereGeometry(0.27, 14, 10), mat(0xb98968), 0, 1.86, 0);
+    const visor = box(0.36, 0.075, 0.04, glowMat(accent, 2.3), 0, 1.88, -0.26, false, false);
+    const legL = mesh(new THREE.CapsuleGeometry(0.1, 0.54, 4, 6), mat(0x27332f), -0.14, 0.42, 0);
+    const legR = legL.clone();
+    legR.position.x = 0.14;
+    const shoulder = box(0.7, 0.14, 0.28, mat(0x2c3b37), 0, 1.53, 0);
+    g.add(body, head, visor, legL, legR, shoulder);
+    return g;
+  }
+  const keeper = makePersona(0x3e6c63, 0x7cf0d4);
+  keeper.position.set(2.9, 0, 2.1);
+  keeper.rotation.y = -0.8;
+  world.add(keeper);
+  const scout = makePersona(0x6a5142, 0xffc46b);
+  scout.position.set(13, 0, -8);
+  scout.rotation.y = 0.5;
+  world.add(scout);
+
+  // ---------- shards ----------
+  const shardDefs = [
+    { id: "shard_amber", name: "Amber Shard", pos: new THREE.Vector3(-12.8, 0.9, 5.9), color: 0xffbf6a, desc: "A warm memory-core wedged beneath the workshop bench." },
+    { id: "shard_tide", name: "Tide Shard", pos: new THREE.Vector3(16.2, 0.9, -13.4), color: 0x66e8ff, desc: "A cool relay fragment humming inside the grove gate." },
+    { id: "shard_ember", name: "Ember Shard", pos: new THREE.Vector3(7.7, 0.9, 4.3), color: 0xff7d69, desc: "A hot shard resting on the plaza's eastern marker." }
+  ];
+  for (const def of shardDefs) {
+    const g = new THREE.Group();
+    g.position.copy(def.pos);
+    const crystal = mesh(new THREE.OctahedronGeometry(0.46, 0), glowMat(def.color, 2.8), 0, 0, 0);
+    crystal.scale.y = 1.5;
+    const halo = mesh(new THREE.TorusGeometry(0.68, 0.02, 8, 32), glowMat(def.color, 1.8), 0, 0, 0, false, false);
+    halo.rotation.x = Math.PI / 2;
+    const pedestal = mesh(new THREE.CylinderGeometry(0.55, 0.75, 0.25, 8), mat(0x3e5750), 0, -0.82, 0);
+    g.add(crystal, halo, pedestal);
+    g.userData.baseY = def.pos.y;
+    world.add(g);
+    register("items", {
+      id: def.id,
+      name: def.name,
+      description: def.desc,
+      location: def.pos.x < -8 ? "Workshop" : def.pos.x > 10 ? "Grove Gate" : "Relay Plaza",
+      stats: { rarity: "relay-fragment", value: 120, collected: false }
+    }, g);
+  }
+
+  // ---------- mechanic markers ----------
+  const mechanicDefs = [
+    { id: "day_night", name: "Living Day/Night Cycle", desc: "The relay drives a real solar cycle; lighting, sky and fog respond.", pos: new THREE.Vector3(-4.8, 0.4, 2.8), color: 0xffc46b },
+    { id: "pulse_sprint", name: "Pulse Sprint", desc: "Hold Shift to sprint. Momentum and FOV feedback create the pulse.", pos: new THREE.Vector3(4.8, 0.4, 3.2), color: 0x7cf0d4 },
+    { id: "demo_mode", name: "F9 Showcase Mode", desc: "Jump to any spot or entity without grinding. Built for QA and capture.", pos: new THREE.Vector3(0, 0.4, 8.7), color: 0x9dffd8 }
+  ];
+  for (const def of mechanicDefs) {
+    const g = new THREE.Group();
+    g.position.copy(def.pos);
+    g.add(mesh(new THREE.CylinderGeometry(0.36, 0.5, 0.18, 12), mat(0x3b514a), 0, 0, 0, false, true));
+    const ring = mesh(new THREE.TorusGeometry(0.3, 0.035, 8, 24), glowMat(def.color, 2.2), 0, 0.52, 0, false, false);
+    ring.rotation.x = Math.PI / 2;
+    g.add(ring);
+    world.add(g);
+    register("mechanics", { id: def.id, name: def.name, description: def.desc, stats: { available: true } }, g);
+  }
+
+  // ---------- catalog: locations, characters, quests ----------
+  register("locations", {
+    id: "relay_plaza", name: "Relay Plaza",
+    description: "The social heart of the outpost, built around the dormant Aether Relay.",
+    location: "Aetherfield Outpost",
+    stats: { x: 0, z: 0, radius_m: 10, light: "amber relay" }
+  }, plaza);
+  register("locations", {
+    id: "workshop", name: "Workshop",
+    description: "A warm fabrication bay with a 2.4 m door, workbench and stacked crates.",
+    location: "Western ridge",
+    stats: { x: -14, z: 7, door_height_m: 2.4, interior: true }
+  }, workshop);
+  register("locations", {
+    id: "grove_gate", name: "Grove Gate",
+    description: "A luminous arch into the wind-bent grove. The second shard hums here.",
+    location: "Eastern grove",
+    stats: { x: 15, z: -12, arch_height_m: 4.5, trees: 11 }
+  }, grove);
+
+  register("characters", {
+    id: "keeper_lyra", name: "Keeper Lyra",
+    description: "Relay keeper. She tracks the shards and waits by the plaza core.",
+    location: "Relay Plaza",
+    stats: { role: "quest-giver", height_m: 1.75, stance: "idle" }
+  }, keeper);
+  register("characters", {
+    id: "scout_rhen", name: "Scout Rhen",
+    description: "Grove scout, watching the eastern treeline for signal flares.",
+    location: "Grove Gate",
+    stats: { role: "scout", height_m: 1.75, stance: "watch" }
+  }, scout);
+
+  register("quests", {
+    id: "restore_relay", name: "Restore the Aether Relay",
+    description: "Recover the three scattered shards and return them to the plaza relay.",
+    location: "Relay Plaza",
+    stats: { status: "active", required_shards: 3, collected_shards: 0, reward: "Grove Gate unlocked" }
+  }, relayOrb);
+
+  // set location roots' focus data
+  groups.locations = { relay_plaza: plaza, workshop, grove_gate: grove };
+  groups.characters = { keeper_lyra: keeper, scout_rhen: scout };
+  groups.items = Object.fromEntries(shardDefs.map((d) => [d.id, entityRoots.items[d.id]]));
+  groups.quests = { restore_relay: relayOrb };
+  groups.mechanics = Object.fromEntries(mechanicDefs.map((d) => [d.id, entityRoots.mechanics[d.id]]));
+
+  // ---------- player ----------
+  const player = {
+    pos: new THREE.Vector3(2.4, 0, 6.1),
+    yaw: 0.12,
+    pitch: -0.08,
+    vy: 0,
+    grounded: true,
+    radius: 0.34,
+    height: 1.75,
+    speed: 4.4,
+    sprint: 6.8
+  };
+  const avatar = new THREE.Group();
+  const avatarBody = mesh(new THREE.CapsuleGeometry(0.34, 0.78, 4, 8), mat(0x3d5c58, { roughness: 0.8 }), 0, 1.05, 0);
+  const avatarHead = mesh(new THREE.SphereGeometry(0.28, 16, 12), mat(0xc49473), 0, 1.75, 0);
+  const avatarVisor = box(0.4, 0.08, 0.05, glowMat(0x7cf0d4, 2.4), 0, 1.77, -0.26, false, false);
+  const backpack = box(0.42, 0.5, 0.18, glowMat(0xffc46b, 0.8), 0, 1.16, 0.32);
+  avatar.add(avatarBody, avatarHead, avatarVisor, backpack);
+  avatar.position.copy(player.pos);
+  avatar.rotation.y = player.yaw + Math.PI;
+  scene.add(avatar);
+
+  const keys = new Set();
+  const touchMove = { x: 0, y: 0 };
+  let lastTime = performance.now();
+  let frameEma = 1 / 60;
+  let metricsCalls = 0;
+  let elapsed = 0;
+  let nearLabel = "";
+
+  function setMode(mode) {
+    state.mode = mode;
+    document.body.classList.toggle("fps", mode === "FPS");
+    avatar.visible = mode === "TPS" && !state.focus;
+    $("#mode-chip").textContent = mode;
+  }
+
+  function updateCamera(dt) {
+    if (state.focus) return;
+    if (state.mode === "FPS") {
+      avatar.visible = false;
+      camera.position.set(player.pos.x, player.pos.y + 1.62, player.pos.z);
+      const cp = Math.cos(player.pitch);
+      camera.lookAt(
+        camera.position.x - Math.sin(player.yaw) * cp,
+        camera.position.y + Math.sin(player.pitch),
+        camera.position.z - Math.cos(player.yaw) * cp
+      );
+    } else {
+      avatar.visible = true;
+      const dist = 5.7;
+      const cp = Math.cos(player.pitch);
+      const target = new THREE.Vector3(player.pos.x, player.pos.y + 1.28, player.pos.z);
+      camera.position.set(
+        target.x + Math.sin(player.yaw) * dist * cp,
+        target.y + 1.1 + Math.sin(player.pitch) * dist * -1,
+        target.z + Math.cos(player.yaw) * dist * cp
+      );
+      camera.lookAt(target);
+    }
+  }
+
+  function updatePlayer(dt) {
+    if (state.frozen || !state.started) return;
+    let f = 0, r = 0;
+    if (keys.has("KeyW") || keys.has("ArrowUp")) f += 1;
+    if (keys.has("KeyS") || keys.has("ArrowDown")) f -= 1;
+    if (keys.has("KeyD") || keys.has("ArrowRight")) r += 1;
+    if (keys.has("KeyA") || keys.has("ArrowLeft")) r -= 1;
+    f += -touchMove.y;
+    r += touchMove.x;
+    const len = Math.hypot(f, r);
+    const speed = (keys.has("ShiftLeft") || keys.has("ShiftRight")) ? player.sprint : player.speed;
+    if (len > 0.01) {
+      f /= Math.max(1, len);
+      r /= Math.max(1, len);
+      const sy = Math.sin(player.yaw), cy = Math.cos(player.yaw);
+      const dx = (-sy * f + cy * r) * speed * dt;
+      const dz = (-cy * f - sy * r) * speed * dt;
+      player.pos.x = clamp(player.pos.x + dx, -55, 55);
+      player.pos.z = clamp(player.pos.z + dz, -55, 55);
+      avatar.rotation.y = Math.atan2(-dx, -dz);
+      const targetFov = speed > 5 ? 67 : 62;
+      camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 8);
+      camera.updateProjectionMatrix();
+    } else {
+      camera.fov += (62 - camera.fov) * Math.min(1, dt * 8);
+      camera.updateProjectionMatrix();
+    }
+    player.vy -= 17 * dt;
+    player.pos.y += player.vy * dt;
+    if (player.pos.y <= 0) { player.pos.y = 0; player.vy = 0; player.grounded = true; }
+    avatar.position.copy(player.pos);
+    updateCamera(dt);
+  }
+
+  function nearestInteraction() {
+    let best = null;
+    let bestDist = 2.6;
+    for (const def of shardDefs) {
+      if (state.shards.has(def.id)) continue;
+      const d = player.pos.distanceTo(new THREE.Vector3(def.pos.x, 0, def.pos.z));
+      if (d < bestDist) { bestDist = d; best = { type: "shard", id: def.id, name: def.name }; }
+    }
+    if (state.shards.size === 3 && !state.questComplete) {
+      const d = player.pos.distanceTo(new THREE.Vector3(0, 0, 0));
+      if (d < 3.6) best = { type: "relay", name: "Aether Relay" };
+    }
+    return best;
+  }
+
+  function interact() {
+    const near = nearestInteraction();
+    if (!near) return;
+    if (near.type === "shard") {
+      state.shards.add(near.id);
+      const root = entityRoots.items[near.id];
+      if (root) root.visible = false;
+      const meta = catalogMeta.items.find((x) => x.id === near.id);
+      if (meta) meta.stats.collected = true;
+      const count = state.shards.size;
+      state.shards.forEach((id) => {
+        const idx = catalogMeta.items.findIndex((x) => x.id === id);
+        document.querySelectorAll(".shard-pip")[idx]?.classList.add("on");
+      });
+      toast(`${near.name} recovered · ${count}/3`);
+      updateObjective();
+      if (count === 3) {
+        $("#objective-title").textContent = "Return to the Relay";
+        $("#objective-sub").textContent = "All shards recovered. Stand at the plaza core and press E.";
+      }
+    } else if (near.type === "relay") {
+      state.questComplete = true;
+      catalogMeta.quests[0].stats.status = "complete";
+      relayOrb.material.emissiveIntensity = 4.6;
+      relayOrb.scale.setScalar(1.35);
+      $("#end").classList.add("show");
+      document.exitPointerLock?.();
+      toast("Relay restored");
+    }
+  }
+
+  function updateObjective() {
+    if (state.questComplete) {
+      $("#objective-title").textContent = "Relay Restored";
+      $("#objective-sub").textContent = "Explore, or press F9 to inspect every entity.";
+      return;
+    }
+    if (state.shards.size === 3) {
+      $("#objective-title").textContent = "Return to the Relay";
+    } else {
+      $("#objective-title").textContent = "Restore the Aether Relay";
+    }
+  }
+
+  function updateInteractHint() {
+    const near = nearestInteraction();
+    const el = $("#interact");
+    if (near) {
+      nearLabel = near.type === "shard" ? `E · Recover ${near.name}` : "E · Restore the Relay";
+      el.textContent = nearLabel;
+      el.classList.add("show");
+    } else {
+      el.classList.remove("show");
+    }
+  }
+
+  let toastTimer = 0;
+  function toast(text, ms = 2400) {
+    const el = $("#toast");
+    el.textContent = text;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), ms);
+  }
+
+  function goToSpot(name) {
+    const n = String(name).toLowerCase();
+    let pos, yaw;
+    if (n.includes("plaza") || n.includes("relay")) { pos = [3.2, 0, 5.8]; yaw = 0.15; }
+    else if (n.includes("workshop")) { pos = [-14, 0, 15.2]; yaw = 0; }
+    else if (n.includes("grove") || n.includes("gate")) { pos = [15, 0, -5.7]; yaw = 0; }
+    else return false;
+    state.focus = false;
+    state.frozen = false;
+    resetFocusVisuals();
+    player.pos.set(pos[0], pos[1], pos[2]);
+    player.yaw = yaw;
+    player.pitch = -0.02;
+    avatar.position.copy(player.pos);
+    avatar.rotation.y = player.yaw + Math.PI;
+    updateCamera(0);
+    toast(`Jumped to ${name}`, 1400);
+    return true;
+  }
+
+  function setTimeOfDay(hour) {
+    hour = Number(hour);
+    if (!Number.isFinite(hour)) return false;
+    state.time = ((hour % 24) + 24) % 24;
+    const a = ((state.time - 6) / 24) * TAU;
+    sun.position.set(Math.cos(a) * 38, Math.max(-8, Math.sin(a) * 38), Math.sin(a * 0.62) * 22);
+    const day = Math.max(0, Math.sin(a));
+    const dusk = Math.max(0, 1 - Math.abs(state.time - 18) / 5);
+    sun.intensity = 0.1 + day * 2.8;
+    sun.color.setHSL(0.09 + dusk * 0.02, 0.65, 0.62);
+    hemi.intensity = 0.3 + day * 0.95;
+    skyUniforms.topColor.value.setHSL(0.55 - dusk * 0.03, 0.35 + dusk * 0.15, 0.1 + day * 0.18);
+    skyUniforms.bottomColor.value.setHSL(0.52, 0.28, 0.04 + day * 0.07 + dusk * 0.05);
+    stars.material.opacity = clamp(1 - day * 1.7, 0, 0.75);
+    relayLight.intensity = 12 + (1 - day) * 34;
+    const hh = String(Math.floor(state.time)).padStart(2, "0");
+    const mm = String(Math.floor((state.time % 1) * 60)).padStart(2, "0");
+    $("#time-chip").innerHTML = `◐ <b>${hh}:${mm}</b>`;
+    return true;
+  }
+
+  function setFrozen(value) {
+    state.frozen = Boolean(value);
+    return true;
+  }
+
+  function exportCatalog() {
+    const clone = (arr) => arr.map((x) => JSON.parse(JSON.stringify(x)));
+    for (const item of catalogMeta.items) {
+      item.stats.collected = state.shards.has(item.id);
+    }
+    catalogMeta.quests[0].stats.collected_shards = state.shards.size;
+    return {
+      items: clone(catalogMeta.items),
+      characters: clone(catalogMeta.characters),
+      locations: clone(catalogMeta.locations),
+      quests: clone(catalogMeta.quests),
+      mechanics: clone(catalogMeta.mechanics)
+    };
+  }
+
+  const savedVisibility = new Map();
+  function hideGroupExcept(group, id) {
+    for (const [key, root] of Object.entries(groups[group] || {})) {
+      if (!root) continue;
+      if (!savedVisibility.has(root)) savedVisibility.set(root, root.visible);
+      if (group === "locations") root.visible = true;
+      else root.visible = key === id;
+    }
+  }
+  function resetFocusVisuals() {
+    for (const [root, visible] of savedVisibility) root.visible = visible;
+    savedVisibility.clear();
+    avatar.visible = state.mode === "TPS";
+    $("#reset-view").classList.add("hidden");
+  }
+
+  function focusEntity(group, id) {
+    const roots = groups[group];
+    const root = roots && roots[id];
+    if (!root) return false;
+    state.focus = true;
+    state.frozen = true;
+    state.focusGroup = group;
+    hideGroupExcept(group, id);
+    root.visible = true;
+    avatar.visible = false;
+    const bounds = new THREE.Box3().setFromObject(root);
+    const center = bounds.getCenter(new THREE.Vector3());
+    const size = bounds.getSize(new THREE.Vector3());
+    const span = Math.max(1.4, size.length());
+    if (group === "locations") {
+      const footprint = Math.max(size.x, size.z);
+      camera.position.set(center.x, Math.max(2.2, center.y * 0.55 + 1.2), center.z + footprint * 0.82 + 3.5);
+      camera.lookAt(center.x, Math.min(center.y, 2.4), center.z);
+    } else if (group === "characters") {
+      const facing = new THREE.Vector3(0, 0, -1).applyQuaternion(root.quaternion).normalize();
+      camera.position.set(center.x + facing.x * 2.7, 1.58, center.z + facing.z * 2.7);
+      camera.lookAt(center.x, 1.2, center.z);
+    } else {
+      camera.position.set(center.x + 1.5, center.y + 0.9, center.z + 2.3);
+      camera.lookAt(center);
+    }
+    $("#reset-view").classList.remove("hidden");
+    toast(`Focus · ${id}`, 1200);
+    return true;
+  }
+
+  function resetView() {
+    state.focus = false;
+    state.frozen = false;
+    resetFocusVisuals();
+    updateCamera(0);
+    $("#reset-view").classList.add("hidden");
+    return true;
+  }
+
+  function listSpots() {
+    return ["Relay Plaza", "Workshop", "Grove Gate"];
+  }
+
+  window.__STUDIO__ = {
+    version: "1.0",
+    listSpots,
+    goToSpot,
+    setTimeOfDay,
+    setFrozen,
+    unlockDemoMode() { state.demoUnlocked = true; return true; },
+    exportCatalog,
+    focusEntity,
+    resetView,
+    getMetrics() {
+      return {
+        fps: Math.round(state.fps * 10) / 10,
+        drawCalls: renderer.info.render.calls,
+        activeEntities: Object.values(groups).reduce((n, g) => n + Object.values(g).filter((r) => r?.visible).length, 0),
+        state: state.questComplete ? "victory" : state.frozen ? "frozen" : state.started ? "playing" : "title"
+      };
+    }
+  };
+
+  // ---------- demo mode ----------
+  function buildDemo() {
+    const cat = exportCatalog();
+    const sections = [
+      { key: "spots", label: "Spots", items: listSpots().map((n) => ({ id: n, name: n })) },
+      { key: "locations", label: "Locations", items: cat.locations },
+      { key: "items", label: "Items", items: cat.items },
+      { key: "characters", label: "Characters", items: cat.characters },
+      { key: "quests", label: "Quests", items: cat.quests },
+      { key: "mechanics", label: "Mechanics", items: cat.mechanics }
+    ];
+    const host = $("#demo-sections");
+    host.textContent = "";
+    for (const section of sections) {
+      const wrap = document.createElement("div");
+      wrap.className = "demo-section";
+      const h = document.createElement("h3");
+      h.textContent = section.label;
+      const grid = document.createElement("div");
+      grid.className = "demo-grid";
+      for (const item of section.items) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "demo-item";
+        b.textContent = item.name;
+        b.addEventListener("click", () => {
+          closeDemo();
+          if (section.key === "spots") goToSpot(item.name);
+          else focusEntity(section.key, item.id);
+        });
+        grid.appendChild(b);
+      }
+      wrap.append(h, grid);
+      host.appendChild(wrap);
+    }
+  }
+  function openDemo() {
+    state.demo = true;
+    setFrozen(true);
+    buildDemo();
+    $("#demo").classList.remove("hidden");
+    document.exitPointerLock?.();
+  }
+  function closeDemo() {
+    state.demo = false;
+    $("#demo").classList.add("hidden");
+    setFrozen(false);
+  }
+
+  // ---------- UI events ----------
+  $("#start-btn").addEventListener("click", () => {
+    state.started = true;
+    $("#title-screen").classList.add("hidden");
+    renderer.domElement.requestPointerLock?.();
+  });
+  $("#continue-btn").addEventListener("click", () => {
+    $("#end").classList.remove("show");
+    renderer.domElement.requestPointerLock?.();
+  });
+  $("#demo-close").addEventListener("click", closeDemo);
+  $("#reset-view").addEventListener("click", () => { closeDemo(); resetView(); });
+  $("#settings-btn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    $("#settings").classList.toggle("open");
+  });
+  const sens = $("#sens");
+  sens.value = state.sensitivity;
+  $("#sens-val").textContent = (state.sensitivity / 0.0022).toFixed(2);
+  sens.addEventListener("input", () => {
+    state.sensitivity = Number(sens.value);
+    localStorage.setItem("studio_sens", String(state.sensitivity));
+    $("#sens-val").textContent = (state.sensitivity / 0.0022).toFixed(2);
+  });
+  renderer.domElement.addEventListener("click", () => {
+    if (state.started && !state.demo) renderer.domElement.requestPointerLock?.();
+  });
+  document.addEventListener("pointerlockchange", () => {
+    if (document.pointerLockElement !== renderer.domElement) keys.clear();
+  });
+  document.addEventListener("mousemove", (e) => {
+    if (document.pointerLockElement !== renderer.domElement || state.focus) return;
+    player.yaw -= e.movementX * state.sensitivity;
+    player.pitch = clamp(player.pitch - e.movementY * state.sensitivity, -0.95, 0.62);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
+    keys.add(e.code);
+    if (e.code === "KeyV" && !e.repeat) setMode(state.mode === "FPS" ? "TPS" : "FPS");
+    if (e.code === "F9") { e.preventDefault(); state.demo ? closeDemo() : openDemo(); }
+    if (e.code === "KeyE" && state.started && !state.demo) interact();
+    if (e.code === "Space" && state.started && !state.frozen) {
+      e.preventDefault();
+      if (player.grounded) { player.vy = 5.4; player.grounded = false; }
+    }
+    if (e.code === "Escape") {
+      if (state.focus) resetView();
+      $("#settings").classList.remove("open");
+    }
+  });
+  document.addEventListener("keyup", (e) => keys.delete(e.code));
+  window.addEventListener("blur", () => keys.clear());
+
+  // touch movement / drag look
+  document.querySelectorAll(".dpad [data-dir]").forEach((btn) => {
+    const dir = btn.dataset.dir;
+    const set = (v) => {
+      if (dir === "up") touchMove.y = -v;
+      if (dir === "down") touchMove.y = v;
+      if (dir === "left") touchMove.x = -v;
+      if (dir === "right") touchMove.x = v;
+    };
+    btn.addEventListener("pointerdown", (e) => { e.preventDefault(); set(1); });
+    btn.addEventListener("pointerup", () => set(0));
+    btn.addEventListener("pointercancel", () => set(0));
+    btn.addEventListener("pointerleave", () => set(0));
+  });
+  let touchLook = null;
+  renderer.domElement.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "touch") touchLook = { x: e.clientX, y: e.clientY };
+  });
+  renderer.domElement.addEventListener("pointermove", (e) => {
+    if (!touchLook || e.pointerType !== "touch") return;
+    player.yaw -= (e.clientX - touchLook.x) * 0.004;
+    player.pitch = clamp(player.pitch - (e.clientY - touchLook.y) * 0.003, -0.9, 0.55);
+    touchLook = { x: e.clientX, y: e.clientY };
+  });
+  renderer.domElement.addEventListener("pointerup", () => { touchLook = null; });
+  $("#touch-interact").addEventListener("click", interact);
+  $("#touch-demo").addEventListener("click", openDemo);
+
+  window.addEventListener("resize", () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  // ---------- animation ----------
+  function animate(now) {
+    requestAnimationFrame(animate);
+    const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+    lastTime = now;
+    elapsed += dt;
+    if (dt > 0) frameEma = frameEma * 0.92 + dt * 0.08;
+    state.fps = 1 / Math.max(0.0001, frameEma);
+    if (!state.frozen) {
+      updatePlayer(dt);
+      relayOrb.rotation.y += dt * 0.5;
+      relayHalo.rotation.z += dt * 0.6;
+      relayHalo2.rotation.y -= dt * 0.4;
+      relayLight.intensity = 27 + Math.sin(elapsed * 2.4) * 7;
+      for (const def of shardDefs) {
+        const root = entityRoots.items[def.id];
+        if (!root || !root.visible) continue;
+        root.position.y = root.userData.baseY + Math.sin(elapsed * 2 + def.pos.x) * 0.12;
+        root.rotation.y += dt * 1.3;
+      }
+      keeper.rotation.y = -0.8 + Math.sin(elapsed * 0.7) * 0.08;
+      scout.rotation.y = 0.5 + Math.sin(elapsed * 0.6) * 0.12;
+      for (const [i, root] of Object.entries(groups.mechanics)) {
+        const ring = root.children.find((c) => c.geometry?.type === "TorusGeometry");
+        if (ring) ring.rotation.z += dt * (0.7 + i.length * 0.03);
+      }
+    } else if (!state.focus) {
+      updateCamera(dt);
+    }
+    updateInteractHint();
+    metricsCalls = renderer.info.render.calls;
+    renderer.render(scene, camera);
+    if (!document.body.dataset.studioReady) document.body.dataset.studioReady = "1";
+  }
+
+  setMode("TPS");
+  setTimeOfDay(10);
+  updateCamera(0);
+  updateObjective();
+  requestAnimationFrame((t) => { lastTime = t; animate(t); });
+  </script>
+</body>
+</html>
