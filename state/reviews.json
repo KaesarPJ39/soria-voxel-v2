@@ -300,6 +300,66 @@
       "mode": "independent",
       "audit_errors": 0,
       "created_at": "2026-12-13T01:43:23.612Z"
+    },
+    {
+      "id": "review_1797126543468",
+      "round": 6,
+      "phase": 4,
+      "score": 8.8,
+      "keep": true,
+      "areas": {
+        "visual": 9.3,
+        "gameplay": 8.3,
+        "ux": 8,
+        "technical": 10,
+        "content": 8.5
+      },
+      "summary": "Distinct landmarks, detailed autumn scenery and a complete four-stop postcard loop support a strong release candidate. The distribution audit reports zero errors, five working spots, 17 entity captures and 239.9 FPS, but presentation and gameplay depth fall short of the 9.0 gate. No automatic penalty is established by the available evidence.",
+      "issues": [
+        {
+          "severity": "medium",
+          "area": "gameplay",
+          "issue": "All four discoveries advance through proximity, while the optional interactions provide brief visual effects without additional progression or meaningful decisions.",
+          "fix": "Give each landmark a distinct optional discovery objective and record its completion in the postcard collection without restricting exploration."
+        },
+        {
+          "severity": "medium",
+          "area": "ux",
+          "issue": "The spot captures show the current destination at 0 m with the visit counter unchanged at 0/4. The HUD gives no explanation of how to register a visit after a showcase jump.",
+          "fix": "Display a contextual instruction explaining that the player must leave the discovery radius and return on foot."
+        },
+        {
+          "severity": "medium",
+          "area": "visual",
+          "issue": "The Alameda completion scene and exported postcard are excessively dark, obscuring flowerbeds, pedestrian details and the pavilion. A nearby pedestrian also intrudes into the postcard's right edge.",
+          "fix": "Increase evening ambient fill around the gardens and prevent nearby pedestrians from obstructing the postcard camera."
+        },
+        {
+          "severity": "low",
+          "area": "content",
+          "issue": "The quest showcase is a distant overhead bridge view that does not communicate the four destinations or their discovery sequence.",
+          "fix": "Frame the route overview around the four landmarks and provide unobtrusive destination markers with current visit progress."
+        }
+      ],
+      "evidence": [
+        "00_title.png",
+        "spot_01_puente-medieval.png",
+        "spot_02_ribera-del-duero.png",
+        "spot_03_san-juan-de-duero.png",
+        "spot_04_plaza-mayor.png",
+        "spot_05_alameda-de-cervantes.png",
+        "wiki_characters_viajero.png",
+        "wiki_locations_puente.png",
+        "wiki_locations_ribera.png",
+        "wiki_locations_plaza.png",
+        "wiki_locations_alameda.png",
+        "wiki_quests_paseo.png"
+      ],
+      "reviewer": "independent-agent",
+      "runner": "codex-astra-med-review",
+      "mode": "independent",
+      "audit_errors": 0,
+      "created_at": "2026-12-13T01:49:03.468Z"
     }
   ]
 }

@@ -1,29 +1,29 @@
 {
   "version": 1,
   "phase": 4,
-  "round": 5,
+  "round": 6,
   "status": "running",
-  "score": 8.3,
+  "score": 8.5,
   "target_score": 9,
   "runner": "codex-astra-med-review",
   "runner_role": "reviewer",
   "failovers": [],
   "started_at": "2026-12-13T00:31:08.183Z",
-  "updated_at": "2026-12-13T01:43:23.512Z",
-  "elapsed_seconds": 437,
+  "updated_at": "2026-12-13T01:49:03.379Z",
+  "elapsed_seconds": 776,
   "estimated_cost_usd": 0,
   "last_error": null,
   "last_audit": {
     "ok": true,
-    "round": 5,
-    "at": "2026-12-13T01:42:36.411Z",
-    "capture_dir": "state/captures/feat-soria-codex-v1/round_05",
+    "round": 6,
+    "at": "2026-12-13T01:48:14.986Z",
+    "capture_dir": "state/captures/feat-soria-codex-v1/round_06",
     "errors": 0,
     "console_errors": [],
     "page_errors": [],
     "api_errors": [],
     "metrics": {
-      "fps": 239.70466891829747,
+      "fps": 239.87726286736347,
       "drawCalls": 128,
       "activeEntities": 14,
       "state": "playing",
@@ -37,7 +37,7 @@
     "fatal": null
   },
   "circuit_breaker": {
-    "stagnant": 0,
+    "stagnant": 1,
     "build_failures": 0,
     "tripped": false,
     "reason": null
@@ -56,8 +56,8 @@
   },
   "last_commit": {
     "committed": true,
-    "hash": "36d6b6e",
-    "message": "auto(round_04): score 8.3/10"
+    "hash": "83feddb",
+    "message": "auto(round_05): score 8.5/10"
   },
   "resumed_at": "2026-12-13T01:35:02.623Z"
 }

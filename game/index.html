@@ -1085,10 +1085,10 @@ const stone=palette(0xb79a7a,0xc6ac88,0xd1b793,0x997d65),trim=col(0xefd3a7),
  path=col(0xd0ad79),pane=col('window'),gold=col('lamp');
 const sites=[
  ['puente','Puente medieval',0,4,0,'Cinco arcos de piedra sobre el Duero.',[27,4,10,0,-1.7,0]],
- ['ribera','Ribera del Duero',12,-26,1.02,'Mirador de la ermita de San Saturio.',[4,5,-10,26,10,-41]],
+ ['ribera','Ribera del Duero',12,-26,.57,'Mirador de la ermita de San Saturio.',[7,8,7,24,3,-41]],
  ['patio','San Juan de Duero',-39,-29,2.94,'Galerías de arcos entrelazados.',[-34,2,-34,-40,2.5,-24]],
- ['plaza','Plaza Mayor',2,52,-3.11,'Fuente y torre del reloj.',[9,3,46,-2,6,61]],
- ['alameda','Alameda de Cervantes',-55,55,-Math.PI/2,'Paseo de álamos y bancos.',[-42,2,55,-59,2,55]]
+ ['plaza','Plaza Mayor',2,52,-3.11,'Fuente de los Leones y balcones con las banderas de Soria y Castilla y León.',[3.6,3.65,49.5,-.7,3.05,60]],
+ ['alameda','Alameda de Cervantes',-55,55,-Math.PI/2,'Senderos entre parterres de flores y un quiosco de música.',[-49,5.25,56,-63,1.5,55]]
 ].map(([id,name,x,z,yaw,description,photo])=>({id,name,x,z,yaw,description,photo}));
 AF.PLAN={name:'Soria',sites};
 onBuild('valle',100,()=>{
@@ -1099,14 +1099,14 @@ onBuild('valle',100,()=>{
   // Keep the carriageway, cloister and square level. The paths run between
   // grass banks which rise into foothills beyond the last row of houses.
   const noise=AF.fbm2(x/24,z/20,3);
-  const edge=AF.smooth(4,23,ax)*(4+3.1*Math.sin(x*.17)+noise*3);
-  const lip=22-AF.smooth(5,30,ax)*(1.3+1.2*Math.sin(x*.14));
+  const edge=AF.smooth(4,18,ax)*(6+2.6*Math.sin(x*.17+Math.sign(z))+noise*4);
+  const lip=22-AF.smooth(5,25,ax)*(1.1+Math.sin(x*.14)+2*AF.noise2(x/6,z/9));
   const shore=bank>=lip?1:AF.clamp((bank-lip+edge)/(edge+.01),0,1);
   const apron=z>0?Math.min(Math.max(ax-16,bank-74),Math.max(Math.abs(x+5)-40,Math.abs(z-37)-5),park-4.6)
                   :Math.min(Math.max(Math.abs(x+39)-10,north-9),north-3);
   const rise=AF.smooth(0,21,Math.min(ax-3,apron))*AF.smooth(24,36,bank);
   const hill=rise*(2+noise*8)+Math.max(0,d-75)*AF.smooth(23,65,bank)*(.11+.35*noise);
-  W.H[k]=bank<22&&ax<4?-32:shore<1?Math.round(-27*(1-shore)):Math.round(hill*4);
+  W.H[k]=bank<22&&ax<4?-32:shore<1?Math.round(-27*(1-shore**1.45)+(AF.noise2(x/2,z/2)-.5)*15*shore*(1-shore)):Math.round(hill*4);
   W.C[k]=road?path:grass[Math.floor(AF.noise2(x/4,z/4)*3)];
   W.S[k]=rock[Math.floor(AF.noise2(x/3,z/3)*3)];
  });
@@ -1133,12 +1133,24 @@ onBuild('valle',100,()=>{
  }
  // Exposed strata and pockets of reeds follow the waterline.
  for(let x=-109;x<110;x+=.75)for(const side of [-1,1]){
-  for(let b=12;b<22;b+=.5){
+  for(let b=7;b<22;b+=.5){
    const z=side*b,y=W.groundY(x,z);
    if(y<-5.6||y>-.5)continue;
    const n=AF.noise2(x*1.6,z);
    fill(x,y-1,z-.35,x+.8,y+n*.36,z+.35,n>.7?grass[2]:rock[Math.floor(n*3)]);
    if(n>.73&&y<-4)fill(x,y,z,x+.25,y+n,z+.25,grass[1]);
+  }
+ }
+ // Low willow thickets root in pockets along the two banks.
+ const willow=palette(0x555f30,0x737e32,0xad9325),bankRng=AF.rng(243);
+ for(let i=0;i<420;i++){
+  const x=bankRng()*164-82,z=(i%2?1:-1)*(10+bankRng()*10);
+  const y=W.groundY(x,z);
+  if(y<-5.55||y>-.5||Math.abs(x)<6||AF.noise2(x/5,z/4)<.43)continue;
+  for(let j=0;j<7;j++){
+   const X=x+bankRng()*1.8-1,Z=z+bankRng()-.5,h=W.groundY(X,Z);
+   if(h<-5.6||h>=0)continue;
+   fill(X-.38,h-.3,Z-.38,X+.38,h+.65+bankRng()*.65,Z+.38,willow[j%3]);
   }
  }
  // Extend the channel past the playable valley, then turn it behind overlapping spurs.
@@ -1276,18 +1288,36 @@ function arcade(x,z,count,alongX){
  fill(x-.25,4,z-.25,x+(alongX?count*4:1),4.25,z+(alongX?1:count*4),stone[3]);
 }
 onBuild('arquitectura',300,()=>{
- // San Saturio. Overlapping limestone shelves climb behind the chapel.
+ // San Saturio. A split limestone ridge with a lower spur under the nave.
  const cut=AF.rng(172),ashlar=()=>stone[Math.floor(cut()*3)];
- for(let i=0;i<48;i++){
-  const x=10+i*.85,back=i%2===0,z=back?-52-cut()*4:-37-cut()*3;
-  const h=back?5+15*Math.exp(-((x-32)**2)/150)+cut()*3:2+4*Math.sin(i/15)+cut()*2;
-  for(let j=0;j<h;j++){
-   const w=2+cut()*1.75,lip=z+(back?5:6)-j*.35+cut();
-   fill(x-w,j,z-6,x+w,j+1,lip,rock[(j+Math.floor(x/4))%3]);
-   if(j+1>=h)fill(x-w,j+1,z-6,x+w,j+1.25,lip-.5,grass[i%3]);
+ const scree=palette(0x867358,0xa18d74,0xc0ad8e,0xb19a81),scrub=palette(0x46562f,0x697139,0x99923e);
+ W.eachCol(4,-76,66,-32,(i,j,k,x,z)=>{
+  const seam=AF.fbm2(x/4,z/5,3),grain=AF.noise2(x/1.6,z/1.9);
+  const u=x+3*seam-1.5,v=z+2*grain-1;
+  const mound=(X,Z,w,d)=>Math.exp(-(((u-X)/w)**2+((v-Z+.19*(u-X))/d)**2));
+  const shoulder=17*mound(33,-54,11,8)+10*mound(46,-48,8,7)+9*mound(17,-48,6,9);
+  const base=7*mound(24,-41,10,5)+3*mound(15,-37,4,3);
+  const fade=AF.smooth(32,38,-z)*AF.smooth(0,6,Math.min(x-4,66-x,z+76));
+  const cutaway=AF.smooth(0,3,Math.max(32-x,x-39,-40-z,z+37));
+  const h=fade*Math.min((shoulder+base)*(.65+.7*seam)+grain*.7,1.8+25*cutaway);
+  if(h*4<=W.H[k])return;
+  W.H[k]=Math.round(4*h);
+  const c=scree[Math.floor(4*AF.noise2(x/4+h*.38,z/3))];
+  W.S[k]=c;
+  W.C[k]=seam+.22*grain>.62?c:grass[grain>.55?2:1];
+ });
+ // Bedrock is recessed beneath the wings, clear of the vaulted openings.
+ fill(17,0,-45,32,3,-38,rock[1]);
+ fill(21,2,-45,29,6,-38,rock[1]);
+ for(let i=0;i<350;i++){
+  const x=8+44*cut(),z=-32.7-18*cut(),y=W.groundY(x,z);
+  if(y<.25||(x>16&&x<40&&z<-36))continue;
+  const r=.2+cut()**2*.85,green=cut()<.42;
+  for(let n=0;n<3;n++){
+   const X=x+(cut()-.5)*r,Z=z+(cut()-.5)*r,w=r*(1-.24*n);
+   fill(X-w,y-r,Z-w*.7,X+w,y+r*(.45+n*.38),Z+w*.7,green?scrub[n]:scree[Math.floor(cut()*4)]);
   }
  }
- fill(18,0,-48,38,7,-38,rock[1]);
  // Polygonal drum, corbelled eaves and a slate lantern.
  function octagon(y,h,r,c){
   for(let dx=-r;dx<r;dx+=.25){
@@ -1449,7 +1479,7 @@ onBuild('arquitectura',300,()=>{
    fill(x-1.25,y+2.25,63.25,x+1.25,y+2.5,64,trim);
    fill(x-1.5,y-.25,62.75,x+1.5,y,64,stone[2]);
    AF.placeStatic(balcony,x,y,63.125,0,{collide:false});
-   if(i%2===0){
+   if(i%2===0 && !(y===4.5 && Math.abs(x)===4)){
     fill(x-.75,y+.5,62.5,x+.75,y+.75,62.75,tile[0]);
     fill(x-.75,y+.75,62.5,x+.75,y+1,62.75,grass[2]);
     for(let j=-1;j<2;j++)fill(x+j*.5,y+1,62.5,x+j*.5+.25,y+1.25,62.75,j?tile[1]:trim);
@@ -1458,6 +1488,41 @@ onBuild('arquitectura',300,()=>{
   fill(x-2,h,63.25,x+2,h+.25,73.5,wood);
   for(let j=0;j<10;j++)fill(x-2,h+.25+j*.25,63.25+j*.5,x+2,h+.5+j*.25,73.5-j*.5,tile[(i+j%2)%3]);
  }
+ // Draped from the rail. Heraldic coordinates start at the viewer's top left (-Z facade).
+ function balconyFlag(x,municipal){
+  const w=municipal?64:54,h=municipal?32:36;
+  const [linen,red,yellow,violet,blue,silver]=palette(0xfff9ea,0xbd132b,0xffc33e,0x97246f,0x24528a,0xe3e4df);
+  const cloth=new AF.Model(w,h,1);
+  const fold=col(0xeae3d8,{jitter:.08});
+  function pixel(u,v,c){
+   cloth.set(w-u-1,h-v-1,0,c===linen && Math.cos(u*.46+v*.046)>.75?fold:c);
+  }
+  function icon(x0,y0,rows,colors){
+   rows.forEach((row,v)=>[...row].forEach((key,u)=>{if(colors[key])pixel(x0+u,y0+v,colors[key])}));
+  }
+  const castle=['.....X.X.X.....','.....XXXXX.....','X.X.XXBXX.X.X.X','XXX..XXX..XXXXX','XXXX.XXXXX.XXXX','XBX..XXXXX..XBX','XXXXXXXXXXXXXXX','.XXXXXXXXXXXXX.','.XXXXXBBBXXXXX.','.XXXXBBBBBXXXX.','XXXXXBBBBBXXXXX'];
+  const rampant=['....G.G.G.....','.....GGG...XX.','...XXXXX..XX.X','..XXXXX...X..X','R..XXXX...X...','X....XXX...XX.','.XXXXXXX....X.','.....XXXX...X.','XXXXX.XXXXXX..','X....XXXXX....','...XXX..XX....','...X.....XX...','.XXX.....X....','........XX....','......XXX.....'];
+  for(let u=0;u<w;u++)for(let v=0;v<h;v++){
+   let c=linen;
+   if(municipal){
+    const r=Math.abs(u-31.5),d=r+Math.max(0,v-22)*1.3;
+    if(v>=5&&d<11)c=d>=10||v===5?yellow:d>=8||v<8?blue:red;
+   }else if((u<27)===(v<18))c=red;
+   pixel(u,v,c);
+  }
+  if(municipal){
+   icon(24,14,castle,{X:silver,B:iron});
+   icon(28,8,['.G.G.G.','.GGGGG.','..SSS..','..SSS..','.SSSSS.','SSSSSSS'],{G:yellow,S:linen});
+   icon(25,0,['......X......','X..X.XXX.X..X','XX.XXXXXXX.XX','.XXXXXXXXXXX.','..XXXXXXXXX..'],{X:yellow});
+  }else for(const v of [0,18]){
+   icon((v?27:0)+6,v+3,castle,{X:yellow,B:blue});
+   icon((v?0:27)+6,v+1,rampant,{X:violet,G:yellow,R:red});
+  }
+  const flag=AF.modelMesh(cloth,{vs:.045,anchor:[.5,1,.5],flat:true});
+  flag.position.set(x,5.48,62.73);scene.add(flag);
+  return flag;
+ }
+ const flags=[balconyFlag(4,true),balconyFlag(-4,false)];
  // Side galleries leave both ends of the Alameda approach open.
  for(const side of [-1,1]){
   for(const z of [47,61.5]){
@@ -1497,28 +1562,100 @@ onBuild('arquitectura',300,()=>{
   const hand=AF.modelMesh(new AF.Model(2,h,1).box(0,0,0,2,h,1,iron));
   hand.position.set(-4,12.375,63.6-i*.07);scene.add(hand);return hand;
  });
- for(let x=-3;x<=3;x+=.25)for(let z=-3;z<=3;z+=.25){
+ // Fuente de los Leones. Keep the solid rim in the collision grid.
+ const pool=col(0x47898e),bronze=col(0x524637);
+ for(let x=-3;x<3;x+=.25)for(let z=-3;z<3;z+=.25){
   const r=Math.hypot(x+.125,z+.125);
-  if(r<2.65)fill(x,0,58+z,x+.25,r>2.25?.75:.5,58.25+z,r>2.25?trim:col(0x528f91));
-  if(r<1.1)fill(x,1.75,58+z,x+.25,2,58.25+z,trim);
+  if(r<2.9)fill(x,0,58+z,x+.25,.25,58.25+z,stone[1]);
+  if(r<2.65)fill(x,.25,58+z,x+.25,.5,58.25+z,r>2.25?stone[3]:pool);
+  if(r>2.25&&r<2.65)fill(x,.5,58+z,x+.25,.75,58.25+z,stone[2]);
  }
- fill(-.5,.5,57.5,.5,1.75,58.5,stone[3]);
- fill(-.75,1.5,57.25,.75,1.75,58.75,stone[1]);
- fill(-.25,2,57.75,.25,2.75,58.25,stone[0]);
- fill(-.5,2.75,57.5,.5,3,58.5,trim);
- const jets=new THREE.InstancedMesh(new THREE.BoxGeometry(.09,.12,.09),new THREE.MeshLambertMaterial({color:0xbcebed}),144);
+ const lip=new AF.Model(90,2,90);
+ for(let i=0;i<90;i++)for(let j=0;j<90;j++){
+  const r=Math.hypot(i-44.5,j-44.5);
+  if(r>35&&r<43)lip.box(i,0,j,i+1,2,j+1,Math.floor(Math.atan2(i-44.5,j-44.5)*12/Math.PI)%2?trim:stone[2]);
+ }
+ AF.placeStatic(AF.meshModel(lip),0,.75,58,0,{collide:false});
+ fill(-1.5,.5,57.5,1.5,.75,59.25,stone[3]);
+ fill(-1.25,.75,57.5,1.25,1.5,59,stone[1]);
+ fill(-1.5,1.5,57.25,1.5,1.75,59.25,trim);
+ const lion=new AF.Model(22,28,32);
+ // Haunches, forepaws and fluted mane carved from warm limestone.
+ lion.sphere(11,7,23,7,stone[1]).box(5,5,10,17,14,24,stone[1]);
+ lion.sphere(11,15,12,9,stone[0]).sphere(11,18,10,8,stone[1]);
+ for(const s of [-1,1]){
+  const a=11+s*4;
+  lion.box(a-2,0,5,a+2,12,11,stone[2]).box(a-2,0,2,a+2,3,8,trim);
+  lion.sphere(11+s*6,22,8,2.6,stone[2]);
+  for(let i=0;i<4;i++)lion.sphere(11+s*(7-i%2),19-i*3,7+i%2,3,i%2?stone[0]:stone[1]);
+ }
+ lion.box(6,13,3,16,22,9,stone[2]).box(7,14,1,15,17,5,trim);
+ for(const a of [7,13])lion.box(a,18,2,a+2,19,3,bronze);
+ lion.box(9,16,0,13,18,2,stone[3]).box(9,13,0,13,15,3,bronze);
+ const bowl=new AF.Model(22,15,22);
+ bowl.box(7,0,7,15,6,21,stone[3]).box(8,3,1,14,8,10,stone[1]).box(10,4,0,12,6,3,bronze);
+ for(let i=0;i<22;i++)for(let j=0;j<22;j++){
+  const r=Math.hypot(i-10.5,j-10.5);
+  if(r<10) bowl.box(i,5+Math.floor(r*.5),j,i+1,13,j+1,stone[2]);
+  if(r<11) bowl.box(i,12,j,i+1,r>8?15:14,j+1,r>8?trim:pool);
+ }
+ const streams=[],jetMat=new THREE.MeshPhongMaterial({color:0x99dfe9,shininess:85,transparent:true,opacity:.8});
+ for(const x of [-.75,.75]){
+  AF.placeStatic(AF.meshModel(lion),x,1.75,58.375,0,{collide:false});
+  AF.placeStatic(AF.meshModel(bowl),x,.625,56.875,0,{collide:false});
+  for(const [z,y,endZ,endY] of [[57.375,2.625,56.875,1.5],[56.19,.94,56,.5]]){
+   const arc=new THREE.QuadraticBezierCurve3(new THREE.Vector3(x,y,z),new THREE.Vector3(x,y+.06,(z+endZ)/2),new THREE.Vector3(x,endY,endZ));
+   streams.push(arc);
+   scene.add(new THREE.Mesh(new THREE.TubeGeometry(arc,16,.026,6,false),jetMat));
+  }
+ }
+ const jets=new THREE.InstancedMesh(new THREE.BoxGeometry(.038,.046,.038),new THREE.MeshBasicMaterial({color:0xe9ffff}),64);
+ const ripples=new THREE.InstancedMesh(new THREE.RingGeometry(.9,1,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xb8edec,transparent:true,opacity:.58}),8);
  const transform=new THREE.Matrix4();
- scene.add(jets);
+ const drop=new THREE.Vector3();
+ scene.add(jets,ripples);
  onTick('fuente',405,(_,t)=>{
   hands[0].rotation.z=AF.time.hours*Math.PI/6;
   hands[1].rotation.z=AF.time.hours*2*Math.PI;
-  for(let j=0;j<144;j++){
-   const a=Math.floor(j/18)*Math.PI/4,u=(j/18+t*1.4)%1,r=.4+1.6*u;
-   jets.setMatrixAt(j,transform.makeTranslation(r*Math.cos(a),2.85+1.1*u-3.45*u*u,58+r*Math.sin(a)));
+  flags.forEach((f,i)=>f.rotation.x=.075+.038*Math.sin(t*2+i)+.021*Math.sin(t*4.6+i));
+  for(let i=0;i<4;i++){
+   const arc=streams[i],p=arc.v2;
+   for(let j=0;j<16;j++){
+    const u=(t*2.15+j*.381+i*.17)%1,a=j*2.4;
+    if(j<7)arc.getPoint(u,drop);
+    else drop.set(p.x+.16*u*Math.cos(a),p.y+.48*u*(1-u),p.z+.16*u*Math.sin(a));
+    jets.setMatrixAt(16*i+j,transform.makeTranslation(drop.x,drop.y,drop.z));
+   }
+   for(let j=0;j<2;j++){
+    const r=.045+.24*((t*1.23+j*.5+i*.3)%1);
+    ripples.setMatrixAt(2*i+j,transform.makeScale(r,1,r).setPosition(p.x,p.y+.009,p.z));
+   }
   }
-  jets.instanceMatrix.needsUpdate=true;
+  jets.instanceMatrix.needsUpdate=ripples.instanceMatrix.needsUpdate=true;
  });
  for(let i=0;i<8;i++)if(i!==4)house(-31+i*8,37,0,i===3?2:3,4,6+i%2*3);
+});
+// Two linked walks around the planted courts. Keep the centre level for the
+// pedestrian circuit, merging the outer paths back into the hillside.
+const courts=[-35,-55];
+onBuild('dehesa',130,()=>{
+ const lawn=palette(0x739045,0x829e4b,0x9ca84e),gravel=col(0xdaba89);
+ W.eachCol(-85,26,-21,83,(_,__,k,x,z)=>{
+  const dz=Math.abs(z-55),gazebo=Math.hypot(x+69,z-55);
+  const limit=x<-45?26:14+12*AF.smooth(-33,-45,x);
+  const blend=AF.smooth(-85,-74,x)*AF.smooth(-21,-25,x)*AF.smooth(z<55?limit:28,z<55?limit-6:17,dz);
+  if(!blend)return;
+  const ring=Math.min(...courts.map(cx=>Math.hypot((x-cx)*.95,dz-4.5)));
+  const fork=Math.min(...courts.map(cx=>Math.abs(x-cx+Math.sin(dz*.43)*1.8)));
+  const loop=Math.hypot((x+57)*.74,z-39);
+  const trail=(dz<2.35&&x>-69)||gazebo<5||Math.abs(ring-8.8)<1.15||
+    (dz<13&&fork<1.1)||Math.abs(loop-6.1)<1.15;
+  const slope=AF.smooth(7,18,dz)*(.42+AF.noise2(x/7,z/6)*1.4);
+  W.H[k]=Math.round(W.H[k]*(1-blend)+4*blend*slope);
+  if(trail)W.C[k]=gazebo<3.6?(gazebo<3.1?stone[2]:stone[0]):dz<2.35?path:gravel;
+  else if(blend>.45||W.C[k]===path)W.C[k]=lawn[Math.floor(AF.noise2(x/3,z/3)*3)];
+  if(blend>.5)W.S[k]=grass[2];
+ });
 });
 onBuild('otoño',400,()=>{
  function sign(x,z,rot,lines){
@@ -1560,34 +1697,98 @@ onBuild('otoño',400,()=>{
   }
  }
  for(let x=-74;x<74;x+=4){
-  if(Math.abs(x)>5&&(x<-50||x>-19)&&(x<9||x>20))poplar(x,-24-rng());
+  if(Math.abs(x)>5&&(x<-50||x>-19)&&(x<9||x>20))poplar(x+(x>20?2.5*Math.sin(.33*x)+2:0),-23-rng()*3);
   if(Math.abs(x)>5)poplar(x,24+rng());
   if(x<-50||x>39||Math.abs(x)<12)poplar(x,-41-rng()*12);
   poplar(x,-68+rng()*6);
  }
- for(let x=-74;x<-18;x+=6)for(let s of [-1,1]){
-  poplar(x,55+s*4);AF.placeStatic(seat,x+3,0,55+s*3.5,s>0?2:0);
+ const gardenRand=AF.rng(754);
+ const foliage=palette(0x285235,0x437136,0x629137,0x90ad42),mulch=col(0x683f2b);
+ // Multi-stemmed asters, marigolds and white chrysanthemums in colour drifts.
+ const flowers=palette(0xb32247,0xf45569,0xffac20,0xfff0ce,0x9c6aae).map(petal=>{
+  const bush=new AF.Model(10,12,10);
+  for(const [x,z,h] of [[2,3,7],[7,4,10],[4,7,8]]){
+   bush.box(x,0,z,x+1,h,z+1,foliage[0])
+    .box(x-2,3,z-1,x+1,5,z+1,foliage[1]).box(x,5,z,x+3,6,z+2,foliage[2])
+    .box(x-2,h-1,z-1,x+3,h,z+2,petal).box(x-1,h-1,z-2,x+2,h,z+3,petal)
+    .set(x,h,z,col(0xffc13b));
+  }
+  return AF.meshModel(bush);
+ });
+ function topiary(x,z,h){
+  const y=W.groundY(x,z);
+  fill(x-.125,y-.25,z-.125,x+.125,y+.65,z+.125,wood);
+  for(let i=0;i<h;i++){
+   const r=.25*Math.ceil(Math.sin((i+.5)*Math.PI/h)*2.1);
+   for(let dx=-r;dx<r;dx+=.25){
+    const w=Math.min(r,1.4*r-Math.abs(dx+.125));
+    fill(x+dx,y+.25+i*.25,z-w,x+dx+.25,y+.5+i*.25,z+w,foliage[Math.floor(3*i/h)]);
+   }
+  }
+ }
+ for(const cx of courts)for(const side of [-1,1])for(const dir of [-1,1]){
+  const bx=cx+dir*4.5,bz=55+side*4.75;
+  W.eachCol(bx-2.75,bz-2,bx+2.75,bz+2,(_,__,k,x,z)=>{
+   const r=Math.hypot((x-bx)/2.75,(z-bz)/2);
+   if(r>1)return;
+   W.C[k]=mulch;
+   if(r>.84)fill(x-.125,0,z-.125,x+.125,.25,z+.125,rng()>.3?stone[2]:trim);
+   if(r<.55)fill(x-.125,0,z-.125,x+.125,r<.4?.75:.5,z+.125,foliage[r<.4?1:2]);
+  });
+  for(let j=0;j<24;j++){
+   const a=j*Math.PI/12,x=bx+Math.cos(a)*1.96,z=bz+Math.sin(a)*1.36;
+   const flower=side>0?[2,3,0]:[3,4,1];
+   AF.placeStatic(flowers[flower[Math.floor(j/4)%3]],x,0,z,j%4,{collide:false});
+  }
+  topiary(bx,bz,6);
+  const tx=cx+dir*5.7,tz=55+side*9.5;
+  poplar(tx,tz);
+  AF.placeStatic(seat,cx+dir*4,W.groundY(cx+dir*4,tz),tz,side>0?2:0);
+ }
+ for(const [x,z] of [[-25,51],[-25,59],[-44,51],[-46,60],[-62,50],[-62,61],[-73,48],[-72,62],[-54,40],[-60,37],[-58,38],[-43,70],[-71,41],[-72,36],[-49,31]])poplar(x,z);
+ // Tiered conifers frame the clearings without closing the central sightline.
+ for(const [x,z] of [[-30,71],[-33,72],[-50,71],[-61,71],[-67,69],[-70,67],[-67,40],[-65,33],[-48,40],[-47,38],[-74,46]]){
+  const y=W.groundY(x,z),h=5+gardenRand()*4;
+  fill(x-.25,y-.5,z-.25,x+.25,y+h-1,z+.25,wood);
+  for(let j=0;j<4;j++)for(let n=0;n<6;n++){
+   const r=(2.25-j*.33)*(1-n/6),b=y+1.5+j*(h-3)/3+n*.25;
+   const leaf=foliage[n>3?1:0];
+   fill(x-r,b,z-r*.6,x+r,b+.5,z+r*.6,leaf);
+   fill(x-r*.6,b,z-r,x+r*.6,b+.5,z+r,leaf);
+  }
  }
  for(let i=0;i<70;i++){
   const x=-104+136*rng(),z=63+31*rng();
-  if(x<-18||x>20||z>78)poplar(x,z);
+  if(x<-76||x>20||z>76)poplar(x,z);
  }
  for(let i=0;i<24;i++)poplar(-84-rng()*17,34+rng()*33);
  // Octagonal bandstand at the end of the avenue.
+ const copper=col(0x39716a),brass=col(0xe4ac52);
+ fill(-69.125,7.25,54.875,-68.875,8.5,55.125,brass);
+ fill(-69.25,7.75,54.75,-68.75,8.25,55.25,brass);
  for(let i=0;i<8;i++){
-  const x=-79+2.75*Math.cos(i*Math.PI/4),z=55+2.75*Math.sin(i*Math.PI/4);
+  const x=-69+2.75*Math.cos(i*Math.PI/4),z=55+2.75*Math.sin(i*Math.PI/4);
   fill(x-.125,0,z-.125,x+.125,4,z+.125,iron);
   fill(x-.25,3.4,z-.25,x+.25,3.9,z+.25,gold);
+  for(const y of [0,.5,3])fill(x-.25,y,z-.25,x+.25,y+.25,z+.25,y?brass:copper);
+  const dx=-69+2.75*Math.cos((i+1)*Math.PI/4)-x,dz=55+2.75*Math.sin((i+1)*Math.PI/4)-z;
+  for(let j=1;j<12;j++){
+   const u=x+dx*j/12,v=z+dz*j/12;
+   fill(u-.125,3+Math.sin(j*Math.PI/12)*.5,v-.125,u+.125,3.75,v+.125,copper);
+   if(i!==3&&i!==4)continue;
+   fill(u-.125,.75,v-.125,u+.125,1,v+.125,copper);
+   if(j%3===0)fill(u-.125,0,v-.125,u+.125,.75,v+.125,iron);
+  }
  }
  for(let j=0;j<15;j++){
   const r=3.75-j*.25;
   for(let dx=-r;dx<r;dx+=.25){
    const span=Math.min(r,r*1.42-Math.abs(dx+.125));
-   fill(-79+dx,3.75+j*.25,55-span,-78.75+dx,4+j*.25,55+span,j===0?iron:j===14?gold:col(0x39716a));
+   fill(-69+dx,3.75+j*.25,55-span,-68.75+dx,4+j*.25,55+span,j===0?iron:j===14?gold:col(0x39716a));
   }
  }
  sign(-14,50,2,['ALAMEDA >']);
- for(let x=-18;x>-75;x-=12)lantern(post,x,0,51.9);
+ for(const x of [-23,-33,-43,-47,-63])lantern(post,x,0,52.25);
  const leaves=new THREE.InstancedMesh(new THREE.BoxGeometry(.14,.035,.09),new THREE.MeshStandardMaterial({color:0xffae34}),240);
  scene.add(leaves);
  const seeds=Array.from({length:240},()=>[rng()*95-61,pick([-27,25,55])+rng()*7-3,rng()*8]);
@@ -1600,17 +1801,50 @@ onBuild('otoño',400,()=>{
 const avatar=new THREE.Group(),legs=[],arms=[];
 scene.add(avatar);
 function part(model,x,y,z){
- const mesh=AF.modelMesh(model,{anchor:[.5,1,.5]});
+ const mesh=AF.modelMesh(model,{vs:1/32,anchor:[.5,1,.5]});
  mesh.position.set(x,y,z);avatar.add(mesh);return mesh;
 }
-const coat=col(0x277274),skin=col(0xd69666),pants=col(0x34394b),scarf=col(0xd64a26);
-part(new AF.Model(10,11,9).box(1,0,1,9,10,6,coat).box(0,9,0,10,11,7,scarf)
-.box(1,1,6,9,9,9,wood).box(2,3,8,8,8,9,col(0xb46a32)).box(4,5,8,6,6,9,trim),0,21/16,0);
-part(new AF.Model(9,8,9).box(1,0,1,8,6,8,skin).box(1,2,5,8,6,8,wood).box(0,5,0,9,7,9,scarf).box(1,7,1,8,8,8,scarf)
-.set(2,2,1,iron).set(6,2,1,iron),0,1.75,0);
-for(let s of [-1,1]){
- legs.push(part(new AF.Model(3,11,5).box(0,0,0,3,3,5,wood).box(0,3,1,3,11,5,pants),s*.125,11/16,0));
- arms.push(part(new AF.Model(3,10,4).box(0,0,0,3,2,4,skin).box(0,2,0,3,10,4,coat),s*5.5/16,19/16,-.05));
+const skin=col(0xd69666),pants=col(0x34394b),scarf=col(0xd64a26);
+{
+ // Traje de piñorro del Domingo de Caleras. Keep the 22/32 m hip pivot and 56/32 m crown.
+ const [linen,wool,felt,vest,velvet,silver,sash,fold,hair,shoe]=palette(
+  0xfff6df,0xe0cfae,0x211e24,0x33303c,0x541e31,0xc5d2d7,0xd51f2a,0x941b32,0x452922,0x241e1d);
+ const bodice=new AF.Model(18,23,14)
+  .box(2,5,2,16,20,12,vest).box(1,13,2,17,21,12,vest)
+  .box(4,20,1,14,23,13,linen).box(6,16,1,12,21,3,linen)
+  .box(8,13,1,10,17,3,linen).box(8,7,1,10,13,2,felt)
+  .box(2,12,12,16,13,13,felt).box(8,12,13,10,13,14,silver)
+  .box(1,4,1,17,10,13,sash).box(1,5,1,17,6,13,fold)
+  .box(2,1,0,6,9,1,fold).box(3,2,0,6,8,1,sash)
+  .box(2,1,13,6,9,14,sash).box(2,2,13,6,3,14,fold);
+ for(const x of [2,4])bodice.set(x,0,0,sash).set(x,0,13,sash);
+ for(const x of [5,12])for(const y of [11,14,17])bodice.set(x,y,1,silver);
+ part(bodice,0,40/32,0);
+ const head=new AF.Model(24,17,24)
+  .box(6,0,6,18,11,18,skin).box(6,2,15,18,11,19,hair)
+  .box(5,6,9,19,11,18,hair).box(5,3,10,19,6,13,skin)
+  .box(8,4,5,10,6,6,iron).box(7,7,5,10,8,6,hair)
+  .box(11,3,4,12,5,6,skin).box(9,2,5,12,3,6,hair)
+  .box(6,0,6,7,10,9,hair).box(7,0,5,11,1,6,hair).mirrorX();
+ // Clipped corners give the brim and crown a rounded stepped outline.
+ for(let z=0;z<24;z++){
+  const edge=Math.min(z,23-z),inset=Math.max(0,5-edge);
+  head.box(inset,10,z,24-inset,11,z+1,felt);
+  if(edge<5)continue;
+  const side=5+Math.max(0,8-edge);
+  head.box(side,11,z,24-side,13,z+1,velvet).box(side,13,z,24-side,16,z+1,felt);
+  if(edge>5)head.box(side+1,16,z,23-side,17,z+1,felt);
+ }
+ part(head,0,1.75,0);
+ for(const s of [-1,1]){
+  legs.push(part(new AF.Model(6,22,10)
+   .box(0,0,0,6,3,10,shoe).box(0,3,2,6,4,10,shoe).box(2,3,1,4,4,2,silver)
+   .box(1,4,3,5,12,9,wool).box(0,11,2,6,22,10,iron)
+   .box(0,11,2,6,13,10,felt).set(s>0?5:0,12,2,silver),s*.125,22/32,0));
+  arms.push(part(new AF.Model(6,19,8)
+   .box(1,0,1,5,5,7,skin).box(1,4,1,5,19,7,linen)
+   .box(0,5,0,6,6,8,wool).box(0,7,0,6,18,8,linen),s*11/32,38/32,0));
+ }
 }
 // Continuous pedestrian circuits. Distance along each straight and semicircle is in metres.
 const promenade={left:-68,right:-35,z:55,r:1,speed:1.28,site:'alameda'};
@@ -2147,6 +2381,7 @@ AF.modes.aerial={update(_,t=AF.clock.t){
  AF.camPose(20+Math.sin(t*.06)*2,10,22,10,5,-18);
 }};
 onTick('encuadre',180,()=>{
+ bike.root.visible=!photo?.actor;
  // Keep the subject above the portrait tour sheet.
  const portrait=demo&&photo&&camera.aspect<.8;
  if(portrait)camera.setViewOffset(innerWidth,innerHeight,0,innerHeight*.245,innerWidth,innerHeight);
@@ -2162,21 +2397,21 @@ onTick('encuadre',180,()=>{
 });
 function move(s){
  moment=null;
- const changed=!!ride||AF.mode!=='walk'||!!photo||distance(s)>.001||player.y!==0||player.yaw!==s.yaw||player.pitch!==(s.id==='ribera'?.44:s.id==='plaza'?.23:-.13)||player.fp;
+ const changed=!!ride||AF.mode!=='walk'||!!photo||distance(s)>.001||player.y!==0||player.yaw!==s.yaw||player.pitch!==(s.id==='ribera'?.32:s.id==='plaza'?.23:-.13)||player.fp;
  if(!changed)return false;
  if(ride)ride.speed=0;ride=null;photo=null;demo=false;
  showcaseSite=s===sites[0]?null:s;
  gait=stride=0;
  for(const limb of [...legs,...arms])limb.rotation.x=0;
  safeGround.set(s.x,0,s.z);cameraDistance=maxBoom;landingTime=0;
- Object.assign(player,{x:s.x,y:0,z:s.z,yaw:s.yaw,pitch:s.id==='ribera'?.44:s.id==='plaza'?.23:-.13,fp:false,vy:0,onGround:true});
+ Object.assign(player,{x:s.x,y:0,z:s.z,yaw:s.yaw,pitch:s.id==='ribera'?.32:s.id==='plaza'?.23:-.13,fp:false,vy:0,onGround:true});
  AF.setMode('walk');walk(0);hud();return true;
 }
 function reset(){photo=null;AF.modes[AF.mode]?.update(0);hud()}
 function catalog(){
  return {
  items:vehicles.map(v=>({id:v.id,name:v.name,description:v===bike?'Pedalea con la palanca y gira a los lados.':'Conduce por la calzada entre la plaza y el puente.',stats:{'máx. m/s':v.max,x:+v.x.toFixed(1),z:+v.z.toFixed(1)}})),
- characters:[{id:'viajero',name:'Viajero',description:'Recorre Soria a pie con mochila y bufanda.',stats:{altura:player.h,ojos:1.62}},
+ characters:[{id:'viajero',name:'Viajero',description:'Luce el traje de piñorro del Domingo de Caleras, con sombrero de ala ancha, chaleco y faja roja.',stats:{altura:player.h,ojos:1.62}},
  ...walkers.map(({id,name,route,root})=>({id,name,location:route.site,
   description:route===promenade?'Pasea bajo los álamos de la Alameda de Cervantes.':'Da la vuelta a la fuente de la Plaza Mayor.',
   stats:{'m/s':route.speed,x:+root.position.x.toFixed(2),z:+root.position.z.toFixed(2)}}))],
@@ -2194,7 +2429,7 @@ function focus(group,id){
  const v=vehicles.find(w=>w.id===id);
  const d=(v===car?4.6:2.1)*Math.max(1,(demo&&camera.aspect<.8?.64:1)/camera.aspect);
  const pose=v?[v.x+(v===car?1:-1)*d,v===car?3:1.5,v.z-d*(v===car?.28:.65),v.x,v===car?.8:.6,v.z]:sites.find(s=>s.id===id)?.photo??({
- viajero:[1,1.3,1,.0,.88,4],vista:[0,1.62,4,0,1,-22],luz:[4.6,3,4.6,2.75,3.35,0],paseo:[-27,45,34,-8,0,0]
+ viajero:[1.15,1.35,.45,0,.88,4],vista:[0,1.62,4,0,1,-22],luz:[4.6,3,4.6,2.75,3.35,0],paseo:[-27,45,34,-8,0,0]
  })[id];
  photo={pose:walker?walkerPortrait(walker):pose,actor,walker};hud();
  const detail=v

@@ -1,10 +1,12 @@
-# Soria Voxel V2 · Diseño vivo v1.2
+# Soria Voxel V2 · Diseño vivo v1.3
 
-Fase 4 · conciliación documento↔motor · `soria-voxel-v2` · `web-single-html` · `game/index.html`
+Fase 5 · distribución estática · `soria-voxel-v2` · `web-single-html` · `game/index.html`
 
-## Estado verificado · round_05
+## Estado verificado · round_06
 
-La [auditoría](../state/captures/feat-soria-codex-v1/round_05/audit_report.json) captura cinco lugares y 17 fichas. El [catálogo generado por el motor](../state/wiki.json) conserva las miniaturas, posiciones y estadísticas de cada entidad. Las posiciones de peatones y vehículos cambian durante el paseo.
+La [auditoría de distribución](../state/captures/feat-soria-codex-v1/round_06/audit_report.json) captura la portada, cinco lugares y 17 fichas. El [catálogo generado por el motor](../state/wiki.json) conserva las miniaturas, posiciones y estadísticas de cada entidad. Las posiciones de peatones y vehículos cambian durante el paseo.
+
+La Alameda tiene caminos de grava enlazados, ocho parterres y un quiosco accesible. En la Plaza Mayor, dos leones vierten agua en las pilas bajo los balcones con las banderas de Soria y Castilla y León. Las laderas de San Saturio combinan roca y matorral. El viajero viste el [traje festivo de piñorro](https://sorianoticias.com/noticia/2025-06-29-asi-es-el-traje-de-pinorra-la-vestimenta-tradicional-que-engalana-el-domingo-de-caleras-122366).
 
 | Grupo | Total | Contenido |
 |---|---:|---|
@@ -54,7 +56,7 @@ vez. Llegar por F9 no acredita la visita: hay que alejarse 4 m y volver andando.
 indicación muestra «Sigue explorando». Repetir devuelve al puente y limpia las visitas. Sin
 cronómetro ni penalización.
 
-**Prueba de teclado de la ronda 5.** Ejecutar `node tools/touch-round-03.cjs --desktop`. El recorrido automatizado con WASD y Mayús alcanzó [4/4](../state/captures/feat-soria-codex-v1/round_05/desktop/finish.png) en 48,44 s. Probó F en cada parada, la [postal](../state/captures/feat-soria-codex-v1/round_05/desktop/postal.png) y el reinicio. Las [siete muestras](../state/captures/feat-soria-codex-v1/round_05/desktop/metrics.json) de render incluyen el reflejo cuando está activo.
+**Prueba de teclado de la ronda 6.** Ejecutar `node tools/touch-round-03.cjs --desktop`. El recorrido automatizado con WASD y Mayús alcanzó [4/4](../state/captures/feat-soria-codex-v1/round_06/desktop/finish.png) en 48,48 s. Probó F en cada parada, la [postal](../state/captures/feat-soria-codex-v1/round_06/desktop/postal.png) y el reinicio. Las [siete muestras](../state/captures/feat-soria-codex-v1/round_06/desktop/metrics.json) de render incluyen el reflejo cuando está activo.
 
 **Prueba táctil a 390 × 844 (ronda 5).** En Chrome con entrada táctil emulada, la ruta a pie llegó a [4/4](../state/captures/feat-soria-codex-v1/round_05/touch/finish.png) en 47,16 s sin teclado ni F9. [Repetir](../state/captures/feat-soria-codex-v1/round_05/touch/replay.png) devolvió al viajero y a los vehículos a sus posiciones iniciales. La prueba usa coordenadas para orientar la palanca. Queda pendiente medir el tiempo de una persona sin ayuda.
 
@@ -144,9 +146,10 @@ Rige `skills/_core/studio-contract.md`. Three.js y WebGL en Chromium sin gesto i
 limitado a 2 también al redimensionar, `window.__STUDIO__` versión 1.0 antes del primer
 fotograma y `document.body.dataset.studioReady = "1"` tras renderizar.
 
-Desde la raíz del proyecto, tras cada integración:
+Desde la raíz del proyecto, regenerar el paquete antes de cada auditoría. El auditor da prioridad a `game/dist/` y sirve su `index.html` junto a la copia local de Three.js.
 
 ```powershell
+node tools/build.mjs
 node "C:\Users\cesar\Documents\AI GAME DEV STUDIO\studio\bin\studio.mjs" audit .
 ```
 

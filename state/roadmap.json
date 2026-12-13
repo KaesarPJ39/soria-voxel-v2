@@ -303,7 +303,7 @@
       "id": "m6_polish",
       "phase": 4,
       "title": "Superar prueba integral y revisión",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Auditoría sin errores, al menos 30 FPS de escritorio en recorrido, registrar draw calls y triángulos",
         "Partida nueva hasta 4/4 en 180 s o menos sin ayuda ni bloqueos. Revisión de capturas y puntuación mínima 9/10"
@@ -314,13 +314,14 @@
         "human_scale",
         "real_wiki",
         "project_entry"
-      ]
+      ],
+      "completed_at": "2026-12-13T01:43:25.371Z"
     },
     {
       "id": "m7_build",
       "phase": 5,
       "title": "Validar distribución estática",
-      "status": "todo",
+      "status": "in_progress",
       "acceptance": [
         "Build con salida 0. Servir paquete autónomo con index.html en raíz sin rutas locales de desarrollo",
         "Repetir auditoría de distribución y contrastar GDD y wiki. Portada, cuatro zonas distintas y fotos por entidad verificadas"
@@ -349,5 +350,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T01:31:44.921Z"
+  "updated_at": "2026-12-13T01:43:25.371Z"
 }
