@@ -1,9 +1,9 @@
 {
   "version": 1,
   "round": 2,
-  "started_at": "2026-12-13T00:49:18.458Z",
-  "finished_at": "2026-12-13T00:49:27.770Z",
-  "url": "http://127.0.0.1:55974",
+  "started_at": "2026-12-13T00:54:05.461Z",
+  "finished_at": "2026-12-13T00:54:14.666Z",
+  "url": "http://127.0.0.1:62668",
   "project": "soria-voxel-v2",
   "worktree": "feat-soria-codex-v1",
   "capture_dir": "state/captures/feat-soria-codex-v1/round_02",
@@ -36,7 +36,7 @@
       "moved": true,
       "capture": "state/captures/feat-soria-codex-v1/round_02/spot_01_puente-medieval.png",
       "metrics": {
-        "fps": 239.76651924626583,
+        "fps": 239.96707943427458,
         "drawCalls": 42,
         "activeEntities": 6,
         "state": "playing"
@@ -47,7 +47,7 @@
       "moved": true,
       "capture": "state/captures/feat-soria-codex-v1/round_02/spot_02_ribera-del-duero.png",
       "metrics": {
-        "fps": 239.759934717035,
+        "fps": 239.53682850081356,
         "drawCalls": 27,
         "activeEntities": 6,
         "state": "playing"
@@ -58,7 +58,7 @@
       "moved": true,
       "capture": "state/captures/feat-soria-codex-v1/round_02/spot_03_san-juan-de-duero.png",
       "metrics": {
-        "fps": 240.20741730959904,
+        "fps": 239.82752780878988,
         "drawCalls": 27,
         "activeEntities": 6,
         "state": "playing"
@@ -69,7 +69,7 @@
       "moved": true,
       "capture": "state/captures/feat-soria-codex-v1/round_02/spot_04_plaza-mayor.png",
       "metrics": {
-        "fps": 239.9759184006394,
+        "fps": 239.92811336244083,
         "drawCalls": 24,
         "activeEntities": 6,
         "state": "playing"
@@ -80,7 +80,7 @@
       "moved": true,
       "capture": "state/captures/feat-soria-codex-v1/round_02/spot_05_alameda-de-cervantes.png",
       "metrics": {
-        "fps": 239.79846476720584,
+        "fps": 239.97979248138495,
         "drawCalls": 23,
         "activeEntities": 6,
         "state": "playing"
@@ -236,7 +236,7 @@
     }
   ],
   "metrics": {
-    "fps": 240.48642979839295,
+    "fps": 240.08799831008525,
     "drawCalls": 29,
     "activeEntities": 6,
     "state": "playing",
@@ -252,7 +252,7 @@
   "warnings": [],
   "ok": true,
   "wiki": {
-    "generated_at": "2026-12-13T00:49:27.596Z",
+    "generated_at": "2026-12-13T00:54:14.497Z",
     "counts": {
       "items": 0,
       "characters": 1,

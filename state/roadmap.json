@@ -69,7 +69,7 @@
       "id": "m2_traversal",
       "phase": 1,
       "title": "Validar desplazamiento y cámara a pie",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Desde el puente avanzar 10 s sin bloqueo, correr, saltar y aterrizar con teclas reales",
         "Clic captura puntero, V alterna FPS/TPS sin invertir ejes, Esc libera. Sensibilidad 0.0005–0.006 con valor inicial 0.0022 persiste al recargar",
@@ -80,13 +80,15 @@
         "fps_controls",
         "human_scale",
         "project_entry"
-      ]
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
     },
     {
       "id": "m2_paths",
       "phase": 1,
       "title": "Conectar las cuatro áreas",
-      "status": "todo",
+      "status": "done",
       "acceptance": [
         "Recorrer a pie en ambos sentidos puente, mirador, patio, fuente y paseo sin cargas ni saltos obligatorios",
         "Medir ruta sugerida de 240 m ± 15 % y comprobar señales en cada bifurcación"
@@ -95,13 +97,15 @@
         "studio_contract",
         "human_scale",
         "project_entry"
-      ]
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
     },
     {
       "id": "m3_loop",
       "phase": 2,
       "title": "Completar el paseo de cuatro visitas",
-      "status": "todo",
+      "status": "done",
       "acceptance": [
         "HUD empieza en 0/4. Probar dos órdenes y repetir una parada sin duplicar visitas",
         "Completar a pie en menos de 180 s sin F9 ni instrucciones externas. Continuar conserva 4/4 y repetir vuelve al puente con 0/4"
@@ -110,13 +114,15 @@
         "studio_contract",
         "real_wiki",
         "project_entry"
-      ]
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
     },
     {
       "id": "m4_world",
       "phase": 2,
       "title": "Construir el frente del Duero",
-      "status": "todo",
+      "status": "done",
       "acceptance": [
         "Desde la ribera se ven arcos del puente reflejados, álamos y ondas",
         "Desde el puente se distingue San Saturio apoyada en la roca y se llega por camino al mirador"
@@ -125,13 +131,15 @@
         "studio_contract",
         "human_scale",
         "project_entry"
-      ]
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
     },
     {
       "id": "m4_cloister",
       "phase": 2,
       "title": "Modelar San Juan de Duero",
-      "status": "todo",
+      "status": "done",
       "acceptance": [
         "Vista oblicua muestra arcos entrelazados con huecos reales y esquina apuntada",
         "Atravesar bajo un arco hasta el patio a cielo abierto en ambas cámaras"
@@ -139,13 +147,15 @@
       "locked_keep": [
         "human_scale",
         "project_entry"
-      ]
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
     },
     {
       "id": "m4_plaza",
       "phase": 2,
       "title": "Componer la Plaza Mayor",
-      "status": "todo",
+      "status": "done",
       "acceptance": [
         "Una vista a pie reúne soportales, fuente con agua móvil y torre con reloj legible",
         "Caminar alrededor de la fuente y bajo los soportales hasta la taberna sin colisiones invisibles"
@@ -153,13 +163,15 @@
       "locked_keep": [
         "human_scale",
         "project_entry"
-      ]
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
     },
     {
       "id": "m4_interiors",
       "phase": 2,
       "title": "Abrir la taberna y el zaguán de San Saturio",
-      "status": "todo",
+      "status": "done",
       "acceptance": [
         "Cruzar ambos umbrales de 1.25 × 2.25 m en ambos sentidos y cámaras sin fundidos ni recortes",
         "Barra y estantes de la taberna, banco y nicho del zaguán y ambas salidas visibles de día y noche"
@@ -168,13 +180,15 @@
         "fps_controls",
         "human_scale",
         "project_entry"
-      ]
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
     },
     {
       "id": "m4_park",
       "phase": 2,
       "title": "Dar vida a la Alameda de Cervantes",
-      "status": "todo",
+      "status": "done",
       "acceptance": [
         "Paseo arbolado con bancos, claros y hojas en movimiento",
         "Observar dos paseantes cruzarse sin atravesar bancos, árboles ni suelo durante 30 s"
@@ -182,13 +196,15 @@
       "locked_keep": [
         "human_scale",
         "project_entry"
-      ]
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
     },
     {
       "id": "m4_bike",
       "phase": 2,
       "title": "Habilitar la bicicleta",
-      "status": "todo",
+      "status": "done",
       "acceptance": [
         "Montar con E junto al puente, pedalear hasta la Alameda, frenar, bajar y volver a montar",
         "Giro y ruedas responden al avance. Bloquear escaleras e interiores y evitar desmontar dentro de obstáculos"
@@ -197,13 +213,15 @@
         "fps_controls",
         "human_scale",
         "project_entry"
-      ]
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
     },
     {
       "id": "m4_car",
       "phase": 2,
       "title": "Conducir el coche clásico",
-      "status": "todo",
+      "status": "done",
       "acceptance": [
         "Desde la plaza conducir hasta la cabecera del puente, girar, frenar y dar marcha atrás",
         "Mantenerse en calzada. Bajar sobre suelo libre, volver a pie y encontrar el coche aparcado"
@@ -212,13 +230,15 @@
         "fps_controls",
         "human_scale",
         "project_entry"
-      ]
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
     },
     {
       "id": "m4_light",
       "phase": 2,
       "title": "Ajustar el ciclo de luz",
-      "status": "todo",
+      "status": "done",
       "acceptance": [
         "Arranque a las 18 h, vuelta completa en 12 min y reloj sincronizado. setFrozen detiene movimiento y tiempo sin detener render",
         "Comparar a las 12, 18 y 22 h las cuatro zonas y ambos interiores. Faroles y ventanas legibles, sin geometría oculta por niebla"
@@ -227,13 +247,15 @@
         "studio_contract",
         "human_scale",
         "project_entry"
-      ]
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
     },
     {
       "id": "m4_demo",
       "phase": 2,
       "title": "Conectar F9 al catálogo vivo",
-      "status": "todo",
+      "status": "done",
       "acceptance": [
         "F9 y unlockDemoMode permiten acceso directo a puente, cuatro zonas, interiores y cada entrada real sin requisitos",
         "Probar desde vehículo y a pie. Cerrar restituye cámara, posición, montura y contador sin visitas extra. Destinos e ids inválidos devuelven false"
@@ -242,13 +264,15 @@
         "studio_contract",
         "real_wiki",
         "project_entry"
-      ]
+      ],
+      "completed_at": "2026-12-13T00:54:14.868Z",
+      "auto_completed": true
     },
     {
       "id": "m5_wiki",
       "phase": 3,
       "title": "Conciliar catálogo, capturas y GDD",
-      "status": "todo",
+      "status": "done",
       "acceptance": [
         "Regenerar wiki por auditoría. Verificar los cinco grupos contra exportCatalog, ids estables, stats reales y miniatura existente por entidad",
         "focusEntity encuadra al 45–70 %, resetView restaura visibilidad. Eliminar del GDD cualquier función ausente y actualizar inventario"
@@ -263,7 +287,7 @@
       "id": "m6_touch",
       "phase": 4,
       "title": "Probar el paseo táctil",
-      "status": "todo",
+      "status": "in_progress",
       "acceptance": [
         "Completar el recorrido a 390 × 844 sin teclado ni scroll horizontal",
         "Probar ambos vehículos, cambio de vista y F9 con botones de 44 px o más sin solapes"
@@ -324,5 +348,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T00:34:55.482Z"
+  "updated_at": "2026-12-13T00:54:14.917Z"
 }
