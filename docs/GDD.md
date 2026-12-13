@@ -1,10 +1,10 @@
-# Soria Voxel V2 · Diseño vivo v1.3
+# Soria Voxel V2 · Diseño vivo v1.4
 
 Fase 5 · distribución estática · `soria-voxel-v2` · `web-single-html` · `game/index.html`
 
-## Estado verificado · round_06
+## Estado verificado · round_07
 
-La [auditoría de distribución](../state/captures/feat-soria-codex-v1/round_06/audit_report.json) captura la portada, cinco lugares y 17 fichas. El [catálogo generado por el motor](../state/wiki.json) conserva las miniaturas, posiciones y estadísticas de cada entidad. Las posiciones de peatones y vehículos cambian durante el paseo.
+La [auditoría de distribución](../state/captures/feat-soria-codex-v1/round_07/audit_report.json) captura la portada, cinco destinos y 21 fichas. El [catálogo generado por el motor](../state/wiki.json) conserva las miniaturas, posiciones y estadísticas de cada entidad. Las posiciones de peatones y vehículos cambian durante el paseo.
 
 La Alameda tiene caminos de grava enlazados, ocho parterres y un quiosco accesible. En la Plaza Mayor, dos leones vierten agua en las pilas bajo los balcones con las banderas de Soria y Castilla y León. Las laderas de San Saturio combinan roca y matorral. El viajero viste el [traje festivo de piñorro](https://sorianoticias.com/noticia/2025-06-29-asi-es-el-traje-de-pinorra-la-vestimenta-tradicional-que-engalana-el-domingo-de-caleras-122366).
 
@@ -12,9 +12,13 @@ La Alameda tiene caminos de grava enlazados, ocho parterres y un quiosco accesib
 |---|---:|---|
 | items | 2 | Bicicleta y coche clásico |
 | characters | 7 | Viajero, Lola, Martín e Inés en la Alameda y Pilar, Leo y Vera en la Plaza |
-| locations | 5 | Puente medieval, Ribera del Duero, San Juan de Duero, Plaza Mayor y Alameda de Cervantes |
+| locations | 9 | Puente medieval, Ribera del Duero, San Juan de Duero, Plaza Mayor, Alameda de Cervantes, calle Mayor, Santa María la Mayor, torre de Doña Urraca y vista de Valonsadero con el Pico Frentes |
 | quests | 1 | Paseo por Soria |
 | mechanics | 2 | Cámara a pie y Luz del Duero |
+
+**Desvíos de la ronda 7.** Desde la fuente, toma la salida lateral opuesta a la Alameda. La calle Mayor tiene dos galerías de seis arcos y conduce a una plazuela. Santa María la Mayor y la torre de Doña Urraca se inspiran en el [conjunto de la Plaza Mayor](https://www.turismosoria.es/que-ver/monumentos/plaza-mayor/). La posición de los edificios está adaptada al mapa. Desde el puente se ven las copas del [monte Valonsadero y el Pico Frentes](https://www.sorianitelaimaginas.com/espacios-naturales/monte-valonsadero/). Estas cuatro vistas de F9 no cambian el objetivo de cuatro visitas.
+
+**Música.** El botón ♫ o la tecla M activa y pausa un pasodoble instrumental original en bucle inspirado en los [ritmos sanjuaneros](https://www.ccyl.es/Publicaciones/TextoEntradaBOCCL?Fichero=%5C%5CSIRDOCfiles%5Csirdoc%24%5CXML%5CEBOCCL%5C11L%5CBOCCL1100281%5CBOCCL-11-008759.xml). El juego empieza en silencio. La bicicleta gira dos tercios del ángulo anterior a igual desplazamiento y entrada lateral.
 
 ## Visión y pilares
 
@@ -56,11 +60,11 @@ vez. Llegar por F9 no acredita la visita: hay que alejarse 4 m y volver andando.
 indicación muestra «Sigue explorando». Repetir devuelve al puente y limpia las visitas. Sin
 cronómetro ni penalización.
 
-**Prueba de teclado de la ronda 6.** Ejecutar `node tools/touch-round-03.cjs --desktop`. El recorrido automatizado con WASD y Mayús alcanzó [4/4](../state/captures/feat-soria-codex-v1/round_06/desktop/finish.png) en 48,48 s. Probó F en cada parada, la [postal](../state/captures/feat-soria-codex-v1/round_06/desktop/postal.png) y el reinicio. Las [siete muestras](../state/captures/feat-soria-codex-v1/round_06/desktop/metrics.json) de render incluyen el reflejo cuando está activo.
+**Prueba de teclado de la ronda 7.** Ejecutar `node tools/touch-round-03.cjs --desktop`. El recorrido automatizado con WASD y Mayús alcanzó [4/4](../state/captures/feat-soria-codex-v1/round_07/desktop/finish.png) en 48,53 s. Probó F en cada parada, la [postal](../state/captures/feat-soria-codex-v1/round_07/desktop/postal.png) y el reinicio. Las [siete muestras](../state/captures/feat-soria-codex-v1/round_07/desktop/metrics.json) de render incluyen el reflejo cuando está activo.
 
-**Prueba táctil a 390 × 844 (ronda 5).** En Chrome con entrada táctil emulada, la ruta a pie llegó a [4/4](../state/captures/feat-soria-codex-v1/round_05/touch/finish.png) en 47,16 s sin teclado ni F9. [Repetir](../state/captures/feat-soria-codex-v1/round_05/touch/replay.png) devolvió al viajero y a los vehículos a sus posiciones iniciales. La prueba usa coordenadas para orientar la palanca. Queda pendiente medir el tiempo de una persona sin ayuda.
+**Prueba táctil a 390 × 844 (ronda 7).** En Chrome con entrada táctil emulada, la ruta a pie llegó a [4/4](../state/captures/feat-soria-codex-v1/round_07/touch/finish.png) en 47,08 s sin teclado ni F9. [Repetir](../state/captures/feat-soria-codex-v1/round_07/touch/replay.png) devolvió al viajero y a los vehículos a sus posiciones iniciales. La prueba usa coordenadas para orientar la palanca. Queda pendiente medir el tiempo de una persona sin ayuda.
 
-Ejecutar `node tools/touch-round-03.cjs` desde la raíz para comprobar el recorrido, los botones de 44 px o más, el ancho de la pantalla y la vuelta desde F9 en [bicicleta](../state/captures/feat-soria-codex-v1/round_05/touch/bike-demo.png) y [coche](../state/captures/feat-soria-codex-v1/round_05/touch/car-demo.png).
+Ejecutar `node tools/touch-round-03.cjs` desde la raíz para comprobar el recorrido, los botones de 44 px o más, el ancho de la pantalla y la vuelta desde F9 en [bicicleta](../state/captures/feat-soria-codex-v1/round_07/touch/bike-demo.png) y [coche](../state/captures/feat-soria-codex-v1/round_07/touch/car-demo.png).
 
 ## Controles y escala (implementados)
 
@@ -129,18 +133,18 @@ Las coordenadas se conservan en el catálogo y se omiten en pantalla.
 
 ## Contrato de ejecución
 
-La nota abierta fija `game/index.html` como único destino de edición del juego dentro del
+La instrucción del proyecto fija `game/index.html` como único destino de edición del juego dentro del
 proyecto. Usar Windows y Node. El núcleo de `scaffold/01-core.js`, `02-voxel.js` y
 `03-render.js` está integrado con mallado greedy, oclusión ambiental, colisiones y LOD.
 `three.module.min.js` se sirve local: sin CDN ni rutas de desarrollo.
 
-| API estable | Comportamiento real en `round_05` |
+| API estable | Comportamiento real en `round_07` |
 |---|---|
 | listSpots(), goToSpot(name) | Cinco nombres estables; mover devuelve true, nombre desconocido false |
 | setTimeOfDay(hour), setFrozen(bool), unlockDemoMode() | Booleanos; horas 0–23; congelar detiene movimiento, tiempo y simulación manteniendo el render; F9 queda habilitado |
 | exportCatalog() | Cinco arrays con id, name, description y stats reales; dos vehículos en `items`; `location` identifica el circuito de los paseantes |
 | focusEntity(group,id), resetView() | Encuadra la entidad con una pose fija, escribe descripción y stats en la línea de estado y devuelve true o false; resetView restaura la vista sin valor de retorno |
-| getMetrics() | fps por media exponencial, drawCalls de `renderer.info.render.calls`, activeEntities 14 y estado `title`, `playing`, `demo` o `focus` |
+| getMetrics() | fps por media exponencial, drawCalls de `renderer.info.render.calls`, activeEntities 18 y estado `title`, `playing`, `demo` o `focus` |
 
 Rige `skills/_core/studio-contract.md`. Three.js y WebGL en Chromium sin gesto inicial, DPR
 limitado a 2 también al redimensionar, `window.__STUDIO__` versión 1.0 antes del primer
@@ -152,6 +156,8 @@ Desde la raíz del proyecto, regenerar el paquete antes de cada auditoría. El a
 node tools/build.mjs
 node "C:\Users\cesar\Documents\AI GAME DEV STUDIO\studio\bin\studio.mjs" audit .
 ```
+
+**Comprobación reutilizable.** Ejecutar `node tools/check-release.cjs` después de la auditoría. Compara los hashes protegidos y la distribución con el código fuente, comprueba las miniaturas, abre cada ficha de F9 y prueba la música y el paso por la calle Mayor. Revisar además las imágenes completas. Una captura puede tener contenido y quedar parcialmente tapada por una farola.
 
 La auditoría regenera `state/wiki.json` y las capturas; este documento se contrasta contra
 ellas antes de publicar. Seguir [la hoja de ruta](../state/roadmap.json) y completar

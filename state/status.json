@@ -1,31 +1,31 @@
 {
   "version": 1,
   "phase": 4,
-  "round": 6,
+  "round": 7,
   "status": "running",
-  "score": 8.5,
+  "score": 8.8,
   "target_score": 9,
   "runner": "codex-astra-med-review",
   "runner_role": "reviewer",
   "failovers": [],
   "started_at": "2026-12-13T00:31:08.183Z",
-  "updated_at": "2026-12-13T01:49:03.379Z",
-  "elapsed_seconds": 776,
+  "updated_at": "2026-12-13T02:06:32.604Z",
+  "elapsed_seconds": 397,
   "estimated_cost_usd": 0,
   "last_error": null,
   "last_audit": {
     "ok": true,
-    "round": 6,
-    "at": "2026-12-13T01:48:14.986Z",
-    "capture_dir": "state/captures/feat-soria-codex-v1/round_06",
+    "round": 7,
+    "at": "2026-12-13T02:05:25.420Z",
+    "capture_dir": "state/captures/feat-soria-codex-v1/round_07",
     "errors": 0,
     "console_errors": [],
     "page_errors": [],
     "api_errors": [],
     "metrics": {
-      "fps": 239.87726286736347,
-      "drawCalls": 128,
-      "activeEntities": 14,
+      "fps": 239.47267661432585,
+      "drawCalls": 114,
+      "activeEntities": 18,
       "state": "playing",
       "canvas": {
         "width": 1440,
@@ -33,11 +33,11 @@
       }
     },
     "spots": 5,
-    "entities_captured": 17,
+    "entities_captured": 21,
     "fatal": null
   },
   "circuit_breaker": {
-    "stagnant": 1,
+    "stagnant": 0,
     "build_failures": 0,
     "tripped": false,
     "reason": null
@@ -47,7 +47,7 @@
     "reviewer-rubric.md": "98fb616fef96e87d2573af11980edcb6f6651442882c15b865db9b76649d1d99"
   },
   "worktree": "feat-soria-demo-v1",
-  "pid": 29720,
+  "pid": 20900,
   "runners": {
     "architect": "codex-astra-med",
     "builder": "codex-astra-med",
@@ -56,8 +56,8 @@
   },
   "last_commit": {
     "committed": true,
-    "hash": "83feddb",
-    "message": "auto(round_05): score 8.5/10"
+    "hash": "bd45dd4",
+    "message": "auto(round_06): score 8.8/10"
   },
   "resumed_at": "2026-12-13T01:35:02.623Z"
 }

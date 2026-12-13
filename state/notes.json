@@ -2,6 +2,20 @@
   "version": 1,
   "notes": [
     {
+      "id": "note_1797126978339_2b19",
+      "message": "1. Arregla el perimetro de san saturio y como se incrusta en la roca.\n2. Añade musica tipica soriana: san juaneras tipicas. \n3. La sensibilidad del giro de la bicileta reducela en 1/3.\n4. Al fondo se debe de ver \"Valonsadero\" y el \"Pico Frentes\".\n5. Añades mas monumentos y lugares emblematicos de la ciudad de soria en zonas vacias del mapa para que esten aun mas llenos.\n6. Conecta la plaza del ayuntamiento con la calle mayor de soria, sus soportales y edificios emblematicos mas cercanos.",
+      "status": "addressed",
+      "priority": 1,
+      "target_type": "global",
+      "target_id": null,
+      "capture": null,
+      "created_at": "2026-12-13T01:56:18.339Z",
+      "author": "human",
+      "agent_reply": "Implemented in round 7. Verified by headless audit with 0 console/page errors; see state/captures/feat-soria-codex-v1/round_07.",
+      "addressed_at": "2026-12-13T02:06:32.766Z",
+      "updated_at": "2026-12-13T02:06:32.817Z"
+    },
+    {
       "id": "note_1797125952806_f8d3",
       "message": "Debe de aumentarse el parque, hacer mas grande y ser mas realista y bonito, con plantas y gardines.",
       "status": "addressed",

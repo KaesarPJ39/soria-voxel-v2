@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-12-13T01:48:14.787Z",
-  "round": 6,
+  "generated_at": "2026-12-13T02:05:25.214Z",
+  "round": 7,
   "source": "window.__STUDIO__.exportCatalog()",
   "status": "live",
   "engine": {
@@ -13,16 +13,16 @@
       "Alameda de Cervantes"
     ],
     "metrics": {
-      "fps": 239.87726286736347,
-      "drawCalls": 128,
-      "activeEntities": 14,
+      "fps": 239.47267661432585,
+      "drawCalls": 114,
+      "activeEntities": 18,
       "state": "playing",
       "canvas": {
         "width": 1440,
         "height": 900
       }
     },
-    "capture_dir": "state/captures/feat-soria-codex-v1/round_06"
+    "capture_dir": "state/captures/feat-soria-codex-v1/round_07"
   },
   "categories": {
     "items": [
@@ -36,9 +36,9 @@
           "x": 1.4,
           "z": 2.7
         },
-        "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_items_bici.png",
-        "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_items_bici.png",
-        "captured_at": "2026-12-13T01:48:07.682Z"
+        "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_items_bici.png",
+        "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_items_bici.png",
+        "captured_at": "2026-12-13T02:05:16.431Z"
       },
       {
         "id": "coche",
@@ -50,9 +50,9 @@
           "x": -1.6,
           "z": 49
         },
-        "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_items_coche.png",
-        "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_items_coche.png",
-        "captured_at": "2026-12-13T01:48:08.123Z"
+        "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_items_coche.png",
+        "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_items_coche.png",
+        "captured_at": "2026-12-13T02:05:16.859Z"
       }
     ],
     "characters": [
@@ -65,9 +65,9 @@
           "altura": 1.75,
           "ojos": 1.62
         },
-        "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_viajero.png",
-        "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_viajero.png",
-        "captured_at": "2026-12-13T01:48:08.555Z"
+        "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_viajero.png",
+        "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_viajero.png",
+        "captured_at": "2026-12-13T02:05:17.290Z"
       },
       {
         "id": "lola",
@@ -79,9 +79,9 @@
           "x": -56.6,
           "z": 54
         },
-        "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_lola.png",
-        "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_lola.png",
-        "captured_at": "2026-12-13T01:48:08.962Z"
+        "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_lola.png",
+        "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_lola.png",
+        "captured_at": "2026-12-13T02:05:17.700Z"
       },
       {
         "id": "martín",
@@ -93,9 +93,9 @@
           "x": -35.6,
           "z": 54
         },
-        "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_martin.png",
-        "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_martin.png",
-        "captured_at": "2026-12-13T01:48:09.404Z"
+        "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_martin.png",
+        "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_martin.png",
+        "captured_at": "2026-12-13T02:05:18.116Z"
       },
       {
         "id": "inés",
@@ -107,9 +107,9 @@
           "x": -57.26,
           "z": 56
         },
-        "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_ines.png",
-        "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_ines.png",
-        "captured_at": "2026-12-13T01:48:09.833Z"
+        "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_ines.png",
+        "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_ines.png",
+        "captured_at": "2026-12-13T02:05:18.536Z"
       },
       {
         "id": "pilar",
@@ -118,12 +118,12 @@
         "location": "plaza",
         "stats": {
           "m/s": 1.08,
-          "x": 6.55,
+          "x": 6.56,
           "z": 53.79
         },
-        "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_pilar.png",
-        "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_pilar.png",
-        "captured_at": "2026-12-13T01:48:10.255Z"
+        "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_pilar.png",
+        "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_pilar.png",
+        "captured_at": "2026-12-13T02:05:18.966Z"
       },
       {
         "id": "leo",
@@ -132,12 +132,12 @@
         "location": "plaza",
         "stats": {
           "m/s": 1.08,
-          "x": 2.23,
+          "x": 2.22,
           "z": 61.25
         },
-        "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_leo.png",
-        "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_leo.png",
-        "captured_at": "2026-12-13T01:48:10.665Z"
+        "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_leo.png",
+        "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_leo.png",
+        "captured_at": "2026-12-13T02:05:19.366Z"
       },
       {
         "id": "vera",
@@ -146,12 +146,12 @@
         "location": "plaza",
         "stats": {
           "m/s": 1.08,
-          "x": -8.7,
+          "x": -8.69,
           "z": 54.89
         },
-        "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_vera.png",
-        "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_vera.png",
-        "captured_at": "2026-12-13T01:48:11.053Z"
+        "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_vera.png",
+        "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_vera.png",
+        "captured_at": "2026-12-13T02:05:19.761Z"
       }
     ],
     "locations": [
@@ -164,9 +164,9 @@
           "x": 0,
           "z": 4
         },
-        "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_locations_puente.png",
-        "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_locations_puente.png",
-        "captured_at": "2026-12-13T01:48:11.550Z"
+        "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_puente.png",
+        "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_puente.png",
+        "captured_at": "2026-12-13T02:05:20.271Z"
       },
       {
         "id": "ribera",
@@ -177,9 +177,9 @@
           "x": 12,
           "z": -26
         },
-        "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_locations_ribera.png",
-        "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_locations_ribera.png",
-        "captured_at": "2026-12-13T01:48:12.037Z"
+        "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_ribera.png",
+        "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_ribera.png",
+        "captured_at": "2026-12-13T02:05:20.753Z"
       },
       {
         "id": "patio",
@@ -190,9 +190,9 @@
           "x": -39,
           "z": -29
         },
-        "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_locations_patio.png",
-        "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_locations_patio.png",
-        "captured_at": "2026-12-13T01:48:12.471Z"
+        "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_patio.png",
+        "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_patio.png",
+        "captured_at": "2026-12-13T02:05:21.185Z"
       },
       {
         "id": "plaza",
@@ -203,9 +203,9 @@
           "x": 2,
           "z": 52
         },
-        "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_locations_plaza.png",
-        "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_locations_plaza.png",
-        "captured_at": "2026-12-13T01:48:12.916Z"
+        "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_plaza.png",
+        "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_plaza.png",
+        "captured_at": "2026-12-13T02:05:21.626Z"
       },
       {
         "id": "alameda",
@@ -216,9 +216,61 @@
           "x": -55,
           "z": 55
         },
-        "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_locations_alameda.png",
-        "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_locations_alameda.png",
-        "captured_at": "2026-12-13T01:48:13.359Z"
+        "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_alameda.png",
+        "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_alameda.png",
+        "captured_at": "2026-12-13T02:05:22.079Z"
+      },
+      {
+        "id": "mayor",
+        "name": "Calle Mayor",
+        "description": "Desde el Ayuntamiento, sigue los soportales hacia Santa María la Mayor.",
+        "location": null,
+        "stats": {
+          "x": 26,
+          "z": 54
+        },
+        "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_mayor.png",
+        "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_mayor.png",
+        "captured_at": "2026-12-13T02:05:22.481Z"
+      },
+      {
+        "id": "santa-maria",
+        "name": "Santa María la Mayor",
+        "description": "Portada de piedra y campanario al fondo de la calle Mayor.",
+        "location": null,
+        "stats": {
+          "x": 60,
+          "z": 51
+        },
+        "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_santa-maria.png",
+        "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_santa-maria.png",
+        "captured_at": "2026-12-13T02:05:22.910Z"
+      },
+      {
+        "id": "urraca",
+        "name": "Torre de Doña Urraca",
+        "description": "Torre almenada junto a la plazuela.",
+        "location": null,
+        "stats": {
+          "x": 55,
+          "z": 60
+        },
+        "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_urraca.png",
+        "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_urraca.png",
+        "captured_at": "2026-12-13T02:05:23.362Z"
+      },
+      {
+        "id": "frentes",
+        "name": "Valonsadero y Pico Frentes",
+        "description": "Mira río abajo desde el puente hacia la dehesa y la cresta del pico.",
+        "location": null,
+        "stats": {
+          "x": 0,
+          "z": 0
+        },
+        "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_frentes.png",
+        "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_frentes.png",
+        "captured_at": "2026-12-13T02:05:23.791Z"
       }
     ],
     "quests": [
@@ -231,9 +283,9 @@
           "visitas": 0,
           "total": 4
         },
-        "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_quests_paseo.png",
-        "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_quests_paseo.png",
-        "captured_at": "2026-12-13T01:48:13.912Z"
+        "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_quests_paseo.png",
+        "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_quests_paseo.png",
+        "captured_at": "2026-12-13T02:05:24.343Z"
       }
     ],
     "mechanics": [
@@ -246,9 +298,9 @@
           "vista": "TPS",
           "sensibilidad": 0.0022
         },
-        "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_mechanics_vista.png",
-        "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_mechanics_vista.png",
-        "captured_at": "2026-12-13T01:48:14.332Z"
+        "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_mechanics_vista.png",
+        "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_mechanics_vista.png",
+        "captured_at": "2026-12-13T02:05:24.754Z"
       },
       {
         "id": "luz",
@@ -259,9 +311,9 @@
           "hora": 18.09,
           "minutosPorDia": 12
         },
-        "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_mechanics_luz.png",
-        "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_mechanics_luz.png",
-        "captured_at": "2026-12-13T01:48:14.783Z"
+        "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_mechanics_luz.png",
+        "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_mechanics_luz.png",
+        "captured_at": "2026-12-13T02:05:25.209Z"
       }
     ]
   },
@@ -276,9 +328,9 @@
         "x": 1.4,
         "z": 2.7
       },
-      "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_items_bici.png",
-      "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_items_bici.png",
-      "captured_at": "2026-12-13T01:48:07.682Z",
+      "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_items_bici.png",
+      "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_items_bici.png",
+      "captured_at": "2026-12-13T02:05:16.431Z",
       "group": "items"
     },
     {
@@ -291,9 +343,9 @@
         "x": -1.6,
         "z": 49
       },
-      "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_items_coche.png",
-      "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_items_coche.png",
-      "captured_at": "2026-12-13T01:48:08.123Z",
+      "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_items_coche.png",
+      "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_items_coche.png",
+      "captured_at": "2026-12-13T02:05:16.859Z",
       "group": "items"
     },
     {
@@ -305,9 +357,9 @@
         "altura": 1.75,
         "ojos": 1.62
       },
-      "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_viajero.png",
-      "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_viajero.png",
-      "captured_at": "2026-12-13T01:48:08.555Z",
+      "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_viajero.png",
+      "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_viajero.png",
+      "captured_at": "2026-12-13T02:05:17.290Z",
       "group": "characters"
     },
     {
@@ -320,9 +372,9 @@
         "x": -56.6,
         "z": 54
       },
-      "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_lola.png",
-      "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_lola.png",
-      "captured_at": "2026-12-13T01:48:08.962Z",
+      "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_lola.png",
+      "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_lola.png",
+      "captured_at": "2026-12-13T02:05:17.700Z",
       "group": "characters"
     },
     {
@@ -335,9 +387,9 @@
         "x": -35.6,
         "z": 54
       },
-      "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_martin.png",
-      "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_martin.png",
-      "captured_at": "2026-12-13T01:48:09.404Z",
+      "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_martin.png",
+      "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_martin.png",
+      "captured_at": "2026-12-13T02:05:18.116Z",
       "group": "characters"
     },
     {
@@ -350,9 +402,9 @@
         "x": -57.26,
         "z": 56
       },
-      "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_ines.png",
-      "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_ines.png",
-      "captured_at": "2026-12-13T01:48:09.833Z",
+      "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_ines.png",
+      "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_ines.png",
+      "captured_at": "2026-12-13T02:05:18.536Z",
       "group": "characters"
     },
     {
@@ -362,12 +414,12 @@
       "location": "plaza",
       "stats": {
         "m/s": 1.08,
-        "x": 6.55,
+        "x": 6.56,
         "z": 53.79
       },
-      "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_pilar.png",
-      "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_pilar.png",
-      "captured_at": "2026-12-13T01:48:10.255Z",
+      "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_pilar.png",
+      "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_pilar.png",
+      "captured_at": "2026-12-13T02:05:18.966Z",
       "group": "characters"
     },
     {
@@ -377,12 +429,12 @@
       "location": "plaza",
       "stats": {
         "m/s": 1.08,
-        "x": 2.23,
+        "x": 2.22,
         "z": 61.25
       },
-      "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_leo.png",
-      "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_leo.png",
-      "captured_at": "2026-12-13T01:48:10.665Z",
+      "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_leo.png",
+      "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_leo.png",
+      "captured_at": "2026-12-13T02:05:19.366Z",
       "group": "characters"
     },
     {
@@ -392,12 +444,12 @@
       "location": "plaza",
       "stats": {
         "m/s": 1.08,
-        "x": -8.7,
+        "x": -8.69,
         "z": 54.89
       },
-      "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_vera.png",
-      "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_characters_vera.png",
-      "captured_at": "2026-12-13T01:48:11.053Z",
+      "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_vera.png",
+      "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_characters_vera.png",
+      "captured_at": "2026-12-13T02:05:19.761Z",
       "group": "characters"
     },
     {
@@ -409,9 +461,9 @@
         "x": 0,
         "z": 4
       },
-      "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_locations_puente.png",
-      "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_locations_puente.png",
-      "captured_at": "2026-12-13T01:48:11.550Z",
+      "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_puente.png",
+      "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_puente.png",
+      "captured_at": "2026-12-13T02:05:20.271Z",
       "group": "locations"
     },
     {
@@ -423,9 +475,9 @@
         "x": 12,
         "z": -26
       },
-      "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_locations_ribera.png",
-      "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_locations_ribera.png",
-      "captured_at": "2026-12-13T01:48:12.037Z",
+      "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_ribera.png",
+      "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_ribera.png",
+      "captured_at": "2026-12-13T02:05:20.753Z",
       "group": "locations"
     },
     {
@@ -437,9 +489,9 @@
         "x": -39,
         "z": -29
       },
-      "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_locations_patio.png",
-      "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_locations_patio.png",
-      "captured_at": "2026-12-13T01:48:12.471Z",
+      "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_patio.png",
+      "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_patio.png",
+      "captured_at": "2026-12-13T02:05:21.185Z",
       "group": "locations"
     },
     {
@@ -451,9 +503,9 @@
         "x": 2,
         "z": 52
       },
-      "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_locations_plaza.png",
-      "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_locations_plaza.png",
-      "captured_at": "2026-12-13T01:48:12.916Z",
+      "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_plaza.png",
+      "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_plaza.png",
+      "captured_at": "2026-12-13T02:05:21.626Z",
       "group": "locations"
     },
     {
@@ -465,9 +517,65 @@
         "x": -55,
         "z": 55
       },
-      "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_locations_alameda.png",
-      "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_locations_alameda.png",
-      "captured_at": "2026-12-13T01:48:13.359Z",
+      "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_alameda.png",
+      "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_alameda.png",
+      "captured_at": "2026-12-13T02:05:22.079Z",
+      "group": "locations"
+    },
+    {
+      "id": "mayor",
+      "name": "Calle Mayor",
+      "description": "Desde el Ayuntamiento, sigue los soportales hacia Santa María la Mayor.",
+      "location": null,
+      "stats": {
+        "x": 26,
+        "z": 54
+      },
+      "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_mayor.png",
+      "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_mayor.png",
+      "captured_at": "2026-12-13T02:05:22.481Z",
+      "group": "locations"
+    },
+    {
+      "id": "santa-maria",
+      "name": "Santa María la Mayor",
+      "description": "Portada de piedra y campanario al fondo de la calle Mayor.",
+      "location": null,
+      "stats": {
+        "x": 60,
+        "z": 51
+      },
+      "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_santa-maria.png",
+      "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_santa-maria.png",
+      "captured_at": "2026-12-13T02:05:22.910Z",
+      "group": "locations"
+    },
+    {
+      "id": "urraca",
+      "name": "Torre de Doña Urraca",
+      "description": "Torre almenada junto a la plazuela.",
+      "location": null,
+      "stats": {
+        "x": 55,
+        "z": 60
+      },
+      "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_urraca.png",
+      "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_urraca.png",
+      "captured_at": "2026-12-13T02:05:23.362Z",
+      "group": "locations"
+    },
+    {
+      "id": "frentes",
+      "name": "Valonsadero y Pico Frentes",
+      "description": "Mira río abajo desde el puente hacia la dehesa y la cresta del pico.",
+      "location": null,
+      "stats": {
+        "x": 0,
+        "z": 0
+      },
+      "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_frentes.png",
+      "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_locations_frentes.png",
+      "captured_at": "2026-12-13T02:05:23.791Z",
       "group": "locations"
     },
     {
@@ -479,9 +587,9 @@
         "visitas": 0,
         "total": 4
       },
-      "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_quests_paseo.png",
-      "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_quests_paseo.png",
-      "captured_at": "2026-12-13T01:48:13.912Z",
+      "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_quests_paseo.png",
+      "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_quests_paseo.png",
+      "captured_at": "2026-12-13T02:05:24.343Z",
       "group": "quests"
     },
     {
@@ -493,9 +601,9 @@
         "vista": "TPS",
         "sensibilidad": 0.0022
       },
-      "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_mechanics_vista.png",
-      "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_mechanics_vista.png",
-      "captured_at": "2026-12-13T01:48:14.332Z",
+      "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_mechanics_vista.png",
+      "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_mechanics_vista.png",
+      "captured_at": "2026-12-13T02:05:24.754Z",
       "group": "mechanics"
     },
     {
@@ -507,9 +615,9 @@
         "hora": 18.09,
         "minutosPorDia": 12
       },
-      "capture": "state/captures/feat-soria-codex-v1/round_06/wiki_mechanics_luz.png",
-      "thumbnail": "state/captures/feat-soria-codex-v1/round_06/wiki_mechanics_luz.png",
-      "captured_at": "2026-12-13T01:48:14.783Z",
+      "capture": "state/captures/feat-soria-codex-v1/round_07/wiki_mechanics_luz.png",
+      "thumbnail": "state/captures/feat-soria-codex-v1/round_07/wiki_mechanics_luz.png",
+      "captured_at": "2026-12-13T02:05:25.209Z",
       "group": "mechanics"
     }
   ]

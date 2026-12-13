@@ -321,7 +321,7 @@
       "id": "m7_build",
       "phase": 5,
       "title": "Validar distribución estática",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Build con salida 0. Servir paquete autónomo con index.html en raíz sin rutas locales de desarrollo",
         "Repetir auditoría de distribución y contrastar GDD y wiki. Portada, cuatro zonas distintas y fotos por entidad verificadas"
@@ -331,13 +331,14 @@
         "real_wiki",
         "project_entry",
         "production_gate"
-      ]
+      ],
+      "completed_at": "2026-12-13T01:49:05.558Z"
     },
     {
       "id": "m7_ship",
       "phase": 5,
       "title": "Cerrar producción y etiquetar",
-      "status": "todo",
+      "status": "in_progress",
       "acceptance": [
         "Verificar todos los controles previos de producción y extraer aprendizaje reutilizable",
         "Solo tras auditoría y revisión, commit con formato del estudio, árbol limpio, hashes intactos y etiqueta v1.0.0 verificada"
@@ -350,5 +351,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T01:43:25.371Z"
+  "updated_at": "2026-12-13T01:49:05.558Z"
 }

@@ -32,6 +32,8 @@ article{left:12px;top:12px;max-height:calc(100dvh - 24px);width:min(310px,100% -
  #touch,#mount{margin-bottom:env(safe-area-inset-bottom)}
  #stick{bottom:calc(22px + env(safe-area-inset-bottom))}
 }
+#music[aria-pressed=true]{background:#ffd362;color:#202a32}
+@media(max-width:420px){nav button{padding:9px;min-width:44px}}
 </style>
 <body>
 <canvas id="cv" tabindex="-1"></canvas>
@@ -44,7 +46,7 @@ article{left:12px;top:12px;max-height:calc(100dvh - 24px);width:min(310px,100% -
 <div id="hud" hidden>
 <button id="discover" hidden class="primary"></button><button id="souvenir" hidden>Guardar postal</button>
 <aside><strong id="goal"></strong><br><b id="next"></b> · <span id="time"></span></aside>
-<nav><button id="repeat" hidden>Repetir</button> <button id="view">TPS</button> <button id="demo">Visita · F9</button></nav>
+<nav><button id="music" aria-label="Música sanjuanera" aria-pressed="false" title="Pasodoble sanjuanero · M">♫</button> <button id="repeat" hidden>Repetir</button> <button id="view">TPS</button> <button id="demo">Visita · F9</button></nav>
 <div id="tips">WASD · Caminar　 Mayús · Correr　 Espacio · Saltar　 V · Vista　 Clic · Mirar　 Esc · Soltar</div>
 <button id="mount" class="primary" hidden></button><div id="touch" hidden><div id="stick"><div id="knob"></div></div><button id="run">Correr</button> <button id="jump">Saltar</button></div>
 </div>
@@ -1091,6 +1093,13 @@ const sites=[
  ['alameda','Alameda de Cervantes',-55,55,-Math.PI/2,'Senderos entre parterres de flores y un quiosco de música.',[-49,5.25,56,-63,1.5,55]]
 ].map(([id,name,x,z,yaw,description,photo])=>({id,name,x,z,yaw,description,photo}));
 AF.PLAN={name:'Soria',sites};
+const detours=[
+ {id:'mayor',name:'Calle Mayor',x:26,z:54,description:'Desde el Ayuntamiento, sigue los soportales hacia Santa María la Mayor.',photo:[20,2.4,54,46,3.8,53]},
+ {id:'santa-maria',name:'Santa María la Mayor',x:60,z:51,description:'Portada de piedra y campanario al fondo de la calle Mayor.',photo:[39,6,54,63,9,50]},
+ {id:'urraca',name:'Torre de Doña Urraca',x:55,z:60,description:'Torre almenada junto a la plazuela.',photo:[45,4,49,56,6.6,65]},
+ {id:'frentes',name:'Valonsadero y Pico Frentes',x:0,z:0,description:'Mira río abajo desde el puente hacia la dehesa y la cresta del pico.',photo:[0,8,0,-200,28,0]}
+];
+const views=[...sites,...detours];
 onBuild('valle',100,()=>{
  W.eachCol(-128,-128,128,128,(i,j,k,x,z)=>{
   const d=Math.max(Math.abs(x),Math.abs(z)),bank=Math.abs(z);
@@ -1189,6 +1198,35 @@ onBuild('valle',100,()=>{
      terrace(x,z,9,9,h,r===154?0x59644b:0x535575);
     }
    }
+  }
+ }
+ // The western skyline seen along the river. A long dip slope ends in a limestone scarp.
+ const monte=AF.rng(317);
+ for(let i=-110;i<=110;i++){
+  const z=i*1.5,t=(z+165)/330;
+  const h=21+68*AF.smooth(.04,.63,t)*(1-AF.smooth(.66,.79,t))+5*AF.noise2(z/21,6);
+  for(let j=0;j<14;j++){
+   const x=-236+4*j,n=AF.noise2(x/12,z/20);
+   terrace(x,z,4.1,1.6,(h-10)*(1-j/17)+n*7,n>.52?0x59617a:0x586365);
+  }
+  terrace(-244,z,19,1.6,h,0xa69b91);
+  terrace(-244,z,20,1.6,h-1,0x847779);
+  const y=13+18*AF.fbm2(z/40,2)+7*Math.cos(z/24);
+  // Descending oak pastures bridge the gap to the bend in the river.
+  for(let j=0;j<20;j++){
+   const x=-181+j*3,noise=AF.noise2(x/11,z/13);
+   const top=(y+6*(noise-.5))*(1-j/20)-j*.28;
+   terrace(x,z,3.2,1.6,top,noise>.52?0x787c46:0x626e41);
+   if(j>2&&j<15&&monte()<.105){
+    const r=2+monte()*2;
+    terrace(x,z,.8,.8,top+4,0x50342b);
+    for(let k=0;k<2;k++)blocks.push([matrix.makeScale(2*r-k*2,3,2*r-k*2).setPosition(x,top+4+k*2,z).clone(),k?0x9b8939:0x526330]);
+   }
+  }
+  for(let j=0;j<2;j++){
+   const x=-171-18*monte(),r=2+3*monte(),Y=y+3+monte()*3;
+   terrace(x,z,.8,.8,Y,0x493d35);
+   for(let k=0;k<2;k++)blocks.push([matrix.makeScale(2*r-k*3,3,2*r-k*3).setPosition(x,Y+k*2,z).clone(),k?0x87813b:0x535f32]);
   }
  }
  const hills=new THREE.InstancedMesh(new THREE.BoxGeometry(),new THREE.MeshLambertMaterial(),blocks.length);
@@ -1298,20 +1336,41 @@ onBuild('arquitectura',300,()=>{
   const shoulder=17*mound(33,-54,11,8)+10*mound(46,-48,8,7)+9*mound(17,-48,6,9);
   const base=7*mound(24,-41,10,5)+3*mound(15,-37,4,3);
   const fade=AF.smooth(32,38,-z)*AF.smooth(0,6,Math.min(x-4,66-x,z+76));
-  const cutaway=AF.smooth(0,3,Math.max(32-x,x-39,-40-z,z+37));
-  const h=fade*Math.min((shoulder+base)*(.65+.7*seam)+grain*.7,1.8+25*cutaway);
-  if(h*4<=W.H[k])return;
+  const cutaway=AF.smooth(0,5,Math.max(32-x,x-39,-40-z));
+  // Leave a walkable apron under both arches and socket the wings in the ridge.
+  const skirt=Math.max(16-x,x-39,z+37,-46-z);
+  const ceiling=5.5+AF.smooth(0,4,skirt)*12;
+  const h=fade*Math.min((shoulder+base)*(.65+.7*seam)+grain*.7,ceiling,.25+25*cutaway);
+  if(h*4<=W.H[k]&&cutaway===1)return;
   W.H[k]=Math.round(4*h);
   const c=scree[Math.floor(4*AF.noise2(x/4+h*.38,z/3))];
   W.S[k]=c;
   W.C[k]=seam+.22*grain>.62?c:grass[grain>.55?2:1];
  });
  // Bedrock is recessed beneath the wings, clear of the vaulted openings.
- fill(17,0,-45,32,3,-38,rock[1]);
- fill(21,2,-45,29,6,-38,rock[1]);
+ // Interlocking ribs taper down from the foundations. No exposed rectangular plinth.
+ for(let x=14;x<33;x+=.25){
+  const n=AF.noise2(x/1.7,5),foot=-37+2*n+Math.sin(x*2)*.55;
+  for(let z=-46;z<foot;z+=.25){
+   const r=Math.max(0,17-x,x-32,z+38,-45-z);
+   const core=Math.max(0,21-x,x-29,z+39,-44-z);
+   const y=Math.max(3.25-r*1.35,6.25-core*1.3)+n*.7;
+   if(y<=W.groundY(x,z))continue;
+   for(let j=0;j<y;j+=.75)fill(x,j,z,x+.25,Math.min(y,j+.75),z+.25,scree[Math.floor(4*AF.noise2(x/3+j*.24,z/2+j))]);
+  }
+ }
+ W.eachCol(31,-40,41,-29,(_,__,k,x,z)=>{
+  if(Math.max(32-x,x-39,-39-z)>0)return;
+  W.H[k]=0;W.C[k]=z<-36?stone[1]:path;
+ });
+ fill(32,0,-44,39,3,-37,stone[3]);
+ for(const x of [32,35.25,38.5]){
+  fill(x,0,-38,x+.5,6.5,-36.75,stone[0]);
+  for(const y of [0,4.75])fill(x-.25,y,-38,x+.75,y+.25,-36.5,trim);
+ }
  for(let i=0;i<350;i++){
   const x=8+44*cut(),z=-32.7-18*cut(),y=W.groundY(x,z);
-  if(y<.25||(x>16&&x<40&&z<-36))continue;
+  if(y<.25||(x>31&&x<41&&z>-40)||(x>16&&x<40&&z<-36))continue;
   const r=.2+cut()**2*.85,green=cut()<.42;
   for(let n=0;n<3;n++){
    const X=x+(cut()-.5)*r,Z=z+(cut()-.5)*r,w=r*(1-.24*n);
@@ -1356,8 +1415,13 @@ onBuild('arquitectura',300,()=>{
  }
  for(const x of [34,37])for(let i=-1.25;i<1.25;i+=.25){
   const y=5+Math.sqrt(1.5625-(i+.125)**2);
-  fill(x+i,2,-39,x+i+.25,y,-36.5,0);
+  fill(x+i,0,-39,x+i+.25,y,-36.5,0);
   fill(x+i,y,-37,x+i+.25,y+.5,-36.75,trim);
+ }
+ for(const x of [34,37]){
+  fill(x-1,0,-39.25,x+1,3,-39,wood);
+  fill(x-.5,3.5,-39.25,x+.5,4.5,-39,gold);
+  for(const s of [-1,1])fill(x+s*.5,1.25,-39,x+s*.5+.25,1.5,-38.75,iron);
  }
  // San Juan. Each arch spans two bays, weaving in front of its neighbour.
  function cloister(x,z,bays,eastWest){
@@ -1635,6 +1699,105 @@ onBuild('arquitectura',300,()=>{
  });
  for(let i=0;i<8;i++)if(i!==4)house(-31+i*8,37,0,i===3?2:3,4,6+i%2*3);
 });
+// Calle Mayor. Keep the two existing arcades open at the mouth of the street.
+onBuild('mayor',320,()=>{
+ const lime=palette(0xf1d6ae,0xc97954,0xe4b569,0xd1a282,0xe7d5b9);
+ const blue=col(0x30515b),wine=col(0x963c37);
+ W.eachCol(12,32,89,87,(_,__,k,x,z)=>{
+  const d=Math.min(Math.max(42-z,z-67,x-46),Math.max(44-x,41-z,z-71,x-72));
+  W.H[k]=Math.round(W.H[k]*AF.smooth(0,14,d));
+  if(d>0)return;
+  const lane=Math.abs(z-54);
+  W.C[k]=lane<2.25?stone[1]:stone[2];
+  if(lane<.15||Math.abs(lane-2.5)<.2||lane>3&&x%4<.25)W.C[k]=stone[3];
+ });
+ for(const s of [-1,1]){
+  const front=54+s*4;
+  arcade(20,s<0?49.25:58,6,true);
+  for(let i=0;i<6;i++){
+   const x=22+4*i,h=[10,10,7.5,9.75,7.5,10][s>0?i:5-i];
+   const bay=(a,y,b,A,Y,B,c)=>fill(x+a,y,front+s*b,x+A,Y,front+s*B,c);
+   bay(-2,0,2.75,2,h,8,stone[0]);
+   bay(-2,4.25,0,2,h,8,lime[(i+2+s)%5]);
+   bay(-1.6,0,2.5,1.6,2.75,3,wood);
+   bay(-1.25,.5,2.25,1.25,2.5,2.5,pane);
+   for(const a of [-.75,0,.75])bay(a,0,2,a+.25,2.75,2.5,wood);
+   bay(-.25,3,1,.25,3.5,1.5,gold);
+   bay(-.25,3.5,0,.25,4,2.75,wood);
+   for(const y of [0,1.5,3.75])bay(-2.5,y,-.25,-1.5,y+.25,1,trim);
+   for(let y=4.5;y+2<h;y+=2.75){
+    bay(-1,y,0,1,y+2.25,.25,wood);
+    bay(-.75,y+.25,-.25,.75,y+2,.25,pane);
+    bay(-.125,y,-.5,.125,y+2,-.25,wood);
+    for(const a of [-1.5,1])bay(a,y,-.25,a+.5,y+2.25,0,i%2?blue:wine);
+    bay(-1.5,y-.25,-1,1.5,y,.25,trim);
+    for(let n=-1.25;n<=1.25;n+=.5)bay(n,y,-1,n+.25,y+1,-.75,iron);
+    bay(-1.25,y+.75,-1,1.5,y+1,-.75,iron);
+   }
+   bay(-2,h,-.5,2,h+.25,8.5,wood);
+   for(let j=0;j<9;j++)bay(-2,h+.25+j*.25,-.5+j*.5,2,h+.5+j*.25,8.5-j*.5,tile[(i+j%2)%3]);
+   if(i%2)bay(.5,h+1,4,1.25,h+3.25,4.75,stone[1]);
+  }
+ }
+ // Urraca. Offset courses, corner quoins, narrow lights and an open parapet.
+ fill(52,0,62,60,11,70,stone[3]);
+ for(let i=0;i<22;i++){
+  const y=i*.5;
+  for(let j=0;j<8;j++){
+   const a=j+i%2*.5,b=Math.min(8,a+1);
+   fill(52+a,y,61.75,52+b,y+.5,62.25,stone[(j*3+i*5)%4]);
+   fill(51.75,y,62+a,52.25,y+.5,62+b,stone[(j+i)%3]);
+  }
+  for(const x of [52,60])for(const z of [62,70]){
+   const w=i%2?.5:.75;
+   fill(x-.25,y,z-.25,x+w,y+.5,z+w,trim);
+  }
+ }
+ for(const y of [1,6,10.75])fill(51.5,y,61.5,60.5,y+.25,70.5,stone[0]);
+ for(let j=0;j<=8;j+=2)for(const d of [0,8]){
+  fill(51.5+j,11,61.5+d,52.5+j,12.25,62.5+d,stone[1]);
+  fill(51.5+d,11,61.5+j,52.5+d,12.25,62.5+j,stone[1]);
+ }
+ for(const y of [3.5,7.5])for(const a of [2,6]){
+  fill(52+a,y,61.5,52.5+a,y+1.75,62,pane);
+  fill(51.5,y,62+a,52,y+1.75,62.5+a,pane);
+ }
+ fill(54.75,0,61.5,57.25,3.5,62,wood);
+ // Santa María. Gabled nave with a concentric stone portal, oculus and belfry.
+ fill(62,0,47,74,8,59,stone[1]);
+ for(let j=0;j<12;j++){
+  const r=6-j*.5,y=8+j*.25;
+  fill(62,y,53-r,74,y+.25,53+r,stone[2]);
+  fill(61.5,y,52.5-r,74.5,y+.25,53.5-r,tile[j%3]);
+  fill(61.5,y,52.5+r,74.5,y+.25,53.5+r,tile[j%3]);
+ }
+ for(let i=-12;i<12;i++){
+  const a=(i+.5)*.25,z=53+i*.25;
+  for(let j=0;j<6;j++){
+   const r=3-j*.25;
+   if(Math.abs(a)>r)break;
+   const top=2.25+Math.sqrt(r*r-a*a);
+   fill(61-j*.125,0,z,62.25,top,z+.25,j===5?wood:j%2?stone[3]:trim);
+  }
+  for(let j=-6;j<6;j++){
+   const r=Math.hypot(a,(j+.5)*.25);
+   if(r<1.5)fill(61.75,7+j*.25,z,62,7.25+j*.25,z+.25,r>1.2?trim:r<.37?gold:Math.abs(a)<.14||j===0?stone[0]:pane);
+  }
+ }
+ fill(61,0,42,67,13,48,stone[0]);
+ for(const y of [1,6,12.75,16.75])fill(60.5,y,41.5,67.5,y+.5,48.5,trim);
+ for(const x of [61,66])for(const z of [42,47])fill(x,0,z,x+1,17,z+1,stone[2]);
+ for(const z of [44,46]){
+  fill(60.75,8,z-.25,61,11,z+.25,pane);
+  fill(63.75,14,z-.25,64.25,17,z+.25,iron);
+  for(let i=0;i<4;i++){
+   const r=.75-.125*i;
+   fill(64-r,14.25+i*.5,z-r,64+r,14.75+i*.5,z+r,col(0xb88132));
+  }
+ }
+ for(let j=0;j<13;j++)fill(60.5+j*.25,17.25+j*.25,41.5+j*.25,67.5-j*.25,17.5+j*.25,48.5-j*.25,tile[j%3]);
+ fill(63.75,20,45,64,22,45.25,iron);fill(63,21,45,64.75,21.25,45.25,iron);
+});
 // Two linked walks around the planted courts. Keep the centre level for the
 // pedestrian circuit, merging the outer paths back into the hillside.
 const courts=[-35,-55];
@@ -1666,6 +1829,9 @@ onBuild('otoño',400,()=>{
   });
  }
  sign(-3.75,-31.75,0,['< SAN JUAN','RIBERA >']);
+ sign(12,51,0,['CALLE MAYOR >']);
+ sign(49,58,2,['TORRE DE URRACA']);
+ sign(59,46,0,['SANTA MARIA','LA MAYOR']);
  sign(4,44,2,['PLAZA','DEHESA >']);
  const lamp=new AF.Model(12,56,12);
  lamp.box(2,0,2,10,5,10,iron).box(4,5,4,8,12,8,iron).box(5,12,5,7,41,7,iron)
@@ -1676,6 +1842,7 @@ onBuild('otoño',400,()=>{
   for(let z=-20;z<=20;z+=10)lantern(post,s*2.75,1,z);
   for(let z=29;z<65;z+=12)lantern(post,s*(z===53?10:3),0,z);
  }
+ for(const x of [22,34,46,58])for(const z of [50.75,57.25])lantern(post,x,0,z);
  const bench=new AF.Model(32,16,10);
  for(let i=0;i<3;i++)bench.box(0,7,i*3,32,8,i*3+2,wood);
  for(let i of [10,14])bench.box(0,i,0,32,i+2,1,wood);
@@ -1702,6 +1869,7 @@ onBuild('otoño',400,()=>{
   if(x<-50||x>39||Math.abs(x)<12)poplar(x,-41-rng()*12);
   poplar(x,-68+rng()*6);
  }
+ for(const [x,z] of [[48,43],[52,42],[57,42],[50,66],[46,69],[64,65],[68,63],[71,66],[74,61],[42,70],[74,37]])poplar(x,z);
  const gardenRand=AF.rng(754);
  const foliage=palette(0x285235,0x437136,0x629137,0x90ad42),mulch=col(0x683f2b);
  // Multi-stemmed asters, marigolds and white chrysanthemums in colour drifts.
@@ -1958,7 +2126,7 @@ AF.timeTick=dt=>{
  AF.sun.intensity=3.45-n*3.1;
  AF.sun.color.copy(color(0xfff6df)).lerp(color(0xffd19a),warm).lerp(color(0x94baff),n*n);
  AF.hemi.color.set(0xb7c7da).lerp(color(0x536b91),n*n);
- AF.hemi.intensity=1.55-n*.65;AF.amb.intensity=.38-.22*n;
+ AF.hemi.intensity=1.55-n*.35;AF.amb.intensity=.38-.09*n;
  glowMat.opacity=Math.min(1,n*2.35);
  cloudMat.color.set(0xfff7ee).lerp(color(0xffbd95),warm).lerp(color(0x344060),n);
  cloudMat.emissive.set(0xfff8ef).lerp(color(0xffab8c),warm).lerp(color(0x233555),n);
@@ -2255,7 +2423,7 @@ function drive(dt,f,r,brake){
  const v=ride;
  const target=brake?0:v.max*AF.clamp(f,-.45,1),step=dt*(brake?22:f?8:10);
  v.speed+=AF.clamp(target-v.speed,-step,step);
- const dist=v.speed*dt,turn=dist*r*(v===bike?.46:.26);
+ const dist=v.speed*dt,turn=dist*r*(v===bike?.46*2/3:.26);
  const yaw=v.yaw+turn,x=v.x+Math.sin(yaw)*dist,z=v.z-Math.cos(yaw)*dist;
  const reach=v.length-v.r;
  for(const d of [-reach,0,reach]){
@@ -2303,6 +2471,7 @@ function refresh(){
  }
  const angle=target?Math.atan2(waypoint.x-player.x,player.z-waypoint.z)-player.yaw:0;
  $('next').textContent=target?'↑↗→↘↓↙←↖'[(Math.round(angle*4/Math.PI)%8+8)%8]+' '+target.name+' · '+Math.ceil(distance(target))+' m':'✓ Sigue explorando';
+ if(showcaseSite&&!visited.has(showcaseSite.id))$('next').textContent='Aléjate 4 m y vuelve a pie';
  const minutes=Math.floor(AF.time.hours*60);
  $('time').textContent=[Math.floor(minutes/60),minutes%60].map(n=>String(n).padStart(2,'0')).join(':');
 }
@@ -2415,7 +2584,7 @@ function catalog(){
  ...walkers.map(({id,name,route,root})=>({id,name,location:route.site,
   description:route===promenade?'Pasea bajo los álamos de la Alameda de Cervantes.':'Da la vuelta a la fuente de la Plaza Mayor.',
   stats:{'m/s':route.speed,x:+root.position.x.toFixed(2),z:+root.position.z.toFixed(2)}}))],
- locations:sites.map(({id,name,x,z,description})=>({id,name,description,stats:{x,z}})),
+ locations:views.map(({id,name,x,z,description})=>({id,name,description,stats:{x,z}})),
  quests:[{id:'paseo',name:'Paseo por Soria',description:'Visita los cuatro lugares en cualquier orden.',stats:{visitas:visited.size,total:sites.length-1}}],
  mechanics:[{id:'vista',name:'Cámara a pie',description:'Alterna entre primera y tercera persona con V.',stats:{vista:player.fp?'FPS':'TPS',sensibilidad:+$('sens').value}},
  {id:'luz',name:'Luz del Duero',description:'El sol baja y se encienden los faroles.',stats:{hora:+AF.time.hours.toFixed(2),minutosPorDia:12}}]
@@ -2428,7 +2597,7 @@ function focus(group,id){
  const walker=walkers.find(w=>w.id===id)?.root;
  const v=vehicles.find(w=>w.id===id);
  const d=(v===car?4.6:2.1)*Math.max(1,(demo&&camera.aspect<.8?.64:1)/camera.aspect);
- const pose=v?[v.x+(v===car?1:-1)*d,v===car?3:1.5,v.z-d*(v===car?.28:.65),v.x,v===car?.8:.6,v.z]:sites.find(s=>s.id===id)?.photo??({
+ const pose=v?[v.x+(v===car?1:-1)*d,v===car?3:1.5,v.z-d*(v===car?.28:.65),v.x,v===car?.8:.6,v.z]:views.find(s=>s.id===id)?.photo??({
  viajero:[1.15,1.35,.45,0,.88,4],vista:[0,1.62,4,0,1,-22],luz:[4.6,3,4.6,2.75,3.35,0],paseo:[-27,45,34,-8,0,0]
  })[id];
  photo={pose:walker?walkerPortrait(walker):pose,actor,walker};hud();
@@ -2462,7 +2631,7 @@ window.__STUDIO__={
  setTimeOfDay(h){if(!Number.isFinite(h)||h<0||h>=24)return false;AF.time.hours=h;AF.timeTick(0);return true},
  setFrozen(b){if(typeof b!=='boolean')return false;frozen=b;return true},
  unlockDemoMode(){return true},exportCatalog:catalog,focusEntity:focus,resetView:reset,
- getMetrics:()=>({fps:AF.fps,drawCalls:renderer.info.render.calls,activeEntities:sites.length+1+vehicles.length+walkers.length,state:demo?'demo':photo?'focus':AF.mode==='walk'?'playing':'title'})
+ getMetrics:()=>({fps:AF.fps,drawCalls:renderer.info.render.calls,activeEntities:views.length+1+vehicles.length+walkers.length,state:demo?'demo':photo?'focus':AF.mode==='walk'?'playing':'title'})
 };
 AF.setMode('aerial');hud();
 const sens=$('sens');
@@ -2474,11 +2643,64 @@ function lock(e){
   try{cv.requestPointerLock()?.catch(()=>{})}catch{}
  }
 }
+// Original two-strain pasodoble. Render the band once on a user gesture.
+let band;
+function pasodoble(ctx){
+ const rate=24000,beat=rate/4,bar=beat*4;
+ const melody=[
+  [67,72,76,79],[79,0,76,72],[74,77,76,74],[71,0,67,-1],
+  [69,71,72,74],[76,0,79,76],[74,71,67,71],[72,0,0,-1],
+  [79,79,81,79],[77,0,76,74],[76,79,84,83],[81,0,77,-1],
+  [74,77,81,79],[76,0,72,76],[74,71,67,71],[72,0,0,-1]
+ ];
+ const chords=[[48,64,67],[43,59,65],[41,60,69],[45,60,64]];
+ const changes=[0,0,1,1,1,0,1,0,0,1,0,2,2,0,1,0];
+ const buffer=ctx.createBuffer(1,bar*32,rate),out=buffer.getChannelData(0);
+ function note(at,key,len,vol,brass=false){
+  const step=Math.PI*2*440*2**((key-69)/12)/rate;
+  for(let i=0;i<len;i++){
+   const a=step*i+.06*Math.sin(i*.0014),t=i/len;
+   const wave=Math.sin(a)+(brass?.4:.13)*Math.sin(2*a)+.17*Math.sin(3*a);
+   out[at+i]+=vol*wave*Math.min(1,i/360,(len-i)/720)*(1-.4*t);
+  }
+ }
+ const drum=AF.rng(177);
+ for(let b=0;b<32;b++){
+  const m=b%16,[bass,third,fifth]=chords[changes[m]],line=melody[m];
+  for(let j=0;j<4;j++){
+   const at=b*bar+j*beat,key=line[j];
+   if(key>0){
+    let n=1;while(line[j+n]===0)n++;
+    note(at,key,beat*n-820,.135,true);
+    if(b>=16)note(at,key-12,beat*n-980,.082);
+   }
+   if(j%2){
+    note(at,third,3400,.056);note(at,fifth,3400,.052);
+    let last=0;
+    for(let i=0;i<2200;i++){
+     const noise=drum()-.5;
+     out[at+i]+=(noise-last)*.076*(1-i/2200)**3;last=noise;
+    }
+   }else note(at,bass-12+(j?7:0),beat+1800,.13);
+  }
+ }
+ const source=ctx.createBufferSource();
+ source.buffer=buffer;source.loop=true;source.connect(ctx.destination);source.start();
+}
+$('music').onclick=async()=>{
+ if(!band){band=new AudioContext();pasodoble(band);await band.resume()}
+ else if(band.state==='running')await band.suspend();
+ else await band.resume();
+ $('music').setAttribute('aria-pressed',String(band.state==='running'));
+ cv.focus();
+};
 $('mount').onclick=mount;
 $('discover').onclick=discover;
 function postcard(){
  if(held()||visited.size<4)return;
- AF.renderFrame();
+ const visible=walkers.map(w=>w.root.visible);
+ for(const {root} of walkers)if(root.position.distanceTo(camera.position)<6)root.visible=false;
+ try{AF.renderFrame()}finally{walkers.forEach((w,i)=>w.root.visible=visible[i])}
  const card=document.createElement('canvas'),ctx=card.getContext('2d');
  card.width=cv.width+48;card.height=cv.height+104;
  ctx.fillStyle='#fff3d8';ctx.fillRect(0,0,card.width,card.height);ctx.drawImage(cv,24,24);
@@ -2502,6 +2724,7 @@ addEventListener('keydown',e=>{
  if(e.repeat)return;
  if(e.code==='F9'){e.preventDefault();toggle()}
  if(e.code==='Escape'){release();if(demo)toggle();else if(photo)reset()}
+ if(e.code==='KeyM'&&AF.mode==='walk'&&!held())$('music').click();
  if(e.code==='KeyE')mount();
  if(e.code==='KeyF')discover();
  if(e.code==='KeyP')postcard();
