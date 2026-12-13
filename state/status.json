@@ -2,17 +2,17 @@
   "version": 1,
   "phase": 4,
   "round": 7,
-  "status": "running",
+  "status": "blocked",
   "score": 8.8,
   "target_score": 9,
   "runner": "codex-astra-med-review",
   "runner_role": "reviewer",
   "failovers": [],
   "started_at": "2026-12-13T00:31:08.183Z",
-  "updated_at": "2026-12-13T02:06:32.604Z",
-  "elapsed_seconds": 397,
+  "updated_at": "2026-12-13T02:06:35.638Z",
+  "elapsed_seconds": 467,
   "estimated_cost_usd": 0,
-  "last_error": null,
+  "last_error": "Target score 9/10 not reached within phase 4 budget (1 rounds). Add a human note or run with --rounds/--force.",
   "last_audit": {
     "ok": true,
     "round": 7,
@@ -37,17 +37,17 @@
     "fatal": null
   },
   "circuit_breaker": {
-    "stagnant": 0,
+    "stagnant": 1,
     "build_failures": 0,
-    "tripped": false,
-    "reason": null
+    "tripped": true,
+    "reason": "Target score 9/10 not reached within phase 4 budget (1 rounds). Add a human note or run with --rounds/--force."
   },
   "engine_hashes": {
     "audit-playwright.mjs": "8d80e0210e5b6081a9edbabe9110715717f58a90b1ec5ccfdfbb64cb09586649",
     "reviewer-rubric.md": "98fb616fef96e87d2573af11980edcb6f6651442882c15b865db9b76649d1d99"
   },
   "worktree": "feat-soria-demo-v1",
-  "pid": 20900,
+  "pid": null,
   "runners": {
     "architect": "codex-astra-med",
     "builder": "codex-astra-med",
@@ -56,8 +56,8 @@
   },
   "last_commit": {
     "committed": true,
-    "hash": "bd45dd4",
-    "message": "auto(round_06): score 8.8/10"
+    "hash": "ac4af65",
+    "message": "auto(round_07): score 8.8/10"
   },
   "resumed_at": "2026-12-13T01:35:02.623Z"
 }

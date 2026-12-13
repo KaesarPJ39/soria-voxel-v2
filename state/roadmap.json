@@ -338,7 +338,7 @@
       "id": "m7_ship",
       "phase": 5,
       "title": "Cerrar producción y etiquetar",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Verificar todos los controles previos de producción y extraer aprendizaje reutilizable",
         "Solo tras auditoría y revisión, commit con formato del estudio, árbol limpio, hashes intactos y etiqueta v1.0.0 verificada"
@@ -348,8 +348,9 @@
         "real_wiki",
         "project_entry",
         "production_gate"
-      ]
+      ],
+      "completed_at": "2026-12-13T02:06:35.326Z"
     }
   ],
-  "updated_at": "2026-12-13T01:49:05.558Z"
+  "updated_at": "2026-12-13T02:06:35.326Z"
 }
